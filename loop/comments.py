@@ -323,6 +323,32 @@ def classify(batch: list[dict], read=None) -> dict:
     return parse_classification(raw, [c["comment_id"] for c in batch])
 
 
+# ------------------------------------------------------------------ canary
+# Engineering-check FAIL on #432 (28 Nov 2026): most weeks the channel has no new
+# comment, so the sweep stopped NO_NEW_COMMENTS before the classifier ran, and a
+# broken reader went unseen until a real viewer wrote. On such a week the sweep
+# re-reads the newest recorded viewer comments (never the channel's own) through
+# the same classify() and notes how many came back classified. Nothing is written
+# to the ledger; an outage or an unusable answer is the reader's own named stop.
+CANARY_SIZE = 10
+
+
+def canary(led: dict, read=None) -> tuple[int, int, int]:
+    """(checked, classified, agree) for up to CANARY_SIZE recorded viewer
+    comments. Raises FreeReaderStop or ValueError like classify() does."""
+    recs = sorted((r for r in led["seen"].values()
+                   if r.get("class") in CLASSES and str(r.get("text") or "").strip()),
+                  key=lambda r: r.get("published_at") or "")[-CANARY_SIZE:]
+    if not recs:
+        return 0, 0, 0
+    batch = [{k: r.get(k) for k in ("comment_id", "video_id", "video_title",
+                                    "author", "text", "published_at")} for r in recs]
+    labels = classify(batch, read=read)
+    got = [r for r in recs if r["comment_id"] in labels]
+    agree = sum(1 for r in got if labels[r["comment_id"]]["class"] == r["class"])
+    return len(recs), len(got), agree
+
+
 # ------------------------------------------------------------------- sweep
 
 def build_digest(led: dict, new_ids: list[str]) -> dict:
@@ -394,12 +420,29 @@ def sweep(out_path: Path, limit_videos: int | None) -> int:
         st.note(f"{len(fresh)} new comment(s); {units} quota unit(s)")
 
         if not fresh:
+            # No new comment: prove the classifier on recorded ones instead, so
+            # a quiet week still shows it works (nothing is written for these).
+            try:
+                checked, done, agree = canary(led)
+            except (ValueError, KeyError, json.JSONDecodeError) as e:
+                st.named_stop("COMMENT_CLASSIFIER_UNUSABLE",
+                              f"the classifier canary's answer could not be used: {e}",
+                              unblock="Nothing was recorded; re-run. If it repeats, "
+                                      "the model or prompt changed shape.")
+            except FreeReaderStop as e:
+                st.named_stop(e.code, e.message,
+                              unblock="Nothing was recorded; the next sweep reads again.")
+            st.note(f"classifier canary: {done} of {checked} recorded viewer "
+                    f"comment(s) classified by the free reader, {agree} agree "
+                    f"with the ledger")
             # Advance cursors anyway: nothing new means every existing
             # comment is older than what we have seen.
             for vid, newest in newest_by_video.items():
                 led["cursors"][vid] = max(led["cursors"].get(vid) or "", newest)
             led["sweeps"].append({"at": now(), "videos": len(videos),
-                                  "new": 0, "units": units})
+                                  "new": 0, "units": units,
+                                  "canary": {"checked": checked, "classified": done,
+                                             "agree": agree, "model": CLASSIFY_MODEL}})
             save_ledger(led)
             write_json(out_path, build_digest(led, []))
             st.named_stop(
