@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-21T11:20:18.901425+00:00",
+  "generated_utc": "2026-11-28T18:45:15.892783+00:00",
   "generator": "research/publish_order_domain.py --domain deep-sea-ocean-science",
   "domain": "deep-sea-ocean-science",
   "gate_source": "research/publish_order.py, imported unchanged",
@@ -1218,16 +1218,22 @@
       "matched": "why-deep-sea-fish-die-when-brought-to-surface"
     },
     {
-      "query": "where to find gulper eel dredge",
+      "query": "what is brine pool",
       "killed_by": "OFF_DOMAIN",
       "rule": "shares no vocabulary with the domain seeds",
-      "matched": "dredg eel find gulper"
+      "matched": "brin pool"
     },
     {
-      "query": "how do scientists know so much",
-      "killed_by": "ALREADY_PUBLISHED",
-      "rule": "this episode already exists",
-      "matched": "how-do-scientists-know-so-much"
+      "query": "how to make deep fried fish crispy",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "what is brine water",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "identical question key",
+      "matched": "what is brine water"
     },
     {
       "query": "what lives in the deep",
@@ -1236,10 +1242,46 @@
       "matched": "what creatures live in the deep sea"
     },
     {
+      "query": "how do scientists know so much",
+      "killed_by": "ALREADY_PUBLISHED",
+      "rule": "this episode already exists",
+      "matched": "how-do-scientists-know-so-much"
+    },
+    {
+      "query": "how deep are pools",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
+    },
+    {
+      "query": "what is brine solution",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "brin solution"
+    },
+    {
       "query": "why deep sea",
       "killed_by": "VAGUE",
       "rule": "names no subject beyond the domain's own core words",
       "matched": "?why sea"
+    },
+    {
+      "query": "how deep earth core",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how deep can a pool be",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
+    },
+    {
+      "query": "how long to deep fry fish",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
     },
     {
       "query": "how do scientists know how old something is",
@@ -1248,16 +1290,22 @@
       "matched": "how-do-scientists-know-how-old-something-is"
     },
     {
-      "query": "how do scientists know about other planets",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "about know other planet scientist"
+      "query": "how deep fry fish",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
     },
     {
       "query": "how do scientists know about other galaxies",
       "killed_by": "ALREADY_PUBLISHED",
       "rule": "this episode already exists",
       "matched": "how-do-scientists-know-about-other-galaxies"
+    },
+    {
+      "query": "how do scientists know about other planets",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "about know other planet scientist"
     },
     {
       "query": "how deep is your love",
@@ -1267,6 +1315,18 @@
     },
     {
       "query": "how deep is your love bee gees",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "why deep sea creatures are giant",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "identical question key",
+      "matched": "why are deep sea creatures so big"
+    },
+    {
+      "query": "how deep is your love keith sweat",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -1290,25 +1350,7 @@
       "matched": "earth know old scientist"
     },
     {
-      "query": "how long to deep fry fish",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how to deep fry fish with flour and egg",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "why deep sea creatures are giant",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "identical question key",
-      "matched": "why are deep sea creatures so big"
-    },
-    {
-      "query": "how deep is your love keith sweat",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -1338,16 +1380,28 @@
       "matched": "scientist think"
     },
     {
+      "query": "how long to fry fish in deep fryer",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how long to fry fish in pan",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry long pan"
+    },
+    {
       "query": "how to deep fry fish in a pan",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
     },
     {
-      "query": "what is a whale fall",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "same question with qualifiers added",
-      "matched": "what happens when a whale dies in the deep ocean"
+      "query": "how to flat tow a vehicle",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "flat tow vehicl"
     },
     {
       "query": "what lives in the deep sea movie",
@@ -1362,12 +1416,6 @@
       "matched": "what lives in mariana trench"
     },
     {
-      "query": "why greenland shark live so long",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "identical question key",
-      "matched": "why do greenland sharks live so long"
-    },
-    {
       "query": "how deep is your love karaoke",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -1380,6 +1428,24 @@
       "matched": "age know scientist univers"
     },
     {
+      "query": "how do scientists know the layers of the earth",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "earth know layer scientist"
+    },
+    {
+      "query": "how do scientists know what dinosaurs sound like",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "dinosaur know like scientist sound"
+    },
+    {
+      "query": "how long does it take to fry fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry long take"
+    },
+    {
       "query": "how to deep fry fish at home",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -1387,6 +1453,18 @@
     },
     {
       "query": "how to deep fry fish without sticking",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how to flat tow a car behind an rv",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "behind car flat tow"
+    },
+    {
+      "query": "how deep down is the earth's core",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -1416,22 +1494,16 @@
       "matched": "how do scientists know how old something is"
     },
     {
-      "query": "how do scientists know the layers of the earth",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "earth know layer scientist"
-    },
-    {
       "query": "how do scientists know what dinosaurs looked like",
       "killed_by": "OFF_DOMAIN",
       "rule": "shares no vocabulary with the domain seeds",
       "matched": "dinosaur know like looked scientist"
     },
     {
-      "query": "how do scientists know what dinosaurs sound like",
+      "query": "how long to fry fish on each side",
       "killed_by": "OFF_DOMAIN",
       "rule": "shares no vocabulary with the domain seeds",
-      "matched": "dinosaur know like scientist sound"
+      "matched": "each fish fry long side"
     },
     {
       "query": "how to deep fry fish fillet",
@@ -1464,6 +1536,12 @@
       "matched": "fisch"
     },
     {
+      "query": "what is a whale fall",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "what happens when a whale dies in the deep ocean"
+    },
+    {
       "query": "what lives in the deep sea movie scene",
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
@@ -1483,9 +1561,9 @@
     },
     {
       "query": "how deep are olympic pools",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "a made question plus an autocomplete tail",
+      "matched": "deep olympic pool"
     },
     {
       "query": "how deep is the ocean release",
@@ -1495,9 +1573,9 @@
     },
     {
       "query": "how deep should your pool be",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how do scientists determine the age of rocks",
@@ -1506,10 +1584,16 @@
       "matched": "age determin rock scientist"
     },
     {
-      "query": "how long to fry fish in deep fryer",
+      "query": "how long does it take to deep fry fish",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
+    },
+    {
+      "query": "how long to fry fish in air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer long"
     },
     {
       "query": "how to deep fry fish egg",
@@ -1524,6 +1608,12 @@
       "matched": "deep"
     },
     {
+      "query": "how to fix a dislocated leg",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "dislocated fix leg"
+    },
+    {
       "query": "what is deep sea fragment in fisch",
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
@@ -1536,10 +1626,16 @@
       "matched": "what happens when a whale dies in the deep ocean"
     },
     {
+      "query": "what vehicles can be flat towed behind rv",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "behind flat towed vehicl"
+    },
+    {
       "query": "how deep is the deepest pool",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how deep is the ocean by kathleen weidner zoehfeld",
@@ -1566,6 +1662,12 @@
       "matched": "deep"
     },
     {
+      "query": "how deep is your love remix",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
       "query": "how deep sea mining works",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
@@ -1573,9 +1675,9 @@
     },
     {
       "query": "how deep should my pool be",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how deep the father's love for us",
@@ -1632,10 +1734,22 @@
       "matched": "deep"
     },
     {
-      "query": "how long does it take to deep fry fish",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "query": "how long to air fry fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry long"
+    },
+    {
+      "query": "how long to fry fish for",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry long"
+    },
+    {
+      "query": "how long to fry whiting fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry long whiting"
     },
     {
       "query": "how mid oceanic ridge is formed",
@@ -1660,6 +1774,12 @@
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
+    },
+    {
+      "query": "how to fry fish like long john silver's",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry john like long silver'"
     },
     {
       "query": "is brine pool good for money",
@@ -1764,7 +1884,7 @@
       "matched": "dangerou deep diving sea"
     },
     {
-      "query": "why do greenland sharks live so long",
+      "query": "why greenland shark live so long",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "identical question key",
       "matched": "why do greenland sharks live so long"
@@ -1786,6 +1906,12 @@
       "killed_by": "ALREADY_PUBLISHED",
       "rule": "this episode already exists",
       "matched": "are-sea-pigs-real"
+    },
+    {
+      "query": "how are deep ocean trenches formed",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "a made question plus an autocomplete tail",
+      "matched": "deep formed ocean trench"
     },
     {
       "query": "how are mid ocean ridges formed",
@@ -1813,12 +1939,6 @@
     },
     {
       "query": "how deep a father's love for us",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep a water line should be buried",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -1884,7 +2004,7 @@
       "matched": "deep"
     },
     {
-      "query": "how deep bass",
+      "query": "how deep austin stone",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -1950,6 +2070,12 @@
       "matched": "deep"
     },
     {
+      "query": "how deep breathing works",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
       "query": "how deep by jeezy",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -1963,15 +2089,15 @@
     },
     {
       "query": "how deep can a pool get",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how deep can a pool go",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how deep can a submarine go",
@@ -2046,12 +2172,6 @@
       "matched": "?how sea"
     },
     {
-      "query": "how deep cleaning of teeth procedure",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how deep did the titanic sink",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -2095,6 +2215,12 @@
     },
     {
       "query": "how deep does the ocean actually go",
+      "killed_by": "VAGUE",
+      "rule": "names no subject beyond the domain's own core words",
+      "matched": "?how sea"
+    },
+    {
+      "query": "how deep does the ocean get",
       "killed_by": "VAGUE",
       "rule": "names no subject beyond the domain's own core words",
       "matched": "?how sea"
@@ -2244,12 +2370,6 @@
       "matched": "deep"
     },
     {
-      "query": "how deep fry shrimp",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how deep fry turkey",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -2310,12 +2430,6 @@
       "matched": "?how sea"
     },
     {
-      "query": "how deep golf 2",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how deep golf 4",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -2365,12 +2479,6 @@
     },
     {
       "query": "how deep how deep is your love",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep how high how long and how wide",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -2436,19 +2544,31 @@
       "matched": "deep"
     },
     {
-      "query": "how deep in your love remix",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "query": "how deep is a diving pool",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "a made question plus an autocomplete tail",
+      "matched": "deep diving pool"
     },
     {
-      "query": "how deep is a diving pool",
+      "query": "how deep is earth's core",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
     },
     {
       "query": "how deep is quicksand",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how deep is the core of earth",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how deep is the earth's core",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -2476,12 +2596,6 @@
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
       "matched": "bill deep frisell ocean"
-    },
-    {
-      "query": "how deep is the ocean by the creator",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "creator deep ocean"
     },
     {
       "query": "how deep is the ocean clapton",
@@ -2532,6 +2646,12 @@
       "matched": "deep ghost ocean"
     },
     {
+      "query": "how deep is the ocean harry james",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "a made question plus an autocomplete tail",
+      "matched": "deep harry jam ocean"
+    },
+    {
       "query": "how deep is the ocean in melon sandbox",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
@@ -2562,22 +2682,16 @@
       "matched": "deep joshua ocean redman"
     },
     {
-      "query": "how deep is the ocean julie andrews",
+      "query": "how deep is the ocean kaye",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
-      "matched": "andrew deep juli ocean"
+      "matched": "deep kaye ocean"
     },
     {
       "query": "how deep is the ocean kirby shaw",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
       "matched": "deep kirby ocean shaw"
-    },
-    {
-      "query": "how deep is the ocean kurt",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "deep kurt ocean"
     },
     {
       "query": "how deep is the ocean lyrics",
@@ -2604,10 +2718,10 @@
       "matched": "deep mil ocean"
     },
     {
-      "query": "how deep is the ocean read aloud",
+      "query": "how deep is the ocean piano trio",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
-      "matched": "aloud deep ocean read"
+      "matched": "deep ocean piano trio"
     },
     {
       "query": "how deep is the ocean richlev",
@@ -2634,16 +2748,16 @@
       "matched": "song"
     },
     {
+      "query": "how deep is the ocean song original",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "song"
+    },
+    {
       "query": "how deep is the ocean streisand",
       "killed_by": "NEAR_DUPLICATE_OF_MADE",
       "rule": "a made question plus an autocomplete tail",
       "matched": "deep ocean streisand"
-    },
-    {
-      "query": "how deep is the ocean submarine animation",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "animation deep ocean submarin"
     },
     {
       "query": "how deep is the ocean tech insider",
@@ -2676,16 +2790,10 @@
       "matched": "deep lyric ocean"
     },
     {
-      "query": "how deep is the ocean zem tv",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "deep ocean zem"
-    },
-    {
       "query": "how deep is the pool",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how deep is the sea go",
@@ -2725,12 +2833,6 @@
     },
     {
       "query": "how deep is your love quartet",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep is your love remix",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -2952,6 +3054,12 @@
       "matched": "deep"
     },
     {
+      "query": "how deep love lyrics",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
       "query": "how deep lyrics",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -3036,7 +3144,7 @@
       "matched": "deep"
     },
     {
-      "query": "how deep my voice",
+      "query": "how deep natok",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -3079,12 +3187,6 @@
     },
     {
       "query": "how deep of a hole for fence post",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep of a scratch can be buffed out",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -3204,12 +3306,6 @@
       "matched": "deep"
     },
     {
-      "query": "how deep rapture",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how deep raval",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -3264,6 +3360,12 @@
       "matched": "deep"
     },
     {
+      "query": "how deep rock city worship",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
       "query": "how deep royce",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -3288,16 +3390,10 @@
       "matched": "deep"
     },
     {
-      "query": "how deep should a koi pond be",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how deep should a pool be",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "same question with qualifiers added",
+      "matched": "how does a brine pool form on the ocean floor"
     },
     {
       "query": "how deep should a raised bed garden be",
@@ -3331,6 +3427,12 @@
     },
     {
       "query": "how deep should you squat",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how deep sisqo",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -3426,12 +3528,6 @@
       "matched": "what is the deepest part of the ocean"
     },
     {
-      "query": "how deep u love",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
       "query": "how deep ugtei",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -3448,12 +3544,6 @@
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
       "matched": "video"
-    },
-    {
-      "query": "how deep vishesh chamoli",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
     },
     {
       "query": "how deep voice",
@@ -3484,12 +3574,6 @@
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
       "matched": "minecraft"
-    },
-    {
-      "query": "how deep was michael jackson voice",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
     },
     {
       "query": "how deep was that bucket",
@@ -3558,6 +3642,12 @@
       "matched": "deep"
     },
     {
+      "query": "how deep would a bullet go into the ground",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
       "query": "how deep x glue",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
@@ -3568,6 +3658,12 @@
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
+    },
+    {
+      "query": "how deep you can go in the ocean",
+      "killed_by": "VAGUE",
+      "rule": "names no subject beyond the domain's own core words",
+      "matched": "?how sea"
     },
     {
       "query": "how deep you love",
@@ -3589,12 +3685,6 @@
     },
     {
       "query": "how deep your love",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep your love bee gees",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -3636,7 +3726,7 @@
       "matched": "deep"
     },
     {
-      "query": "how deep your love mitski",
+      "query": "how deep your love remix",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
@@ -3648,10 +3738,22 @@
       "matched": "deep"
     },
     {
+      "query": "how do deep ocean currents work",
+      "killed_by": "NEAR_DUPLICATE_OF_MADE",
+      "rule": "a made question plus an autocomplete tail",
+      "matched": "current deep ocean work"
+    },
+    {
       "query": "how do scientists find answers",
       "killed_by": "OFF_DOMAIN",
       "rule": "shares no vocabulary with the domain seeds",
       "matched": "answer find scientist"
+    },
+    {
+      "query": "how does carbon sequestration work",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "carbon sequestration work"
     },
     {
       "query": "how does thermohaline circulation work",
@@ -3684,22 +3786,10 @@
       "matched": "fish fry long"
     },
     {
-      "query": "how long is the ocean deep",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "deep long ocean"
-    },
-    {
-      "query": "how long karaoke",
+      "query": "how long it take to fry fish",
       "killed_by": "OFF_DOMAIN",
       "rule": "shares no vocabulary with the domain seeds",
-      "matched": "karaok long"
-    },
-    {
-      "query": "how long kim petras",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "kim long petra"
+      "matched": "fish fry long take"
     },
     {
       "query": "how long nails",
@@ -3732,34 +3822,22 @@
       "matched": "long nose"
     },
     {
+      "query": "how long to air fry fish fillets",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fillet fish fry long"
+    },
+    {
+      "query": "how long to air fry tilapia fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry long tilapia"
+    },
+    {
       "query": "how long to fry cod fish",
       "killed_by": "OFF_DOMAIN",
       "rule": "shares no vocabulary with the domain seeds",
       "matched": "cod fish fry long"
-    },
-    {
-      "query": "how long to fry fish for",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "fish fry long"
-    },
-    {
-      "query": "how long to fry fish in pan",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "fish fry long pan"
-    },
-    {
-      "query": "how long to fry fish on each side",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "each fish fry long side"
-    },
-    {
-      "query": "how long to fry whiting fish",
-      "killed_by": "OFF_DOMAIN",
-      "rule": "shares no vocabulary with the domain seeds",
-      "matched": "fish fry long whiting"
     },
     {
       "query": "how scientists know the age of the earth",
@@ -3778,6 +3856,12 @@
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
       "matched": "minecraft"
+    },
+    {
+      "query": "how to calculate carbon sequestration of trees",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "calculat carbon sequestration tre"
     },
     {
       "query": "how to complete brine pool bestiary",
@@ -3978,10 +4062,982 @@
       "matched": "dayz"
     },
     {
+      "query": "how to fish fry kannada",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "kannada"
+    },
+    {
+      "query": "how to fish fry video",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "video"
+    },
+    {
+      "query": "how to fix a dislocated bone",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "bone dislocated fix"
+    },
+    {
+      "query": "how to fix a dislocated pinky",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "dislocated fix pinky"
+    },
+    {
+      "query": "how to flat tow a truck",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "flat tow truck"
+    },
+    {
+      "query": "how to fry basa fish fillet",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "basa fillet fish fry"
+    },
+    {
+      "query": "how to fry cod fish in a pan",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "cod fish fry pan"
+    },
+    {
+      "query": "how to fry dory fish fillet",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "dory fillet fish fry"
+    },
+    {
+      "query": "how to fry dry fish in malayalam",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "malayalam"
+    },
+    {
+      "query": "how to fry fish at home",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry home"
+    },
+    {
+      "query": "how to fry fish ball",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "ball fish fry"
+    },
+    {
+      "query": "how to fry fish bangda",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "bangda fish fry"
+    },
+    {
+      "query": "how to fry fish bengali style",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "bengali"
+    },
+    {
+      "query": "how to fry fish bones",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "bon fish fry"
+    },
+    {
+      "query": "how to fry fish by ijaz ansari",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "ansari fish fry ijaz"
+    },
+    {
+      "query": "how to fry fish cakes in oil",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "cak fish fry oil"
+    },
+    {
+      "query": "how to fry fish catfish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "catfish fish fry"
+    },
+    {
+      "query": "how to fry fish chana",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "chana fish fry"
+    },
+    {
+      "query": "how to fry fish chinese style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "chines fish fry styl"
+    },
+    {
+      "query": "how to fry fish crackers",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "cracker fish fry"
+    },
+    {
+      "query": "how to fry fish crispy",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "crispy fish fry"
+    },
+    {
+      "query": "how to fry fish curry",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "curry fish fry"
+    },
+    {
+      "query": "how to fry fish deep fryer",
+      "killed_by": "GENERIC_MATCH_ONLY",
+      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
+      "matched": "deep"
+    },
+    {
+      "query": "how to fry fish dry",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "dry fish fry"
+    },
+    {
+      "query": "how to fry fish easily",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "easily fish fry"
+    },
+    {
+      "query": "how to fry fish easy",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "easy fish fry"
+    },
+    {
+      "query": "how to fry fish egg in malayalam",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "malayalam"
+    },
+    {
+      "query": "how to fry fish egg in tamil",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "tamil"
+    },
+    {
+      "query": "how to fry fish eggs at home in telugu",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "telugu"
+    },
+    {
+      "query": "how to fry fish eggs in hindi",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "hindi"
+    },
+    {
+      "query": "how to fry fish eggs in telugu",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "telugu"
+    },
+    {
+      "query": "how to fry fish finger",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "finger fish fry"
+    },
+    {
+      "query": "how to fry fish flour",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish flour fry"
+    },
+    {
+      "query": "how to fry fish for business",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "busin fish fry"
+    },
+    {
+      "query": "how to fry fish for curry",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "curry fish fry"
+    },
+    {
+      "query": "how to fry fish for gravy",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry gravy"
+    },
+    {
+      "query": "how to fry fish for weight loss",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry los weight"
+    },
+    {
+      "query": "how to fry fish from frozen",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish frozen fry"
+    },
+    {
+      "query": "how to fry fish ghana style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry ghana styl"
+    },
+    {
+      "query": "how to fry fish goan style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry goan styl"
+    },
+    {
+      "query": "how to fry fish good",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry good"
+    },
+    {
+      "query": "how to fry fish guyanese style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry guyanes styl"
+    },
+    {
+      "query": "how to fry fish hake",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry hake"
+    },
+    {
+      "query": "how to fry fish head",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry head"
+    },
+    {
+      "query": "how to fry fish healthy way",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry healthy way"
+    },
+    {
+      "query": "how to fry fish hyderabadi",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry hyderabadi"
+    },
+    {
       "query": "how to fry fish in a deep fryer",
       "killed_by": "GENERIC_MATCH_ONLY",
       "rule": "its only domain word is one that matches a quarter of everything the miner returned",
       "matched": "deep"
+    },
+    {
+      "query": "how to fry fish in a pan",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pan"
+    },
+    {
+      "query": "how to fry fish in air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer"
+    },
+    {
+      "query": "how to fry fish in microwave oven",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry microwav oven"
+    },
+    {
+      "query": "how to fry fish in oven",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry oven"
+    },
+    {
+      "query": "how to fry fish jamaican style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry jamaican styl"
+    },
+    {
+      "query": "how to fry fish jana",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry jana"
+    },
+    {
+      "query": "how to fry fish jana in telugu",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "telugu"
+    },
+    {
+      "query": "how to fry fish kabab",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry kabab"
+    },
+    {
+      "query": "how to fry fish kashmiri",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry kashmiri"
+    },
+    {
+      "query": "how to fry fish kerala style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry kerala styl"
+    },
+    {
+      "query": "how to fry fish like a restaurant",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry like restaurant"
+    },
+    {
+      "query": "how to fry fish louisiana style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry louisiana styl"
+    },
+    {
+      "query": "how to fry fish malayalam",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "malayalam"
+    },
+    {
+      "query": "how to fry fish marathi",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "marathi"
+    },
+    {
+      "query": "how to fry fish masala",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry masala"
+    },
+    {
+      "query": "how to fry fish mathi",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry mathi"
+    },
+    {
+      "query": "how to fry fish oil",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry oil"
+    },
+    {
+      "query": "how to fry fish on a blackstone griddle",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "blackston fish fry griddl"
+    },
+    {
+      "query": "how to fry fish on air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer"
+    },
+    {
+      "query": "how to fry fish on induction",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry induction"
+    },
+    {
+      "query": "how to fry fish on oven",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry oven"
+    },
+    {
+      "query": "how to fry fish on pan",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pan"
+    },
+    {
+      "query": "how to fry fish on tawa",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry tawa"
+    },
+    {
+      "query": "how to fry fish on the stove",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry stov"
+    },
+    {
+      "query": "how to fry fish outside",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry outsid"
+    },
+    {
+      "query": "how to fry fish pakistani style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pakistani styl"
+    },
+    {
+      "query": "how to fry fish pakora",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pakora"
+    },
+    {
+      "query": "how to fry fish pan",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pan"
+    },
+    {
+      "query": "how to fry fish paplet",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry paplet"
+    },
+    {
+      "query": "how to fry fish pie",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pie"
+    },
+    {
+      "query": "how to fry fish pieces",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry piec"
+    },
+    {
+      "query": "how to fry fish properly",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry properly"
+    },
+    {
+      "query": "how to fry fish quickly",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry quickly"
+    },
+    {
+      "query": "how to fry fish recipe",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry recip"
+    },
+    {
+      "query": "how to fry fish restaurant style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry restaurant styl"
+    },
+    {
+      "query": "how to fry fish rohu",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry rohu"
+    },
+    {
+      "query": "how to fry fish roll",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry roll"
+    },
+    {
+      "query": "how to fry fish salmon",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry salmon"
+    },
+    {
+      "query": "how to fry fish sena",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry sena"
+    },
+    {
+      "query": "how to fry fish simple way",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry simpl way"
+    },
+    {
+      "query": "how to fry fish sinhala",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry sinhala"
+    },
+    {
+      "query": "how to fry fish skin",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry skin"
+    },
+    {
+      "query": "how to fry fish small",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry small"
+    },
+    {
+      "query": "how to fry fish sri lankan style",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry lankan sri styl"
+    },
+    {
+      "query": "how to fry fish tamil",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "tamil"
+    },
+    {
+      "query": "how to fry fish tasty",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry tasty"
+    },
+    {
+      "query": "how to fry fish tawa",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry tawa"
+    },
+    {
+      "query": "how to fry fish telugu",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "telugu"
+    },
+    {
+      "query": "how to fry fish tilapia",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry tilapia"
+    },
+    {
+      "query": "how to fry fish using air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer using"
+    },
+    {
+      "query": "how to fry fish using bread crumbs",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "bread crumb fish fry using"
+    },
+    {
+      "query": "how to fry fish using flour",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish flour fry using"
+    },
+    {
+      "query": "how to fry fish using flour and eggs",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "egg fish flour fry using"
+    },
+    {
+      "query": "how to fry fish using oven",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry oven using"
+    },
+    {
+      "query": "how to fry fish with air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer"
+    },
+    {
+      "query": "how to fry fish with corn flour",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "corn fish flour fry"
+    },
+    {
+      "query": "how to fry fish with cornmeal",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "cornmeal fish fry"
+    },
+    {
+      "query": "how to fry fish with flour and egg",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "egg fish flour fry"
+    },
+    {
+      "query": "how to fry fish with less oil",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry les oil"
+    },
+    {
+      "query": "how to fry fish without breaking",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "breaking fish fry without"
+    },
+    {
+      "query": "how to fry fish without flour",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish flour fry without"
+    },
+    {
+      "query": "how to fry fish without oil splatter",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry oil splatter without"
+    },
+    {
+      "query": "how to fry fresh fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fresh fry"
+    },
+    {
+      "query": "how to fry galunggong fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry galunggong"
+    },
+    {
+      "query": "how to fry gar fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry gar"
+    },
+    {
+      "query": "how to fry ghana fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry ghana"
+    },
+    {
+      "query": "how to fry ghanaian fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry ghanaian"
+    },
+    {
+      "query": "how to fry grouper fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry grouper"
+    },
+    {
+      "query": "how to fry grunt fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry grunt"
+    },
+    {
+      "query": "how to fry haddock fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry haddock"
+    },
+    {
+      "query": "how to fry hake fish without eggs and flour",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "egg fish flour fry hake without"
+    },
+    {
+      "query": "how to fry hake fish without flour",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish flour fry hake without"
+    },
+    {
+      "query": "how to fry halibut fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry halibut"
+    },
+    {
+      "query": "how to fry halwa fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry halwa"
+    },
+    {
+      "query": "how to fry hilsa fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry hilsa"
+    },
+    {
+      "query": "how to fry jack fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry jack"
+    },
+    {
+      "query": "how to fry jalebi fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry jalebi"
+    },
+    {
+      "query": "how to fry jhinga fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry jhinga"
+    },
+    {
+      "query": "how to fry kanava fish in malayalam",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "malayalam"
+    },
+    {
+      "query": "how to fry kanava fish in tamil",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "tamil"
+    },
+    {
+      "query": "how to fry katla fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry katla"
+    },
+    {
+      "query": "how to fry king fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry king"
+    },
+    {
+      "query": "how to fry king fish malayalam",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "malayalam"
+    },
+    {
+      "query": "how to fry kote fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry kote"
+    },
+    {
+      "query": "how to fry lady fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry lady"
+    },
+    {
+      "query": "how to fry lake fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry lake"
+    },
+    {
+      "query": "how to fry lepa fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry lepa"
+    },
+    {
+      "query": "how to fry lepo fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry lepo"
+    },
+    {
+      "query": "how to fry little fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry littl"
+    },
+    {
+      "query": "how to fry local fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry local"
+    },
+    {
+      "query": "how to fry mackerel fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry mackerel"
+    },
+    {
+      "query": "how to fry mandeli fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry mandeli"
+    },
+    {
+      "query": "how to fry marinated fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry marinated"
+    },
+    {
+      "query": "how to fry mathi fish in malayalam",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "malayalam"
+    },
+    {
+      "query": "how to fry mathi fish in tamil",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "tamil"
+    },
+    {
+      "query": "how to fry mullet fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry mullet"
+    },
+    {
+      "query": "how to fry panla fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry panla"
+    },
+    {
+      "query": "how to fry pompano fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pompano"
+    },
+    {
+      "query": "how to fry raw fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry raw"
+    },
+    {
+      "query": "how to fry rawas fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry rawa"
+    },
+    {
+      "query": "how to fry red fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry red"
+    },
+    {
+      "query": "how to fry rohu fish in air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer rohu"
+    },
+    {
+      "query": "how to fry roopchand fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry roopchand"
+    },
+    {
+      "query": "how to fry rupchanda fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry rupchanda"
+    },
+    {
+      "query": "how to fry small fish crispy",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "crispy fish fry small"
+    },
+    {
+      "query": "how to fry surmai fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry surmai"
+    },
+    {
+      "query": "how to fry the fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry"
+    },
+    {
+      "query": "how to fry tilapia fish in a pan",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry pan tilapia"
+    },
+    {
+      "query": "how to fry tilapia fish in air fryer",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "air fish fry fryer tilapia"
+    },
+    {
+      "query": "how to fry trout fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry trout"
+    },
+    {
+      "query": "how to fry tuna fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry tuna"
+    },
+    {
+      "query": "how to fry vanjaram fish in tamil",
+      "killed_by": "QUALIFIER_NOISE",
+      "rule": "autocomplete tail, not a topic",
+      "matched": "tamil"
+    },
+    {
+      "query": "how to fry varal fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry varal"
+    },
+    {
+      "query": "how to fry vaval fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry vaval"
+    },
+    {
+      "query": "how to fry yellowtail fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry yellowtail"
+    },
+    {
+      "query": "how to fry your fish",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "fish fry"
     },
     {
       "query": "how to get abyssal zone warframe",
@@ -4020,6 +5076,12 @@
       "matched": "deep"
     },
     {
+      "query": "how to get gravity core in mobile legends",
+      "killed_by": "OFF_DOMAIN",
+      "rule": "shares no vocabulary with the domain seeds",
+      "matched": "core get gravity legend mobil"
+    },
+    {
       "query": "how to get gulper eel fisch",
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
@@ -4042,12 +5104,6 @@
       "killed_by": "QUALIFIER_NOISE",
       "rule": "autocomplete tail, not a topic",
       "matched": "fisch"
-    },
-    {
-      "query": "how to make deep fried fish crispy",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
     },
     {
       "query": "how to make deep fry fish",
@@ -4314,250 +5370,136 @@
       "matched": "creatur deep kill sea"
     },
     {
-      "query": "how deep down is the earth's core",
-      "killed_by": "NEAR_DUPLICATE",
-      "rule": "same question with qualifiers added",
-      "matched": "how deep earth core"
-    },
-    {
-      "query": "how deep austin stone",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep breathing works",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep does the ocean get",
-      "killed_by": "VAGUE",
-      "rule": "names no subject beyond the domain's own core words",
-      "matched": "?how sea"
-    },
-    {
-      "query": "how deep is earth's core",
-      "killed_by": "NEAR_DUPLICATE",
-      "rule": "identical question key",
-      "matched": "how deep earth core"
-    },
-    {
-      "query": "how deep is the earth's core",
-      "killed_by": "NEAR_DUPLICATE",
-      "rule": "identical question key",
-      "matched": "how deep earth core"
-    },
-    {
-      "query": "how deep is the ocean harry james",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "deep harry jam ocean"
-    },
-    {
-      "query": "how deep is the ocean kaye",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "deep kaye ocean"
-    },
-    {
-      "query": "how deep is the ocean piano trio",
-      "killed_by": "NEAR_DUPLICATE_OF_MADE",
-      "rule": "a made question plus an autocomplete tail",
-      "matched": "deep ocean piano trio"
-    },
-    {
-      "query": "how deep is the ocean song original",
-      "killed_by": "QUALIFIER_NOISE",
-      "rule": "autocomplete tail, not a topic",
-      "matched": "song"
-    },
-    {
-      "query": "how deep love lyrics",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep natok",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep rock city worship",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep sisqo",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep would a bullet go into the ground",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how deep you can go in the ocean",
-      "killed_by": "VAGUE",
-      "rule": "names no subject beyond the domain's own core words",
-      "matched": "?how sea"
-    },
-    {
-      "query": "how deep your love remix",
-      "killed_by": "GENERIC_MATCH_ONLY",
-      "rule": "its only domain word is one that matches a quarter of everything the miner returned",
-      "matched": "deep"
-    },
-    {
-      "query": "how to fish fry kannada",
-      "killed_by": "QUALIFIER_NOISE",
-      "rule": "autocomplete tail, not a topic",
-      "matched": "kannada"
-    },
-    {
-      "query": "how to fish fry video",
-      "killed_by": "QUALIFIER_NOISE",
-      "rule": "autocomplete tail, not a topic",
-      "matched": "video"
-    },
-    {
-      "query": "how to fry dry fish in malayalam",
-      "killed_by": "QUALIFIER_NOISE",
-      "rule": "autocomplete tail, not a topic",
-      "matched": "malayalam"
-    },
-    {
       "query": "how to get ocean monument trim",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "video game item"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "video game"
     },
     {
       "query": "how to beat ocean monument bedrock",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "video game mechanics"
-    },
-    {
-      "query": "how deep are pools",
-      "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "swimming pools, not ocean science"
-    },
-    {
-      "query": "how deep fry fish",
-      "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
-    },
-    {
-      "query": "how long to fry fish",
-      "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
-    },
-    {
-      "query": "how deep earth core",
-      "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "geology, not ocean science"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "video game"
     },
     {
       "query": "how to make fried fish crispy",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
+    },
+    {
+      "query": "how to fry fish",
+      "killed_by": "OFF_DOMAIN_RELEVANCE",
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
+    },
+    {
+      "query": "how long to fry fish",
+      "killed_by": "OFF_DOMAIN_RELEVANCE",
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry fish fillet",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry fish with flour",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry fish without oil",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
+    },
+    {
+      "query": "how deep fry shrimp",
+      "killed_by": "OFF_DOMAIN_RELEVANCE",
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how long to cook fried fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how much time to fry fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry basa fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry bombil fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry bream fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry cod fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry croaker fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry delicious fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry dorado fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry dory fish",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     },
     {
       "query": "how to fry dry fish without smell",
       "killed_by": "OFF_DOMAIN_RELEVANCE",
-      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-3.5-flash-lite)",
-      "matched": "cooking"
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
+    },
+    {
+      "query": "how to fry escovitch fish jamaican style",
+      "killed_by": "OFF_DOMAIN_RELEVANCE",
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
+    },
+    {
+      "query": "how to make deep fried fish",
+      "killed_by": "OFF_DOMAIN_RELEVANCE",
+      "rule": "not inside \"Deep sea and ocean science\" (gemini/gemini-2.5-flash)",
+      "matched": "cooking recipe"
     }
   ],
   "queue": [
@@ -6479,36 +7421,163 @@
         "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier"
       },
       "reason": "Middle of the field: title gap 0.65, demand 0.24, opportunity 0.60."
-    }
-  ],
-  "killed": [],
-  "unmeasured": [
+    },
     {
-      "query": "what is brine pool",
-      "status": "no_competition_score",
-      "demand_without_competition": 0.2901,
-      "meets_floor_on_free_signals": true,
+      "slug": "what-do-goby-fish-eat",
+      "domain": "deep-sea-ocean-science",
+      "title": "What do goby fish eat?",
+      "query": "what do goby fish eat",
+      "gate": {
+        "verdict": "passed",
+        "failed": [],
+        "reason": "demand 0.205 clears the 0.16 floor and title gap 0.95 clears the 0.3 saturation ceiling."
+      },
       "demand": {
-        "autocomplete_completions": 1,
+        "demand_index": 0.2046,
+        "autocomplete_completions": 3,
         "exact_in_autocomplete": true,
-        "corpus_breadth": 1,
-        "key_term": "brine",
+        "corpus_breadth": 0,
+        "key_term": "eat",
         "key_term_completions": 10,
-        "key_term_corpus_breadth": 1,
+        "key_term_corpus_breadth": 0,
         "sample_completions": [
-          "what is brine pool"
+          "what do goby fish eat",
+          "goby fish eating",
+          "goby fish feeding"
         ],
+        "caveat": "autocomplete presence, NOT search volume",
+        "corpus_caveat": "breadth is measured against research/broad_mined.json's 8-seed pass for this domain, not a dedicated deep mine. It is comparable across domains scored this way and is NOT directly comparable to deep sea's mined_queries.json.",
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:20:17.076270+00:00"
+          "fetched_utc": "2026-11-28T18:45:14.978058+00:00"
         }
-      }
+      },
+      "competition": {
+        "opportunity_score": 0.754,
+        "title_gap": 0.95,
+        "title_coverage_mean": 0.433,
+        "strong_match_count": 1,
+        "results_examined": 20,
+        "median_views": 24092.5,
+        "p90_views": 235107,
+        "median_subscribers": 14800.0,
+        "channels_under_100k_subs": 15,
+        "median_age_days": 793,
+        "published_last_365d": 1,
+        "interpretation": "1 of 20 ranking titles squarely answer the query",
+        "components": {
+          "title_gap": 0.95,
+          "incumbent_subs": 0.404,
+          "view_ceiling": 0.374,
+          "staleness": 0.95
+        },
+        "provenance": {
+          "endpoint": "https://www.googleapis.com/youtube/v3",
+          "calls": [
+            "search.list",
+            "videos.list",
+            "channels.list"
+          ],
+          "region": "US",
+          "language": "en",
+          "order": "relevance",
+          "fetched_utc": "2026-11-28T18:45:12.865220+00:00"
+        }
+      },
+      "combined": {
+        "combined_score": 0.3928,
+        "trend_multiplier": 1.0,
+        "trend_note": "no Trends data; neutral",
+        "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier"
+      },
+      "reason": "Open field (95% of top-20 titles miss the question) but thin demand (0.20) -- uncontested because few ask it."
     }
   ],
-  "parts_of_episodes": [],
-  "meets_floor_on_free_signals": [
-    "what is brine pool"
+  "killed": [
+    {
+      "slug": "where-to-find-gulper-eel-dredge",
+      "domain": "deep-sea-ocean-science",
+      "title": "Where to find gulper eel dredge?",
+      "query": "where to find gulper eel dredge",
+      "gate": {
+        "verdict": "killed_provisional",
+        "failed": [
+          "saturation"
+        ],
+        "measurement": {
+          "demand_index": 0.2162,
+          "demand_floor": 0.16,
+          "title_gap": 0.3,
+          "saturation_ceiling": 0.3,
+          "autocomplete_completions": 1,
+          "corpus_breadth": 0
+        },
+        "reason": "title gap 0.30 is at or below the 0.3 saturation ceiling: 14 of the top 20 titles already answer this question squarely.",
+        "what_would_settle_it": "Re-measure with a larger result set and on a different day; 20 results at one moment is thin evidence to end a topic on."
+      },
+      "demand": {
+        "demand_index": 0.2162,
+        "autocomplete_completions": 1,
+        "exact_in_autocomplete": true,
+        "corpus_breadth": 0,
+        "key_term": "find",
+        "key_term_completions": 10,
+        "key_term_corpus_breadth": 0,
+        "sample_completions": [
+          "where to find gulper eel dredge"
+        ],
+        "caveat": "autocomplete presence, NOT search volume",
+        "corpus_caveat": "breadth is measured against research/broad_mined.json's 8-seed pass for this domain, not a dedicated deep mine. It is comparable across domains scored this way and is NOT directly comparable to deep sea's mined_queries.json.",
+        "provenance": {
+          "endpoint": "https://suggestqueries.google.com/complete/search",
+          "surface": "youtube_autocomplete",
+          "fetched_utc": "2026-11-28T18:45:15.892359+00:00"
+        }
+      },
+      "competition": {
+        "opportunity_score": 0.448,
+        "title_gap": 0.3,
+        "title_coverage_mean": 0.675,
+        "strong_match_count": 14,
+        "results_examined": 20,
+        "median_views": 5101.5,
+        "p90_views": 1421070,
+        "median_subscribers": 507.0,
+        "channels_under_100k_subs": 18,
+        "median_age_days": 577,
+        "published_last_365d": 6,
+        "interpretation": "14 of 20 ranking titles squarely answer the query",
+        "components": {
+          "title_gap": 0.3,
+          "incumbent_subs": 0.614,
+          "view_ceiling": 0.47,
+          "staleness": 0.7
+        },
+        "provenance": {
+          "endpoint": "https://www.googleapis.com/youtube/v3",
+          "calls": [
+            "search.list",
+            "videos.list",
+            "channels.list"
+          ],
+          "region": "US",
+          "language": "en",
+          "order": "relevance",
+          "fetched_utc": "2026-11-28T18:45:14.006466+00:00"
+        }
+      },
+      "combined": {
+        "combined_score": 0.3112,
+        "trend_multiplier": 1.0,
+        "trend_note": "no Trends data; neutral",
+        "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier"
+      },
+      "reason": "Middle of the field: title gap 0.30, demand 0.22, opportunity 0.45."
+    }
   ],
-  "queue_length": 27
+  "unmeasured": [],
+  "parts_of_episodes": [],
+  "meets_floor_on_free_signals": [],
+  "queue_length": 28
 }

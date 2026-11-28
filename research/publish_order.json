@@ -22,7 +22,7 @@
       "pin_errors"
     ]
   },
-  "generated_at": "2026-11-21T11:09:54.446578+00:00",
+  "generated_at": "2026-11-28T18:44:33.827398+00:00",
   "generator": "research/publish_order.py",
   "rule": "pov/topic-taxonomy.json: 'Rank candidates by (search demand / competition).' Implemented as a hard GATE on both axes, then a geometric combined score among survivors.",
   "gate": {
@@ -146,15 +146,15 @@
       ],
       "reason": "title gap 0.20 is at or below the 0.3 saturation ceiling: 16 of the top 20 titles already answer this question squarely.",
       "measurement": {
-        "demand_index": 0.3417,
+        "demand_index": 0.3717,
         "demand_floor": 0.16,
         "title_gap": 0.2,
         "saturation_ceiling": 0.3,
-        "autocomplete_completions": 0,
+        "autocomplete_completions": 4,
         "corpus_breadth": 0
       },
       "what_would_settle_it": "Re-measure with a larger result set and on a different day; 20 results at one moment is thin evidence to end a topic on.",
-      "demand_index": 0.3417,
+      "demand_index": 0.3717,
       "opportunity_score": 0.325,
       "title_gap": 0.2
     }
@@ -382,6 +382,16 @@
       "status": "no_competition_score"
     },
     {
+      "slug": "what-is-brine-solution",
+      "query": "how does a brine pool form on the ocean floor",
+      "status": "no_competition_score"
+    },
+    {
+      "slug": "what-is-brine-water",
+      "query": "what is brine water",
+      "status": "no_competition_score"
+    },
+    {
       "slug": "what-is-carbon-fiber-made-of",
       "query": "what is carbon fiber made of",
       "status": "no_competition_score"
@@ -537,7 +547,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:45.121638+00:00"
+          "fetched_utc": "2026-11-28T18:44:24.605942+00:00"
         }
       },
       "competition": {
@@ -610,13 +620,13 @@
         "sample_completions": [
           "how big is a colossal squid",
           "how big is a giant squid",
-          "how long is a giant squid"
+          "how big can a giant squid get"
         ],
         "caveat": "autocomplete presence, NOT search volume",
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:48.864791+00:00"
+          "fetched_utc": "2026-11-28T18:44:28.270773+00:00"
         }
       },
       "competition": {
@@ -694,7 +704,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:36.741097+00:00"
+          "fetched_utc": "2026-11-28T18:44:16.247519+00:00"
         }
       },
       "competition": {
@@ -772,7 +782,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:40.464239+00:00"
+          "fetched_utc": "2026-11-28T18:44:19.975394+00:00"
         }
       },
       "competition": {
@@ -832,11 +842,11 @@
       "gate": {
         "verdict": "passed",
         "failed": [],
-        "reason": "demand 0.716 clears the 0.16 floor and title gap 0.40 clears the 0.3 saturation ceiling."
+        "reason": "demand 0.723 clears the 0.16 floor and title gap 0.40 clears the 0.3 saturation ceiling."
       },
       "demand": {
-        "demand_index": 0.7157,
-        "autocomplete_completions": 3,
+        "demand_index": 0.7232,
+        "autocomplete_completions": 4,
         "exact_in_autocomplete": true,
         "corpus_breadth": 90,
         "key_term": "midnight",
@@ -844,6 +854,7 @@
         "key_term_corpus_breadth": 93,
         "sample_completions": [
           "what is the midnight zone",
+          "what does the midnight zone look like",
           "what lurks in the midnight zone",
           "what lives in the midnight zone"
         ],
@@ -851,7 +862,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:54.446110+00:00"
+          "fetched_utc": "2026-11-28T18:44:33.826910+00:00"
         }
       },
       "competition": {
@@ -892,7 +903,7 @@
         "breakouts": 0,
         "status": "ok"
       },
-      "combined_score": 0.5371,
+      "combined_score": 0.5399,
       "trend_multiplier": 1.0,
       "trend_note": "Trends series not quotable; neutral",
       "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier",
@@ -923,16 +934,16 @@
         "key_term_corpus_breadth": 1,
         "sample_completions": [
           "why deep sea creatures get creepier the deeper you go",
+          "why do deep sea creatures get creepier the deeper you go",
           "why deep sea creatures are scary",
           "creepiest deep sea creatures",
-          "deep sea creatures myths",
-          "deep sea creatures weird"
+          "deep sea creatures myths"
         ],
         "caveat": "autocomplete presence, NOT search volume",
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:42.318887+00:00"
+          "fetched_utc": "2026-11-28T18:44:21.835389+00:00"
         }
       },
       "competition": {
@@ -1011,7 +1022,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:41.390344+00:00"
+          "fetched_utc": "2026-11-28T18:44:20.899369+00:00"
         }
       },
       "competition": {
@@ -1089,7 +1100,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:49.800243+00:00"
+          "fetched_utc": "2026-11-28T18:44:29.190295+00:00"
         }
       },
       "competition": {
@@ -1142,87 +1153,6 @@
       "gate_overridden": false
     },
     {
-      "slug": "08-what-creatures-live-in-the-deep-sea",
-      "script": "scripts/08-what-creatures-live-in-the-deep-sea.md",
-      "title": "What creatures live in the deep sea?",
-      "query": "what creatures live in the deep sea",
-      "gate": {
-        "verdict": "passed",
-        "failed": [],
-        "reason": "demand 0.571 clears the 0.16 floor and title gap 0.60 clears the 0.3 saturation ceiling."
-      },
-      "demand": {
-        "demand_index": 0.571,
-        "autocomplete_completions": 7,
-        "exact_in_autocomplete": false,
-        "corpus_breadth": 2,
-        "key_term": "live",
-        "key_term_completions": 10,
-        "key_term_corpus_breadth": 29,
-        "sample_completions": [
-          "what animals live in the dead sea",
-          "what creatures live in the midnight zone of the deep sea",
-          "what creatures live deep in the ocean",
-          "creatures living in the deep sea",
-          "creatures living in the deepest sea"
-        ],
-        "caveat": "autocomplete presence, NOT search volume",
-        "provenance": {
-          "endpoint": "https://suggestqueries.google.com/complete/search",
-          "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:43.245261+00:00"
-        }
-      },
-      "competition": {
-        "opportunity_score": 0.444,
-        "title_gap": 0.6,
-        "title_coverage_mean": 0.487,
-        "strong_match_count": 8,
-        "results_examined": 20,
-        "median_views": 3509991.5,
-        "p90_views": 10970088,
-        "median_subscribers": 510000.0,
-        "channels_under_100k_subs": 2,
-        "median_age_days": 476,
-        "published_last_365d": 7,
-        "interpretation": "8 of 20 ranking titles squarely answer the query",
-        "components": {
-          "title_gap": 0.6,
-          "incumbent_subs": 0.185,
-          "view_ceiling": 0.065,
-          "staleness": 0.65
-        },
-        "provenance": {
-          "endpoint": "https://www.googleapis.com/youtube/v3",
-          "calls": [
-            "search.list",
-            "videos.list",
-            "channels.list"
-          ],
-          "region": "US",
-          "language": "en",
-          "order": "relevance",
-          "fetched_utc": "2026-08-30T20:51:34.634395+00:00"
-        }
-      },
-      "trend": {
-        "direction_12m": "rising",
-        "verdict": "direction NOT QUOTABLE - low_resolution; only the rising/breakout queries are usable here",
-        "breakouts": 0,
-        "status": "ok"
-      },
-      "combined_score": 0.5035,
-      "trend_multiplier": 1.0,
-      "trend_note": "Trends series not quotable; neutral",
-      "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier",
-      "reason": "Middle of the field: title gap 0.60, demand 0.57, opportunity 0.44.",
-      "queue_position": 9,
-      "source": "COMBINED_SCORE",
-      "pinned": false,
-      "overridden_gate_verdict": null,
-      "gate_overridden": false
-    },
-    {
       "slug": "09-what-is-the-scariest-deep-sea-creature",
       "script": "scripts/09-what-is-the-scariest-deep-sea-creature.md",
       "title": "What is the scariest deep sea creature?",
@@ -1251,7 +1181,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:44.186316+00:00"
+          "fetched_utc": "2026-11-28T18:44:23.708872+00:00"
         }
       },
       "competition": {
@@ -1297,6 +1227,87 @@
       "trend_note": "Trends series not quotable; neutral",
       "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier",
       "reason": "CONTESTED DESPITE THE GAP: 90% lexical title gap, but median 2,505,612 views and 1,295,000 subs in the top 20. Coverage is word-matching, so incumbents answering the same question in different words score as a miss. Treat the gap here as overstated.",
+      "queue_position": 9,
+      "source": "COMBINED_SCORE",
+      "pinned": false,
+      "overridden_gate_verdict": null,
+      "gate_overridden": false
+    },
+    {
+      "slug": "08-what-creatures-live-in-the-deep-sea",
+      "script": "scripts/08-what-creatures-live-in-the-deep-sea.md",
+      "title": "What creatures live in the deep sea?",
+      "query": "what creatures live in the deep sea",
+      "gate": {
+        "verdict": "passed",
+        "failed": [],
+        "reason": "demand 0.564 clears the 0.16 floor and title gap 0.60 clears the 0.3 saturation ceiling."
+      },
+      "demand": {
+        "demand_index": 0.5635,
+        "autocomplete_completions": 6,
+        "exact_in_autocomplete": false,
+        "corpus_breadth": 2,
+        "key_term": "live",
+        "key_term_completions": 10,
+        "key_term_corpus_breadth": 29,
+        "sample_completions": [
+          "what animals live in the dead sea",
+          "what creatures live in the midnight zone of the deep sea",
+          "what creatures live deep in the ocean",
+          "creatures living in the deep sea",
+          "what creatures live in the ocean"
+        ],
+        "caveat": "autocomplete presence, NOT search volume",
+        "provenance": {
+          "endpoint": "https://suggestqueries.google.com/complete/search",
+          "surface": "youtube_autocomplete",
+          "fetched_utc": "2026-11-28T18:44:22.773190+00:00"
+        }
+      },
+      "competition": {
+        "opportunity_score": 0.444,
+        "title_gap": 0.6,
+        "title_coverage_mean": 0.487,
+        "strong_match_count": 8,
+        "results_examined": 20,
+        "median_views": 3509991.5,
+        "p90_views": 10970088,
+        "median_subscribers": 510000.0,
+        "channels_under_100k_subs": 2,
+        "median_age_days": 476,
+        "published_last_365d": 7,
+        "interpretation": "8 of 20 ranking titles squarely answer the query",
+        "components": {
+          "title_gap": 0.6,
+          "incumbent_subs": 0.185,
+          "view_ceiling": 0.065,
+          "staleness": 0.65
+        },
+        "provenance": {
+          "endpoint": "https://www.googleapis.com/youtube/v3",
+          "calls": [
+            "search.list",
+            "videos.list",
+            "channels.list"
+          ],
+          "region": "US",
+          "language": "en",
+          "order": "relevance",
+          "fetched_utc": "2026-08-30T20:51:34.634395+00:00"
+        }
+      },
+      "trend": {
+        "direction_12m": "rising",
+        "verdict": "direction NOT QUOTABLE - low_resolution; only the rising/breakout queries are usable here",
+        "breakouts": 0,
+        "status": "ok"
+      },
+      "combined_score": 0.5002,
+      "trend_multiplier": 1.0,
+      "trend_note": "Trends series not quotable; neutral",
+      "formula": "sqrt(demand_index * opportunity_score) * trend_multiplier",
+      "reason": "Middle of the field: title gap 0.60, demand 0.56, opportunity 0.44.",
       "queue_position": 10,
       "source": "COMBINED_SCORE",
       "pinned": false,
@@ -1329,7 +1340,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:53.518811+00:00"
+          "fetched_utc": "2026-11-28T18:44:32.907202+00:00"
         }
       },
       "competition": {
@@ -1404,7 +1415,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:52.592561+00:00"
+          "fetched_utc": "2026-11-28T18:44:31.983712+00:00"
         }
       },
       "competition": {
@@ -1481,7 +1492,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:39.529762+00:00"
+          "fetched_utc": "2026-11-28T18:44:19.044573+00:00"
         }
       },
       "competition": {
@@ -1559,7 +1570,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:50.722107+00:00"
+          "fetched_utc": "2026-11-28T18:44:30.136784+00:00"
         }
       },
       "competition": {
@@ -1636,7 +1647,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:47.926407+00:00"
+          "fetched_utc": "2026-11-28T18:44:27.359189+00:00"
         }
       },
       "competition": {
@@ -1715,7 +1726,7 @@
         "provenance": {
           "endpoint": "https://suggestqueries.google.com/complete/search",
           "surface": "youtube_autocomplete",
-          "fetched_utc": "2026-11-21T11:09:37.671940+00:00"
+          "fetched_utc": "2026-11-28T18:44:17.185409+00:00"
         }
       },
       "competition": {

@@ -68,18 +68,6 @@
     "gemini/gemini-2.5-flash": [
       {
         "lane": "describe",
-        "latency_s": 11.6,
-        "outcome": "answered",
-        "ts": "2026-11-27T08:57:40Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 11.8,
-        "outcome": "answered",
-        "ts": "2026-11-27T08:58:13Z"
-      },
-      {
-        "lane": "describe",
         "latency_s": 9.2,
         "outcome": "answered",
         "ts": "2026-11-27T08:58:44Z"
@@ -185,6 +173,18 @@
         "latency_s": 11.3,
         "outcome": "answered",
         "ts": "2026-11-28T08:21:43Z"
+      },
+      {
+        "lane": "weekly-score",
+        "latency_s": 29.6,
+        "outcome": "answered",
+        "ts": "2026-11-28T18:45:03Z"
+      },
+      {
+        "lane": "weekly-score",
+        "latency_s": 5.5,
+        "outcome": "answered",
+        "ts": "2026-11-28T18:45:11Z"
       }
     ],
     "gemini/gemini-2.5-flash-lite": [

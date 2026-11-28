@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-11-21T11:20:16.128137+00:00",
+  "measured_at": "2026-11-28T18:45:14.006697+00:00",
   "generator": "research/competition.py",
   "source": "YouTube Data API v3 (search.list, videos.list, channels.list)",
   "key_source": "environment $YOUTUBE_API_KEY",
@@ -13,244 +13,42 @@
   "domain_summary": {},
   "results": [
     {
-      "query": "what is brine water",
+      "query": "what do goby fish eat",
       "status": "ok",
       "results_examined": 20,
       "title_match": {
         "status": "ok",
         "n": 20,
-        "mean_coverage": 0.55,
+        "mean_coverage": 0.433,
         "max_coverage": 1.0,
-        "strong_match_count": 4,
-        "strong_match_rate": 0.2,
-        "loose_match_rate": 0.1,
-        "gap_signal": 0.8,
-        "interpretation": "4 of 20 ranking titles squarely answer the query"
+        "strong_match_count": 1,
+        "strong_match_rate": 0.05,
+        "loose_match_rate": 0.65,
+        "gap_signal": 0.95,
+        "interpretation": "1 of 20 ranking titles squarely answer the query"
       },
       "view_profile": {
-        "median": 153903.5,
-        "p90": 1370162,
-        "max": 2466478,
+        "median": 24092.5,
+        "p90": 235107,
+        "max": 2278089,
         "n": 20
       },
       "incumbents": {
-        "median_subscribers": 89600.0,
-        "max_subscribers": 21200000,
-        "under_100k_subs": 10,
+        "median_subscribers": 14800.0,
+        "max_subscribers": 5530000,
+        "under_100k_subs": 15,
         "n": 20
       },
       "recency": {
-        "median_age_days": 932,
-        "published_last_365d": 2,
-        "n": 20
-      },
-      "opportunity_score": 0.632,
-      "opportunity_components": {
-        "title_gap": 0.8,
-        "incumbent_subs": 0.293,
-        "view_ceiling": 0.259,
-        "staleness": 0.9
-      },
-      "opportunity_weights": {
-        "title_gap": 0.5,
-        "incumbent_subs": 0.2,
-        "view_ceiling": 0.15,
-        "staleness": 0.15
-      },
-      "score_definition": "0-1, higher = more room for a new entrant. 50% title gap (share of top results whose title does NOT squarely answer the query), 20% small incumbent channels, 15% low view ceiling, 15% stale results. Log-scaled against a 10M cap for views and subscribers.",
-      "provenance": {
-        "endpoint": "https://www.googleapis.com/youtube/v3",
-        "calls": [
-          "search.list",
-          "videos.list",
-          "channels.list"
-        ],
-        "region": "US",
-        "language": "en",
-        "order": "relevance",
-        "fetched_utc": "2026-11-21T11:20:14.969851+00:00"
-      },
-      "top_results": [
-        {
-          "title": "What is Brine\ud83d\ude44\ud83d\ude28\u274c#shorts #ytshorts #chemistry #jee #jeeadvanced",
-          "views": 7408,
-          "subs": 2830000,
-          "published_at": "2023-05-17T13:00:42Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Water Under Water: The Mystery of Brine Pools",
-          "views": 164768,
-          "subs": 296,
-          "published_at": "2025-09-06T10:30:13Z",
-          "coverage": 1.0
-        },
-        {
-          "title": "Wet Brine Is The Secret For Perfect Chicken Wings",
-          "views": 416425,
-          "subs": 21200000,
-          "published_at": "2025-10-12T17:01:20Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Brining chicken \ud83d\udc14",
-          "views": 2466478,
-          "subs": 6380000,
-          "published_at": "2024-05-06T10:47:15Z",
-          "coverage": 0.0
-        },
-        {
-          "title": "The Secret Life of Brine Pools",
-          "views": 1370162,
-          "subs": 1080000,
-          "published_at": "2022-04-05T11:00:15Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Turning Seawater Brine Into Opportunity in Tenerife",
-          "views": 10930,
-          "subs": 7320,
-          "published_at": "2024-09-17T13:00:06Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Watching a Salt Well Give Up Its Water",
-          "views": 12157,
-          "subs": 715000,
-          "published_at": "2026-11-20T05:00:46Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Desalination: Turning brine into a resource?",
-          "views": 17566,
-          "subs": 1930,
-          "published_at": "2022-07-27T14:24:19Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Turkey Brine Recipe \ud83e\udd83 #food #foodie #shorts",
-          "views": 229139,
-          "subs": 495000,
-          "published_at": "2026-11-15T22:40:07Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "You need to be doing this: brine your chicken (trust me)",
-          "views": 404192,
-          "subs": 150000,
-          "published_at": "2024-07-05T16:01:03Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "The Perfect Brine For Chicken",
-          "views": 818778,
-          "subs": 2550000,
-          "published_at": "2025-08-17T16:53:05Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "HOW \u2502 Saudi Arabia Plans to Solve the Brine Challenge for the World\u2019s Largest Artificial River",
-          "views": 2041,
-          "subs": 1450,
-          "published_at": "2024-05-30T16:00:43Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Have you tried on a brine lake yet?",
-          "views": 76945,
-          "subs": 80,
-          "published_at": "2023-02-06T14:50:15Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "How Do These Deadly Lakes Form on the Ocean Seafloor?",
-          "views": 2115898,
-          "subs": 613000,
-          "published_at": "2024-10-03T10:00:27Z",
-          "coverage": 0.0
-        },
-        {
-          "title": "HOW MUCH WATER should be in my WATER SOFTENER BRINE TANK?",
-          "views": 381611,
-          "subs": 104000,
-          "published_at": "2020-11-07T10:00:26Z",
-          "coverage": 1.0
-        },
-        {
-          "title": "Nasty Brine Tank For A Water Softener - What Does The Inside Of An Empty Water Softener Brine Tank",
-          "views": 259607,
-          "subs": 11300,
-          "published_at": "2023-12-18T00:00:08Z",
-          "coverage": 1.0
-        },
-        {
-          "title": "How To Brine: The Secret To Moist, Flavorful Food",
-          "views": 10163,
-          "subs": 75200,
-          "published_at": "2023-11-18T20:40:21Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Chicken Brine \ud83e\udd10\ud83d\udc14\ud83d\udca6 #shorts",
-          "views": 121526,
-          "subs": 6310,
-          "published_at": "2024-01-09T19:07:46Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "Brine Pools are Basically Underwater Lakes #shorts #interestingfacts #nature",
-          "views": 143039,
-          "subs": 4110,
-          "published_at": "2024-04-30T19:35:24Z",
-          "coverage": 0.5
-        },
-        {
-          "title": "How a water softener works : brine tank fill",
-          "views": 113928,
-          "subs": 1080,
-          "published_at": "2019-01-13T14:50:15Z",
-          "coverage": 1.0
-        }
-      ],
-      "domain": null
-    },
-    {
-      "query": "what is brine solution",
-      "status": "ok",
-      "results_examined": 20,
-      "title_match": {
-        "status": "ok",
-        "n": 20,
-        "mean_coverage": 0.625,
-        "max_coverage": 1.0,
-        "strong_match_count": 7,
-        "strong_match_rate": 0.35,
-        "loose_match_rate": 0.1,
-        "gap_signal": 0.65,
-        "interpretation": "7 of 20 ranking titles squarely answer the query"
-      },
-      "view_profile": {
-        "median": 20591.5,
-        "p90": 632784,
-        "max": 1340582,
-        "n": 20
-      },
-      "incumbents": {
-        "median_subscribers": 27500.0,
-        "max_subscribers": 3080000,
-        "under_100k_subs": 12,
-        "n": 20
-      },
-      "recency": {
-        "median_age_days": 1187,
+        "median_age_days": 793,
         "published_last_365d": 1,
         "n": 20
       },
-      "opportunity_score": 0.598,
+      "opportunity_score": 0.754,
       "opportunity_components": {
-        "title_gap": 0.65,
-        "incumbent_subs": 0.366,
-        "view_ceiling": 0.384,
+        "title_gap": 0.95,
+        "incumbent_subs": 0.404,
+        "view_ceiling": 0.374,
         "staleness": 0.95
       },
       "opportunity_weights": {
@@ -270,148 +68,350 @@
         "region": "US",
         "language": "en",
         "order": "relevance",
-        "fetched_utc": "2026-11-21T11:20:16.128014+00:00"
+        "fetched_utc": "2026-11-28T18:45:12.865220+00:00"
       },
       "top_results": [
         {
-          "title": "Understanding &quot;Brine Solution&quot;: A Guide for English Learners",
-          "views": 76,
-          "subs": 17800,
-          "published_at": "2023-12-24T20:25:31Z",
-          "coverage": 1.0
+          "title": "Saltwater Gobies 101: How YOU can Properly Keep These Fish!",
+          "views": 36007,
+          "subs": 55900,
+          "published_at": "2025-10-24T00:01:08Z",
+          "coverage": 0.333
         },
         {
-          "title": "Electrolysis of Brine | Reactions | Chemistry | FuseSchool",
-          "views": 632784,
-          "subs": 934000,
-          "published_at": "2015-12-07T13:10:37Z",
-          "coverage": 0.5
+          "title": "The Basics of Watchman Goby Care!",
+          "views": 15082,
+          "subs": 119000,
+          "published_at": "2025-04-15T16:00:51Z",
+          "coverage": 0.333
         },
         {
-          "title": "Desalination: Turning brine into a resource?",
-          "views": 17566,
-          "subs": 1930,
-          "published_at": "2022-07-27T14:24:19Z",
-          "coverage": 0.5
+          "title": "Water Cow GOBY Feeding Video",
+          "views": 2209,
+          "subs": 6090,
+          "published_at": "2020-04-26T17:15:55Z",
+          "coverage": 0.333
         },
         {
-          "title": "What is Brine Solution?",
-          "views": 3784,
-          "subs": 4370,
-          "published_at": "2024-12-10T16:19:43Z",
-          "coverage": 1.0
+          "title": "Bumblebee Goby Care: Tiny Fish with Big Personality",
+          "views": 3007,
+          "subs": 3230,
+          "published_at": "2024-12-18T23:48:11Z",
+          "coverage": 0.667
         },
         {
-          "title": "HOW TO MAKE A QUICK BRINE SOLUTION USING 4 INGREDIENTS FOR FRIED CHICKEN | HOW TO BRINE CHICKEN",
-          "views": 22535,
-          "subs": 1020,
-          "published_at": "2024-09-28T03:55:26Z",
-          "coverage": 1.0
+          "title": "What You Need To Know - Green Mandarin Goby Dragonet Care Guide - Live Copepod Feeding &amp; Diet",
+          "views": 30669,
+          "subs": 5330,
+          "published_at": "2022-01-04T20:12:04Z",
+          "coverage": 0.333
         },
         {
-          "title": "Electrolysis of Brine",
-          "views": 83655,
-          "subs": 24900,
-          "published_at": "2017-09-11T13:10:49Z",
-          "coverage": 0.5
+          "title": "Best Freshwater Gobies for your Fish Tank | Find The Perfect Goby for Your Aquarium!",
+          "views": 61861,
+          "subs": 33600,
+          "published_at": "2024-11-12T14:00:51Z",
+          "coverage": 0.667
         },
         {
-          "title": "Electrolysis of Brine Solution #shortsfeed #experiements #practical #chemistry #electrolysis #viral",
-          "views": 19834,
-          "subs": 30100,
-          "published_at": "2025-04-30T17:42:06Z",
-          "coverage": 1.0
+          "title": "Bumblebee Goby Care Guide | Tank Setup  Feeding  Breeding &amp; Lifespan",
+          "views": 6814,
+          "subs": 496,
+          "published_at": "2025-08-18T19:16:11Z",
+          "coverage": 0.333
         },
         {
-          "title": "Why you should (almost) always brine your chicken",
-          "views": 505269,
-          "subs": 208000,
-          "published_at": "2022-11-09T15:37:51Z",
-          "coverage": 0.5
+          "title": "What do goby\u2019s like to eat ?",
+          "views": 384,
+          "subs": 2490,
+          "published_at": "2024-01-06T13:25:41Z",
+          "coverage": 0.667
         },
         {
-          "title": "You need to be doing this: brine your chicken (trust me)",
-          "views": 404192,
-          "subs": 150000,
-          "published_at": "2024-07-05T16:01:03Z",
-          "coverage": 0.5
+          "title": "Mandarin Goby | Mandarin Goby Care And Info | Everything You Need To Know About Mandarin Gobies",
+          "views": 37370,
+          "subs": 16200,
+          "published_at": "2021-12-30T20:10:05Z",
+          "coverage": 0.333
         },
         {
-          "title": "What is Brine\ud83d\ude44\ud83d\ude28\u274c#shorts #ytshorts #chemistry #jee #jeeadvanced",
-          "views": 7408,
-          "subs": 2830000,
-          "published_at": "2023-05-17T13:00:42Z",
-          "coverage": 0.5
+          "title": "Diamond Goby - The Ultimate Sand Bed Clean up Crew?!",
+          "views": 83203,
+          "subs": 50400,
+          "published_at": "2022-07-11T14:00:20Z",
+          "coverage": 0.333
         },
         {
-          "title": "Tender Meat Guaranteed? Here&#39;s How to Brine Like a Pro",
-          "views": 1340582,
-          "subs": 662000,
-          "published_at": "2020-07-10T16:55:41Z",
-          "coverage": 0.5
+          "title": "\ud83d\ude28BumbleBee Goby eats my \ud83e\udd90#aquarium #petfish #redcherryshrimp \uff03shorts",
+          "views": 38137,
+          "subs": 147,
+          "published_at": "2024-10-03T03:27:01Z",
+          "coverage": 0.667
         },
         {
-          "title": "what is brine solution class 10",
-          "views": 254,
-          "subs": 55,
-          "published_at": "2026-11-01T13:27:11Z",
-          "coverage": 1.0
-        },
-        {
-          "title": "What is brining and why should you do it? \ud83e\uddc2\ud83d\udca7\ud83c\udf57",
-          "views": 71092,
-          "subs": 662000,
-          "published_at": "2023-10-25T20:57:40Z",
+          "title": "How to Take Care of Gobies: Species Spotlight with Hilary",
+          "views": 52467,
+          "subs": 119000,
+          "published_at": "2021-01-06T18:28:04Z",
           "coverage": 0.0
         },
         {
-          "title": "Is Brining Worth It? #Shorts",
-          "views": 434168,
-          "subs": 3080000,
-          "published_at": "2023-06-18T17:00:12Z",
+          "title": "3.5 Tips to Care for a Bumblebee Goby  #aquariumfish # #communitytank #facts #fishpet",
+          "views": 3742,
+          "subs": 3230,
+          "published_at": "2024-09-19T13:11:07Z",
+          "coverage": 0.333
+        },
+        {
+          "title": "Goby fish like to eat #freshwatershrimp #sulawesi #fishtank #fishingvideo  #fish",
+          "views": 1951,
+          "subs": 3880,
+          "published_at": "2024-09-04T13:13:59Z",
+          "coverage": 1.0
+        },
+        {
+          "title": "Invaders on the Menu | Great Lakes Now",
+          "views": 235107,
+          "subs": 38800,
+          "published_at": "2020-12-08T16:15:14Z",
           "coverage": 0.0
         },
         {
-          "title": "what is brine?",
-          "views": 3283,
-          "subs": 446,
-          "published_at": "2021-10-19T08:27:01Z",
-          "coverage": 0.5
+          "title": "Peacock Goby Diet | What to Feed Your Carnivorous Fish",
+          "views": 2051,
+          "subs": 136000,
+          "published_at": "2026-09-11T19:17:02Z",
+          "coverage": 0.667
         },
         {
-          "title": "Fermentation: how to figure brine %",
-          "views": 21349,
-          "subs": 13500,
-          "published_at": "2022-09-26T07:00:13Z",
-          "coverage": 0.5
+          "title": "Mandarin Goby, easy to keep!",
+          "views": 17516,
+          "subs": 6850,
+          "published_at": "2025-01-15T15:01:25Z",
+          "coverage": 0.333
         },
         {
-          "title": "Brine Solution I Acid Base &amp; Salt I Chemistry for Defence Exams I Science 10 min Show | Sameer Khan",
-          "views": 347,
-          "subs": 46800,
-          "published_at": "2024-06-25T09:00:18Z",
+          "title": "Do you know what kind of fish it is? #japan #shorts #\u30b7\u30ed\u30a6\u30aa #icegoby",
+          "views": 391535,
+          "subs": 1820000,
+          "published_at": "2025-02-23T08:55:42Z",
+          "coverage": 0.333
+        },
+        {
+          "title": "Always check your baby fish before eating them\u2026 #shorts #viral #mukbang",
+          "views": 2278089,
+          "subs": 5530000,
+          "published_at": "2024-10-22T22:35:58Z",
+          "coverage": 0.333
+        },
+        {
+          "title": "The Engineer Goby - An Underrated Saltwater Fish",
+          "views": 10856,
+          "subs": 13400,
+          "published_at": "2022-08-27T21:21:20Z",
+          "coverage": 0.667
+        }
+      ],
+      "domain": null
+    },
+    {
+      "query": "where to find gulper eel dredge",
+      "status": "ok",
+      "results_examined": 20,
+      "title_match": {
+        "status": "ok",
+        "n": 20,
+        "mean_coverage": 0.675,
+        "max_coverage": 1.0,
+        "strong_match_count": 14,
+        "strong_match_rate": 0.7,
+        "loose_match_rate": 0.1,
+        "gap_signal": 0.3,
+        "interpretation": "14 of 20 ranking titles squarely answer the query"
+      },
+      "view_profile": {
+        "median": 5101.5,
+        "p90": 1421070,
+        "max": 11543483,
+        "n": 20
+      },
+      "incumbents": {
+        "median_subscribers": 507.0,
+        "max_subscribers": 1130000,
+        "under_100k_subs": 18,
+        "n": 20
+      },
+      "recency": {
+        "median_age_days": 577,
+        "published_last_365d": 6,
+        "n": 20
+      },
+      "opportunity_score": 0.448,
+      "opportunity_components": {
+        "title_gap": 0.3,
+        "incumbent_subs": 0.614,
+        "view_ceiling": 0.47,
+        "staleness": 0.7
+      },
+      "opportunity_weights": {
+        "title_gap": 0.5,
+        "incumbent_subs": 0.2,
+        "view_ceiling": 0.15,
+        "staleness": 0.15
+      },
+      "score_definition": "0-1, higher = more room for a new entrant. 50% title gap (share of top results whose title does NOT squarely answer the query), 20% small incumbent channels, 15% low view ceiling, 15% stale results. Log-scaled against a 10M cap for views and subscribers.",
+      "provenance": {
+        "endpoint": "https://www.googleapis.com/youtube/v3",
+        "calls": [
+          "search.list",
+          "videos.list",
+          "channels.list"
+        ],
+        "region": "US",
+        "language": "en",
+        "order": "relevance",
+        "fetched_utc": "2026-11-28T18:45:14.006466+00:00"
+      },
+      "top_results": [
+        {
+          "title": "How to Find the Bizarre Gulper Fish In Dredge #m0keydokey #Gulper Eel #Dredge #stingray",
+          "views": 14984,
+          "subs": 303,
+          "published_at": "2025-04-21T23:00:52Z",
           "coverage": 1.0
         },
         {
-          "title": "Lacto Fermentation Salt Ratio Explained: Dry Salt vs. Brine Methods \ud83c\udf31",
-          "views": 17614,
-          "subs": 672,
-          "published_at": "2024-12-04T20:15:53Z",
+          "title": "Gulper Eel Location Dredge",
+          "views": 13138,
+          "subs": 578,
+          "published_at": "2023-04-11T04:33:03Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Catching the Gulper Eel in DREDGE",
+          "views": 526,
+          "subs": 20,
+          "published_at": "2025-09-27T15:00:48Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Catching the Gulper Eel in Dredge! #dredge #gaming #fishing #indiegame #games #gameplay #gamer",
+          "views": 1646,
+          "subs": 20,
+          "published_at": "2025-09-28T15:25:44Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Dredge - The Location of the Gulper Eel and the Aberration Famines End",
+          "views": 380,
+          "subs": 141,
+          "published_at": "2026-02-09T21:00:23Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Dredge - Rare Fish Locations (Oarfish, Gulper Eel, Coelacanth, Goliath Tigerfish)",
+          "views": 106083,
+          "subs": 67900,
+          "published_at": "2023-04-01T00:00:42Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Normal vs Aberrated Gulper Eel #dredge #gaming #ai #creepy #fish",
+          "views": 10697,
+          "subs": 211,
+          "published_at": "2025-06-05T23:50:13Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "DREDGE Ep 12 Catching A Gulper Eel",
+          "views": 15,
+          "subs": 75,
+          "published_at": "2026-04-03T07:58:28Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "The Gulper eel / 1. Expandable Mouth #bigcats #shark #marinelifeexploration",
+          "views": 38898,
+          "subs": 150,
+          "published_at": "2025-01-07T04:59:32Z",
           "coverage": 0.5
         },
         {
-          "title": "The Perfect Brine For Chicken",
-          "views": 818778,
-          "subs": 2550000,
-          "published_at": "2025-08-17T16:53:05Z",
+          "title": "Dredge,I Caught the Super Rare #100 Gulper Eel.\u2693\ud83d\udd31",
+          "views": 3,
+          "subs": 2050,
+          "published_at": "2026-04-21T11:43:16Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Gulper Eel \ud83c\udf88\ud83d\udc1f #animation #original #cartoon",
+          "views": 11543483,
+          "subs": 1130000,
+          "published_at": "2024-03-22T23:00:30Z",
           "coverage": 0.5
         },
         {
-          "title": "what is brine solution?",
-          "views": 10349,
-          "subs": 299,
-          "published_at": "2022-07-07T16:35:11Z",
+          "title": "Dredge Did You Know? The Rarest Fish",
+          "views": 1421070,
+          "subs": 44700,
+          "published_at": "2024-08-28T12:00:08Z",
+          "coverage": 0.25
+        },
+        {
+          "title": "How To Get All Exotic Fish In Dredge 2026 - Location For Oarfish, Gulper Eel, Coelacanth, Tigerfish",
+          "views": 35,
+          "subs": 12400,
+          "published_at": "2026-06-01T07:30:06Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Caught The Gulper Eel - DREDGE",
+          "views": 5,
+          "subs": 129,
+          "published_at": "2026-05-17T16:00:06Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "DREDGE - Where to Find All Exotic Fish (Gulper Eel, Oarfish, Goliath Tigerfish, and Coelacanth)",
+          "views": 1707,
+          "subs": 436,
+          "published_at": "2023-04-26T19:34:57Z",
           "coverage": 1.0
+        },
+        {
+          "title": "Rare deepsea Eel | Gulper Eel  #wildlife #facts #gulpereel",
+          "views": 127503,
+          "subs": 6070,
+          "published_at": "2025-01-28T14:30:04Z",
+          "coverage": 0.5
+        },
+        {
+          "title": "How Accurate Are Dredge&#39;s Fishes :Twisted Strand and also The Gulper Eel",
+          "views": 3,
+          "subs": 8,
+          "published_at": "2026-08-22T23:17:38Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Catching The Gulper Eel!! | Dredge - Part 8",
+          "views": 683,
+          "subs": 11200,
+          "published_at": "2025-05-10T12:00:36Z",
+          "coverage": 0.75
+        },
+        {
+          "title": "Dredge&#39;s Most Dangerous Creature",
+          "views": 1805719,
+          "subs": 169000,
+          "published_at": "2024-04-09T16:00:40Z",
+          "coverage": 0.25
+        },
+        {
+          "title": "Conger Eel Lost! - DREDGE",
+          "views": 8496,
+          "subs": 69700,
+          "published_at": "2023-07-12T16:00:43Z",
+          "coverage": 0.5
         }
       ],
       "domain": null
