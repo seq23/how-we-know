@@ -272,6 +272,89 @@ with tempfile.TemporaryDirectory() as td2:
         check("H no reader handed in is FREE_READER_MISSING", e.code == "FREE_READER_MISSING", e.code)
 check("H no OpenRouter call is left in the classifier", "call_openrouter" not in src and "OPENROUTER" not in src)
 
+# ------------------------------------------- I. the quiet-week canary (#432)
+# 28 Nov 2026: a week with no new comment still runs the classifier on the
+# newest recorded viewer comments, so a broken reader shows that week.
+def canary_ledger() -> dict:
+    led = C._empty_ledger()
+    rows = [("v1", "praise", "Great episode"), ("v2", "spam", "buy now"),
+            ("v3", "negative", "That figure is wrong"), ("own1", "own_channel", "Full episode: link")]
+    for n, (cid, cls, text) in enumerate(rows):
+        led["seen"][cid] = {"comment_id": cid, "video_id": "vid", "video_title": "T", "author": "a",
+                            "text": text, "published_at": f"2026-11-0{n + 1}T00:00:00Z", "class": cls}
+    return led
+
+asked: list[str] = []
+def all_praise(instruction, source, max_output):
+    asked.append(source)
+    ids = [r["id"] for r in json.loads(source.split("\n", 1)[1])]
+    return json.dumps([{"id": i, "class": "praise", "proposed_action": None} for i in ids])
+check("I canary classifies recorded viewer comments and counts agreement",
+      C.canary(canary_ledger(), read=all_praise) == (3, 3, 1), str(C.canary(canary_ledger(), read=all_praise)))
+check("I canary never sends the channel's own words", asked and all("Full episode" not in a for a in asked), str(asked[-1:]))
+asked.clear()
+check("I canary on a ledger with no viewer comment reads nothing and counts 0",
+      C.canary(C._empty_ledger(), read=all_praise) == (0, 0, 0) and not asked)
+def down(instruction, source, max_output):
+    raise C.FreeReaderStop("FREE_READER_UNAVAILABLE", "down")
+try:
+    C.canary(canary_ledger(), read=down)
+    check("I canary outage is a stop", False, "counted")
+except C.FreeReaderStop as e:
+    check("I canary outage is the reader's stop, never a count", e.code == "FREE_READER_UNAVAILABLE")
+
+# The sweep's quiet-week branch runs the canary and notes its count (network stubbed).
+import contextlib, io                                            # noqa: E402
+with tempfile.TemporaryDirectory() as td3:
+    stub = Path(td3) / "reader.mjs"
+    stub.write_text(
+        "let s=''; process.stdin.on('data', d => s += d); process.stdin.on('end', () => {\n"
+        "  const rows = JSON.parse(s.slice(s.indexOf('\\n') + 1));\n"
+        "  console.log(JSON.stringify(rows.map(r => ({ id: r.id, class: 'praise', proposed_action: null }))));\n"
+        "});\n")
+    saved = {k: getattr(C, k) for k in ("config", "load_ledger", "save_ledger", "list_uploads", "list_new_threads", "write_json")}
+    saved_up = (C.up.load_credentials, C.up.access_token, C.quota.spend)
+    C.config = lambda: {}
+    C.up.load_credentials = lambda cfg: {"token": "x"}
+    C.up.access_token = lambda creds: "tok"
+    C.quota.spend = lambda *a, **k: None
+    C.load_ledger = canary_ledger
+    saved_ledgers: list[dict] = []
+    C.save_ledger = lambda led: saved_ledgers.append(json.loads(json.dumps(led)))
+    C.write_json = lambda path, data: None
+    C.list_uploads = lambda token, limit: ([{"video_id": "vid", "title": "T"}], 1)
+    C.list_new_threads = lambda token, vid, since: ([], 1, None)
+    os.environ[C.FREE_READ_ENV] = str(stub)
+    # The stop record goes to scratch, never into loop/state/stops (common._stops_dir).
+    saved_stops = os.environ.get("LOOP_STOPS_DIR")
+    os.environ["LOOP_STOPS_DIR"] = str(Path(td3) / "stops")
+    out = io.StringIO()
+    code = None
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            C.sweep(Path(td3) / "digest.json", None)
+    except SystemExit as e:
+        code = e.code
+    finally:
+        for k, v in saved.items():
+            setattr(C, k, v)
+        C.up.load_credentials, C.up.access_token, C.quota.spend = saved_up
+        os.environ.pop(C.FREE_READ_ENV, None)
+        if saved_stops is None:
+            os.environ.pop("LOOP_STOPS_DIR", None)
+        else:
+            os.environ["LOOP_STOPS_DIR"] = saved_stops
+    text = out.getvalue()
+    check("I a quiet-week sweep notes the canary's count from the real reader call",
+          "classifier canary: 3 of 3 recorded viewer comment(s) classified by the free reader, 1 agree" in text, text[-600:])
+    check("I and still ends NO_NEW_COMMENTS", "NO_NEW_COMMENTS" in text, text[-300:])
+    last = saved_ledgers[-1]["sweeps"][-1] if saved_ledgers and saved_ledgers[-1]["sweeps"] else {}
+    check("I the sweep record the Mac pushes carries the canary's count (the Outcome reads it)",
+          last.get("new") == 0 and last.get("canary", {}).get("classified") == 3
+          and last.get("canary", {}).get("checked") == 3, str(last))
+    check("I the canary wrote no classification into the ledger",
+          saved_ledgers and saved_ledgers[-1]["seen"] == canary_ledger()["seen"])
+
 # ------------------------------------------------------------- F. brands
 low = src.lower()
 for word in ("west peek", "westpeek", "spry", "spry.vc"):
