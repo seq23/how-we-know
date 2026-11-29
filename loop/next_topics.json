@@ -1,6 +1,6 @@
 {
-  "week": "2026-W47",
-  "generated": "2026-11-22T11:05:49+00:00",
+  "week": "2026-W48",
+  "generated": "2026-11-29T18:59:46+00:00",
   "videos_per_week": 6,
   "cadence_ceiling_note": "Deliberate. Never raised to clear a backlog.",
   "selection_mode": "automatic",
@@ -92,13 +92,13 @@
     }
   ],
   "to_author": 0,
-  "inventory_remaining": 29,
+  "inventory_remaining": 30,
   "cadence": {
     "videos_per_week": 6,
     "why": "configured default (6/week)"
   },
   "publish_order": {
-    "ranked": 35,
+    "ranked": 36,
     "unranked": 7,
     "unranked_slugs": [
       "how-deep-mariana-trench",
@@ -116,9 +116,9 @@
       "17-what-is-a-yeti-crab"
     ],
     "queued_despite_kill": [],
-    "order_entries": 106,
+    "order_entries": 107,
     "source": "research/publish_order.json",
-    "generated_at": "2026-11-21T11:09:54.446578+00:00",
+    "generated_at": "2026-11-28T18:44:33.827398+00:00",
     "generator": "research/publish_order.py",
     "status": "PRODUCTION",
     "episodes_ranked": null,
@@ -126,23 +126,23 @@
     "saturated_tail": []
   },
   "runway": {
-    "unpublished_scripts": 46,
-    "publishable": 34,
+    "unpublished_scripts": 47,
+    "publishable": 35,
     "scheduled_not_yet_aired": 0,
     "basis": "publish queue",
     "videos_per_week": 6,
-    "weeks_remaining": 5.7,
+    "weeks_remaining": 5.8,
     "warn_below_weeks": 4.0,
     "critical_below_weeks": 2.0,
     "level": "ok",
     "by_domain": {
       "deep-sea-ocean-science": {
         "slots_per_week": 2,
-        "queued": 14,
+        "queued": 15,
         "scheduled_ahead": 0,
-        "weeks": 7.0,
+        "weeks": 7.5,
         "level": "ok",
-        "message": "deep-sea-ocean-science: 7.0 week(s) at 2/week (14 queued, 0 already dated)"
+        "message": "deep-sea-ocean-science: 7.5 week(s) at 2/week (15 queued, 0 already dated)"
       },
       "materials-and-manufacturing": {
         "slots_per_week": 2,
@@ -171,7 +171,7 @@
     },
     "short_domains": [],
     "never_go_dark": true,
-    "message": "5.7 weeks of queue at 6/week (34 publishable of 46 on disk). By domain: deep-sea-ocean-science: 7.0 week(s) at 2/week (14 queued, 0 already dated); materials-and-manufacturing: 10.0 week(s) at 2/week (20 queued, 0 already dated); money-and-business: 6.0 week(s) at 2/week (12 queued, 0 already dated)."
+    "message": "5.8 weeks of queue at 6/week (35 publishable of 47 on disk). By domain: deep-sea-ocean-science: 7.5 week(s) at 2/week (15 queued, 0 already dated); materials-and-manufacturing: 10.0 week(s) at 2/week (20 queued, 0 already dated); money-and-business: 6.0 week(s) at 2/week (12 queued, 0 already dated)."
   },
   "gate": {
     "authority": "pov/topic-taxonomy.json",
