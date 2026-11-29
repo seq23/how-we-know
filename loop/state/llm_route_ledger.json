@@ -68,18 +68,6 @@
     "gemini/gemini-2.5-flash": [
       {
         "lane": "describe",
-        "latency_s": 7.3,
-        "outcome": "answered",
-        "ts": "2026-11-28T08:19:12Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 8.8,
-        "outcome": "answered",
-        "ts": "2026-11-28T08:19:41Z"
-      },
-      {
-        "lane": "describe",
         "latency_s": 11.7,
         "outcome": "answered",
         "ts": "2026-11-28T08:20:13Z"
@@ -185,6 +173,18 @@
         "latency_s": 0.1,
         "outcome": "rate_limited",
         "ts": "2026-11-29T07:55:34Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 29.5,
+        "outcome": "answered",
+        "ts": "2026-11-29T08:32:51Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": null,
+        "outcome": "failed_validation",
+        "ts": "2026-11-29T08:32:55Z"
       }
     ],
     "gemini/gemini-2.5-flash-lite": [
@@ -353,18 +353,6 @@
     ],
     "gemini/gemini-3.5-flash-lite": [
       {
-        "lane": "weekly-score",
-        "latency_s": 1.6,
-        "outcome": "answered",
-        "ts": "2026-11-21T11:09:56Z"
-      },
-      {
-        "lane": "weekly-score",
-        "latency_s": 0.7,
-        "outcome": "answered",
-        "ts": "2026-11-21T11:20:13Z"
-      },
-      {
         "lane": "describe",
         "latency_s": 7.2,
         "outcome": "error",
@@ -471,21 +459,21 @@
         "latency_s": 9.7,
         "outcome": "answered",
         "ts": "2026-11-29T07:57:52Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 14.6,
+        "outcome": "answered",
+        "ts": "2026-11-29T08:38:10Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": null,
+        "outcome": "failed_validation",
+        "ts": "2026-11-29T08:38:12Z"
       }
     ],
     "gemini/gemini-3.6-flash": [
-      {
-        "lane": "describe",
-        "latency_s": 11.1,
-        "outcome": "answered",
-        "ts": "2026-11-25T09:04:30Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 12.0,
-        "outcome": "answered",
-        "ts": "2026-11-25T09:05:04Z"
-      },
       {
         "lane": "demand-pull",
         "latency_s": 3.0,
@@ -593,21 +581,21 @@
         "latency_s": 9.0,
         "outcome": "error",
         "ts": "2026-11-29T07:57:43Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 300.1,
+        "outcome": "timeout",
+        "ts": "2026-11-29T08:37:56Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 300.1,
+        "outcome": "timeout",
+        "ts": "2026-11-29T08:43:13Z"
       }
     ],
     "gemini/gemini-3.8-flash": [
-      {
-        "lane": "daily-runway",
-        "latency_s": 13.6,
-        "outcome": "error",
-        "ts": "2026-11-22T07:55:10Z"
-      },
-      {
-        "lane": "daily-runway",
-        "latency_s": 2.6,
-        "outcome": "error",
-        "ts": "2026-11-22T07:58:00Z"
-      },
       {
         "lane": "daily-runway",
         "latency_s": 3.0,
@@ -715,6 +703,18 @@
         "latency_s": 120.1,
         "outcome": "timeout",
         "ts": "2026-11-29T07:57:34Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 0.8,
+        "outcome": "error",
+        "ts": "2026-11-29T08:32:56Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 1.3,
+        "outcome": "error",
+        "ts": "2026-11-29T08:38:13Z"
       }
     ],
     "google/gemma-4-26b-a4b-it:free": [
@@ -882,18 +882,6 @@
     "nvidia/nemotron-3-ultra-550b-a55b:free": [
       {
         "lane": "whisper-author",
-        "latency_s": 2.6,
-        "outcome": "empty",
-        "ts": "2026-11-13T15:23:42Z"
-      },
-      {
-        "lane": "whisper-author",
-        "latency_s": 29.3,
-        "outcome": "answered",
-        "ts": "2026-11-13T15:29:45Z"
-      },
-      {
-        "lane": "whisper-author",
         "latency_s": 63.3,
         "outcome": "answered",
         "ts": "2026-11-13T15:45:39Z"
@@ -999,6 +987,18 @@
         "latency_s": null,
         "outcome": "passed",
         "ts": "2026-11-22T07:59:20Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": 45.4,
+        "outcome": "answered",
+        "ts": "2026-11-29T08:43:58Z"
+      },
+      {
+        "lane": "daily-runway",
+        "latency_s": null,
+        "outcome": "passed",
+        "ts": "2026-11-29T08:43:59Z"
       }
     ],
     "nvidia/nemotron-3.5-lightning:free": [

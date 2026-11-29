@@ -3662,10 +3662,43 @@
       "completion_tokens": 4841,
       "total_tokens": 16230,
       "cost_usd": 0
+    },
+    {
+      "at": "2026-11-29T08:32:55+00:00",
+      "slug": "what-do-goby-fish-eat",
+      "model": "gemini/gemini-2.5-flash",
+      "attempt": 1,
+      "accepted": false,
+      "prompt_tokens": 2254,
+      "completion_tokens": 2564,
+      "total_tokens": 7884,
+      "cost_usd": 0
+    },
+    {
+      "at": "2026-11-29T08:38:12+00:00",
+      "slug": "what-do-goby-fish-eat",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "attempt": 2,
+      "accepted": false,
+      "prompt_tokens": 5760,
+      "completion_tokens": 2725,
+      "total_tokens": 8485,
+      "cost_usd": 0
+    },
+    {
+      "at": "2026-11-29T08:43:59+00:00",
+      "slug": "what-do-goby-fish-eat",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "attempt": 3,
+      "accepted": true,
+      "prompt_tokens": 9483,
+      "completion_tokens": 4872,
+      "total_tokens": 14355,
+      "cost_usd": 0
     }
   ],
   "total_usd": 10.175922,
-  "drafts_written": 143,
-  "average_usd_per_accepted_draft": 0.07116,
-  "updated": "2026-11-22T07:59:20+00:00"
+  "drafts_written": 144,
+  "average_usd_per_accepted_draft": 0.070666,
+  "updated": "2026-11-29T08:43:59+00:00"
 }

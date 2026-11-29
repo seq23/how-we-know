@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-22T08:00:50Z",
+  "generated": "2026-11-29T08:45:53Z",
   "rule": "one POV per video, no reuse, owner's own words only",
   "assignments": [
     {
@@ -724,6 +724,13 @@
       "tier": "transferable",
       "source": "matched by author",
       "line": "The goal isn't to distrust everything. It's to understand what deserves trust, why, and under what conditions that trust should change."
+    },
+    {
+      "video": "what-do-goby-fish-eat",
+      "pov_id": "pov-026",
+      "tier": "transferable",
+      "source": "matched by author",
+      "line": "I think we should spend more on it \u2014 but I mean serious science. Mapping, robotics, sensors, long-term data collection."
     }
   ]
 }
