@@ -91,9 +91,9 @@
   },
   "whisper-scorecard": {
     "code": "WHISPER_ANALYTICS_NOT_READ",
-    "count": 13,
+    "count": 14,
     "first_at": "2026-11-17T06:03:41+00:00",
-    "last_at": "2026-11-29T05:00:08+00:00"
+    "last_at": "2026-11-30T05:00:07+00:00"
   },
   "captions-build": {
     "code": "CAPTIONS_UNBUILDABLE",
@@ -109,9 +109,9 @@
   },
   "whisper-upload": {
     "code": "WHISPER_NOTHING_TO_UPLOAD",
-    "count": 10,
+    "count": 11,
     "first_at": "2026-11-20T08:42:42+00:00",
-    "last_at": "2026-11-29T05:00:07+00:00"
+    "last_at": "2026-11-30T05:00:06+00:00"
   },
   "whisper-author": {
     "code": "WHISPER_EPISODE_PLAN_COMPLETE",
@@ -121,9 +121,9 @@
   },
   "whisper-shorts": {
     "code": "WHISPER_SHORTS_QUEUE_EMPTY",
-    "count": 9,
+    "count": 10,
     "first_at": "2026-11-21T05:00:06+00:00",
-    "last_at": "2026-11-29T05:00:07+00:00"
+    "last_at": "2026-11-30T05:00:06+00:00"
   },
   "shorts-cloud": {
     "code": "SHORT_MASTER_NO_FOOTAGE",
