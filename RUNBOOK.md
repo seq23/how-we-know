@@ -585,6 +585,27 @@ footage, and the same checks. How it works: [`docs/WHISPER_ALMANAC.md`](docs/WHI
   `.venv/bin/python auth/whisper_youtube_auth.py`, pick Whisper Almanac.
 - **Until the sample exists** the digest shows `WHISPER_SAMPLE_MISSING`
   (green) with the exact place to save the file. Nothing else waits on you.
+- **The channel's numbers (since 30 Nov 2026).** `loop/whisper_scorecard.py`
+  writes `loop/state/whisper_channel.json` every night, whether or not YouTube
+  answers: subscribers, views and per-1,000 (Data API), watch hours, lanes and
+  the median views per long episode in its first 14 / 28 days (Analytics).
+  A part YouTube refuses keeps its last numbers, stamped `as_of`, with
+  Google's own words under `not_read`. If Google says the Analytics API is
+  switched off on the Almanac's Cloud project, or the sign-in lacks the
+  analytics permission, the Sunday digest's **🔑 Needs your key or account**
+  line shows `WHISPER_ANALYTICS_ACCOUNT_NOT_GRANTED` (green) with the one step:
+  open the activation link Google returns and click Enable, or re-run
+  `.venv/bin/python auth/whisper_youtube_auth.py` and click Allow. Quota or a
+  server error is `WHISPER_ANALYTICS_NOT_READ` (retried, red after 7 nights);
+  a refusal the code does not know is `WHISPER_ANALYTICS_REFUSED` (red).
+- **The Almanac's own Google Cloud project** (`whisper-almanac-uploads`, its
+  OAuth client since 16 Nov 2026, PR #393) must have **all three** enabled:
+  **YouTube Data API v3** (uploads, `/channels` totals), **YouTube Analytics
+  API** (watch hours, lanes, medians, the paint trial) and **YouTube Reporting
+  API** (thumbnail click rates). #393 moved the client and recorded none of
+  this; 17-30 Nov 2026 Analytics answered 403 every night as a result
+  (read 30 Nov: Google's reason `SERVICE_DISABLED` for both Analytics and
+  Reporting; the sign-in itself does carry `yt-analytics.readonly`).
 
 ## Monetisation, both gates
 

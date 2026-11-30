@@ -225,11 +225,17 @@ Ongoing human steps per video: **0**. One-time steps: the sample, two Allow clic
 
 - Subscribers per 1,000 views is reported beside every check (Boss OS row whisper-almanac-youtube).
 
+- **How the day-30/60 medians are read (30 Nov 2026):** `loop/whisper_scorecard.py medians()` takes each long episode's views over its own first 14 (28) Pacific days, once that window has ended and YouTube has had 3 days to count it, then the median across episodes (`median_views_first_14_days_long`, `median_views_first_28_days_long`; detail under `medians`). Each row is a number, `not_read` with Google's reason, or `not_enough_episodes_yet` with the date the next episode qualifies - never a bare null. A finished window is read once and kept under `first_views`.
+
+- **The report is written every night** (`loop/state/whisper_channel.json`, fresh `at`): a section YouTube refused keeps its last numbers with `as_of` and Google's words under `not_read`; `last_full_read_at` is the last night everything answered. Before 30 Nov one refusal wrote nothing, so the file kept 15 Nov's numbers and the scorecard called it stale.
+
+- **Google APIs the Almanac's own Cloud project must have enabled** (`whisper-almanac-uploads`, since PR #393 on 16 Nov 2026): YouTube Data API v3, YouTube Analytics API and YouTube Reporting API; its sign-in must include `yt-analytics.readonly` (auth/tokens.py SCOPES). A refusal is classified from Google's structured reason: `accessNotConfigured`/`SERVICE_DISABLED`/`insufficientPermissions`/`ACCESS_TOKEN_SCOPE_INSUFFICIENT` is `WHISPER_ANALYTICS_ACCOUNT_NOT_GRANTED` (green, the Sunday key line, with Google's activation link); quota, rate limit, 5xx or a timeout is `WHISPER_ANALYTICS_NOT_READ` (retried, red after 7 nights); anything else is `WHISPER_ANALYTICS_REFUSED` (red).
+
 ## Plan · 6. Monitoring
 
 - **Every step prints an OUTPUT line or a NAMED STOP**; a stop is recorded in loop/state/stops and filed as a GitHub issue when it needs a person.
 
-- **Waiting on you:** WHISPER_SAMPLE_MISSING is green and sits at the top of the Sunday digest with the exact place to save the file.
+- **Waiting on you:** WHISPER_SAMPLE_MISSING (and WHISPER_ANALYTICS_ACCOUNT_NOT_GRANTED, when Google says the Almanac's Analytics API is off or not allowed) is green and sits at the top of the Sunday digest with the exact step.
 
 - **Notes, never red:** a supply-gate HOLD, an Almanac night that falls back to How We Know, Drive not yet consented.
 

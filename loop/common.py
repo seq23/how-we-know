@@ -150,6 +150,55 @@ def urlopen_retry(req, timeout: float = 60, waits=RETRY_WAITS_S, sleep=None):
             sleep(wait)
 
 
+def google_api_error(e) -> dict:
+    """A Google API refusal in Google's own words, read from the error body's
+    STRUCTURED fields - never from the prose of a stringified exception.
+
+        {"http": 403, "reason": "accessNotConfigured",
+         "reasons": ["accessNotConfigured", "SERVICE_DISABLED"],
+         "message": "<Google's sentence>", "activation_url": "<url or None>",
+         "help_url": "<url or None>"}
+
+    `reasons` holds every machine reason the body carries (the v1
+    `error.errors[].reason` list and the v2 `ErrorInfo.reason`); `reason` is
+    the first. `str(e)` keeps only "HTTP Error 403: Forbidden", which is how
+    @whisperalmanac's Analytics refusal went unexplained for fourteen nights
+    (Nov 2026). Never raises: a body that is not Google's JSON gives the
+    status alone."""
+    out = {"http": getattr(e, "code", None), "reason": None, "reasons": [],
+           "message": "", "activation_url": None, "help_url": None}
+    try:
+        body = json.loads(e.read().decode("utf-8", "replace"))
+    except (ValueError, AttributeError, OSError):
+        return out
+    err = body.get("error") if isinstance(body, dict) else None
+    if not isinstance(err, dict):
+        return out
+    out["message"] = str(err.get("message") or "")
+    reasons: list[str] = []
+    for x in err.get("errors") or []:
+        if isinstance(x, dict) and x.get("reason"):
+            reasons.append(str(x["reason"]))
+    for d in err.get("details") or []:
+        if not isinstance(d, dict):
+            continue
+        kind = str(d.get("@type", ""))
+        if kind.endswith("ErrorInfo"):
+            if d.get("reason"):
+                reasons.append(str(d["reason"]))
+            url = (d.get("metadata") or {}).get("activationUrl")
+            if url and not out["activation_url"]:
+                out["activation_url"] = str(url)
+        elif kind.endswith("Help"):
+            for link in d.get("links") or []:
+                url = isinstance(link, dict) and link.get("url")
+                if url and not out["help_url"]:
+                    out["help_url"] = str(url)
+    out["reasons"] = list(dict.fromkeys(reasons))
+    out["reason"] = out["reasons"][0] if out["reasons"] else (str(err["status"]) if err.get("status") else None)
+    return out
+
+
 def now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
 

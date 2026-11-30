@@ -52,8 +52,8 @@ import opening  # noqa: E402
 import upload as up  # noqa: E402
 import verdict  # noqa: E402
 import ypp  # noqa: E402
-from common import (LOOP, Stage, config, now, read_json, summary,  # noqa: E402
-                    week_id, write_json)
+from common import (LOOP, Stage, config, google_api_error, now,  # noqa: E402
+                    read_json, summary, week_id, write_json)
 
 MEASURE = LOOP / "state" / "measurement.json"
 FINDING = LOOP / "state" / "retention_finding.md"
@@ -550,12 +550,7 @@ def fetch_impressions(token: str, ids: list[str]) -> tuple[dict, str | None]:
                     "impressions": d.get("videoThumbnailImpressions"),
                     "ctr_pct": d.get("videoThumbnailImpressionsClickRate")}
     except urllib.error.HTTPError as e:
-        try:
-            body = json.loads(e.read().decode("utf-8", "replace"))
-            msg = body.get("error", {}).get("message", "")
-        except (ValueError, AttributeError):
-            msg = ""
-        return {}, f"HTTP {e.code}: {msg}".strip()
+        return {}, f"HTTP {e.code}: {google_api_error(e)['message']}".strip()
     return out, None
 
 
