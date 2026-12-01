@@ -1,0 +1,525 @@
+{
+  "month": "2026-11",
+  "partial": false,
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "today": "2026-12-01",
+  "published": {
+    "long_form": 10,
+    "shorts": 12,
+    "by_domain": {
+      "long_form": {
+        "deep sea": [
+          {
+            "slug": "how-do-scientists-know-about-other-galaxies",
+            "question": "how do scientists know about other galaxies",
+            "video_id": "Z-Z1FNVQXW0",
+            "aired": "2026-11-02"
+          },
+          {
+            "slug": "why-deep-sea-fish-die-when-brought-to-surface",
+            "question": "why deep sea fish die when brought to surface",
+            "video_id": "TEmyz8h_DIA",
+            "aired": "2026-11-09"
+          },
+          {
+            "slug": "what-is-hydrothermal-vents",
+            "question": "what is hydrothermal vents",
+            "video_id": "TN0MquikEPM",
+            "aired": "2026-11-10"
+          },
+          {
+            "slug": "what-lives-in-mariana-trench",
+            "question": "what lives in mariana trench",
+            "video_id": "pT1BETTFbsY",
+            "aired": "2026-11-11"
+          },
+          {
+            "slug": "how-deep-can-whales-dive",
+            "question": "how deep can whales dive",
+            "video_id": "bjSlVIIDPsE",
+            "aired": "2026-11-12"
+          },
+          {
+            "slug": "why-deep-sea-creatures-are-creepers",
+            "question": "why deep sea creatures are creepers",
+            "video_id": "N1mpUttSNd8",
+            "aired": "2026-11-13"
+          },
+          {
+            "slug": "why-are-deep-sea-creatures-so-big",
+            "question": "why are deep sea creatures so big",
+            "video_id": "VUeFHBIXoRc",
+            "aired": "2026-11-14"
+          }
+        ],
+        "materials": [
+          {
+            "slug": "what-is-concrete-made-of",
+            "question": "what is concrete made of",
+            "video_id": "-8gyi8oq3zU",
+            "aired": "2026-11-07"
+          },
+          {
+            "slug": "is-damascus-steel-better",
+            "question": "is damascus steel better",
+            "video_id": "HWJ16RxXhH0",
+            "aired": "2026-11-17"
+          },
+          {
+            "slug": "does-damascus-steel-rust",
+            "question": "does damascus steel rust",
+            "video_id": "OSEN-Uv7A0I",
+            "aired": "2026-11-18"
+          }
+        ]
+      },
+      "shorts": {
+        "deep sea": [
+          {
+            "slug": "how-deep-can-a-sperm-whale-go",
+            "question": "how deep can a sperm whale go",
+            "video_id": "hBcqr4qpAv4",
+            "aired": "2026-11-01"
+          },
+          {
+            "slug": "why-deep-sea-creatures-are-creepers",
+            "question": "why deep sea creatures are creepers",
+            "video_id": "IEbq-U5_i5M",
+            "aired": "2026-11-02"
+          },
+          {
+            "slug": "14-how-big-is-a-colossal-squid",
+            "question": "how big is a colossal squid",
+            "video_id": "Rvuh_RlSuKU",
+            "aired": "2026-11-05"
+          },
+          {
+            "slug": "how-do-scientists-know-how-old-something-is",
+            "question": "how do scientists know how old something is",
+            "video_id": "N5mbwKym55c",
+            "aired": "2026-11-09"
+          },
+          {
+            "slug": "how-do-scientists-know-about-other-galaxies",
+            "question": "how do scientists know about other galaxies",
+            "video_id": "bPD6Pyp5iKw",
+            "aired": "2026-11-10"
+          },
+          {
+            "slug": "what-is-hydrothermal-vents",
+            "question": "what is hydrothermal vents",
+            "video_id": "CgPG0pe-EL8",
+            "aired": "2026-11-12"
+          },
+          {
+            "slug": "why-deep-sea-creatures-are-creepers",
+            "question": "why deep sea creatures are creepers",
+            "video_id": "hC2id8ZsUEw",
+            "aired": "2026-11-20"
+          },
+          {
+            "slug": "what-is-hydrothermal-vents",
+            "question": "what is hydrothermal vents",
+            "video_id": "GkImkheSsFA",
+            "aired": "2026-11-26"
+          }
+        ],
+        "other": [
+          {
+            "slug": "how-does-butter-get-made-from-cream",
+            "question": "how does butter get made from cream",
+            "video_id": "JWwo4OPq9nk",
+            "aired": "2026-11-01"
+          },
+          {
+            "slug": "why-does-rice-get-sticky",
+            "question": "why does rice get sticky",
+            "video_id": "BPpmHWdQQ-w",
+            "aired": "2026-11-02"
+          },
+          {
+            "slug": "why-does-meat-need-to-rest-after-cooking",
+            "question": "why does meat need to rest after cooking",
+            "video_id": "gzfS8409lV8",
+            "aired": "2026-11-03"
+          }
+        ],
+        "materials": [
+          {
+            "slug": "does-damascus-steel-rust",
+            "question": "does damascus steel rust",
+            "video_id": "6GR-Ie3Sxm4",
+            "aired": "2026-11-07"
+          }
+        ]
+      }
+    },
+    "ahead": {
+      "long_form": {
+        "count": 0,
+        "last": null
+      },
+      "shorts": {
+        "count": 0,
+        "last": null
+      }
+    }
+  },
+  "data": {
+    "views_28d_long_form": 348,
+    "views_28d_shorts": 1318,
+    "views_month_long_form": 208,
+    "views_month_shorts": 1172,
+    "median_views_per_episode": 19,
+    "median_views_per_short": 27,
+    "top_episodes": [
+      {
+        "video_id": "TEmyz8h_DIA",
+        "views": 46,
+        "title": "why deep sea fish die when brought to surface"
+      },
+      {
+        "video_id": "pT1BETTFbsY",
+        "views": 40,
+        "title": "what lives in mariana trench"
+      },
+      {
+        "video_id": "VUeFHBIXoRc",
+        "views": 36,
+        "title": "why are deep sea creatures so big"
+      },
+      {
+        "video_id": "Z-Z1FNVQXW0",
+        "views": 35,
+        "title": "how do scientists know about other galaxies"
+      },
+      {
+        "video_id": "OSEN-Uv7A0I",
+        "views": 14,
+        "title": "does damascus steel rust"
+      }
+    ],
+    "top_shorts": [
+      {
+        "video_id": "BPpmHWdQQ-w",
+        "views": 903,
+        "title": "why does rice get sticky"
+      },
+      {
+        "video_id": "6GR-Ie3Sxm4",
+        "views": 70,
+        "title": "does damascus steel rust"
+      },
+      {
+        "video_id": "hBcqr4qpAv4",
+        "views": 51,
+        "title": "how deep can a sperm whale go"
+      },
+      {
+        "video_id": "gzfS8409lV8",
+        "views": 43,
+        "title": "why does meat need to rest after cooking"
+      },
+      {
+        "video_id": "Rvuh_RlSuKU",
+        "views": 31,
+        "title": "how big is a colossal squid"
+      }
+    ],
+    "avd_s": 58.4,
+    "avd_floor_s": 146.0,
+    "subscribers_28d_net": 0,
+    "subscribers_total": 31,
+    "watch_hours": 25.1,
+    "watch_hours_floor": 3000.0,
+    "watch_hours_pct": 0.8,
+    "verdict_as_of": "2026-11-28",
+    "shorts_weeks": [
+      {
+        "week": "2026-W44",
+        "from": "2026-11-01",
+        "to": "2026-11-01",
+        "shorts": 2,
+        "target": 9,
+        "full_week": false
+      },
+      {
+        "week": "2026-W45",
+        "from": "2026-11-02",
+        "to": "2026-11-08",
+        "shorts": 5,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W46",
+        "from": "2026-11-09",
+        "to": "2026-11-15",
+        "shorts": 3,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W47",
+        "from": "2026-11-16",
+        "to": "2026-11-22",
+        "shorts": 1,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W48",
+        "from": "2026-11-23",
+        "to": "2026-11-29",
+        "shorts": 1,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W49",
+        "from": "2026-11-30",
+        "to": "2026-11-30",
+        "shorts": 0,
+        "target": 9,
+        "full_week": false
+      }
+    ]
+  },
+  "previous": {
+    "views_28d_long_form": 927,
+    "views_28d_shorts": 2129,
+    "views_month_long_form": 831,
+    "views_month_shorts": 2072,
+    "median_views_per_episode": 16,
+    "median_views_per_short": 28,
+    "top_episodes": [
+      {
+        "video_id": "vrb83gWWaYw",
+        "views": 226,
+        "title": "what is aerogel made of"
+      },
+      {
+        "video_id": "7tdvXATeeng",
+        "views": 158,
+        "title": "why does old iron not rust"
+      },
+      {
+        "video_id": "EFimztjj_j8",
+        "views": 85,
+        "title": "how does bioluminescence work in the deep sea"
+      },
+      {
+        "video_id": "l6HwRYGo-Nw",
+        "views": 85,
+        "title": "what happens when a whale dies in the deep ocean"
+      },
+      {
+        "video_id": "nv-M6q8h-Lk",
+        "views": 72,
+        "title": "how deep sea creatures survive the pressure"
+      }
+    ],
+    "top_shorts": [
+      {
+        "video_id": "hm4tKu0sLj8",
+        "views": 995,
+        "title": "why many deep sea creatures are red"
+      },
+      {
+        "video_id": "7QtJ_B2kggQ",
+        "views": 189,
+        "title": "how do scientists know about other galaxies"
+      },
+      {
+        "video_id": "5JErm9uFsFw",
+        "views": 107,
+        "title": "how do scientists know how old something is"
+      },
+      {
+        "video_id": "R60DEOs5urg",
+        "views": 86,
+        "title": "what lives in mariana trench"
+      },
+      {
+        "video_id": "CA28GilEiRE",
+        "views": 76,
+        "title": "how deep can a sperm whale go"
+      }
+    ],
+    "avd_s": 69.1,
+    "avd_floor_s": 146.0,
+    "subscribers_28d_net": 25,
+    "subscribers_total": 31,
+    "watch_hours": 20.0,
+    "watch_hours_floor": 3000.0,
+    "watch_hours_pct": 0.7,
+    "verdict_as_of": "2026-10-31",
+    "shorts_weeks": [
+      {
+        "week": "2026-W40",
+        "from": "2026-10-01",
+        "to": "2026-10-04",
+        "shorts": 0,
+        "target": 9,
+        "full_week": false
+      },
+      {
+        "week": "2026-W41",
+        "from": "2026-10-05",
+        "to": "2026-10-11",
+        "shorts": 4,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W42",
+        "from": "2026-10-12",
+        "to": "2026-10-18",
+        "shorts": 8,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W43",
+        "from": "2026-10-19",
+        "to": "2026-10-25",
+        "shorts": 13,
+        "target": 9,
+        "full_week": true
+      },
+      {
+        "week": "2026-W44",
+        "from": "2026-10-26",
+        "to": "2026-10-31",
+        "shorts": 12,
+        "target": 9,
+        "full_week": false
+      }
+    ]
+  },
+  "rules": {
+    "domain_swap": {
+      "triggered": false,
+      "retired": null,
+      "promoted": null,
+      "need_measured": 8,
+      "queue_floor": 4,
+      "need_videos": 30,
+      "ratio": 0.5,
+      "judged": false,
+      "domains": {
+        "deep sea": {
+          "measured": 25,
+          "videos": 25,
+          "score": 6.096,
+          "queue": 15,
+          "avd_s": 101.4
+        },
+        "materials": {
+          "measured": 18,
+          "videos": 19,
+          "score": 0.645,
+          "queue": 20,
+          "avd_s": 121.2
+        },
+        "other": {
+          "measured": 0,
+          "videos": 0,
+          "score": null,
+          "queue": 12,
+          "avd_s": null
+        }
+      },
+      "why": "No topic is retired or added until every topic has 30 long videos with analytics (owner rule A, 2 Nov 2026). Now: deep-sea-ocean-science 25/30, food-science 1/30, materials-and-manufacturing 19/30, money-and-business 0/30. The Money test runs from 2026-11-10 (owner, 9 Nov 2026): each lane is judged at 30 days on watch hours and subscribers (loop/lane_check.py, the Sunday digest)."
+    },
+    "slot_move": {
+      "triggered": false,
+      "moved": null,
+      "spread_s": 118.6,
+      "need_spread_s": 30.0,
+      "need_measured": 8,
+      "why": "materials-and-manufacturing leads deep-sea-ocean-science by 20s of average view duration, under the 30s spread that justifies moving a slot."
+    },
+    "opening": {
+      "triggered": false,
+      "active": "stake-then-payoff",
+      "eligible": 8,
+      "need": 3,
+      "compare_on": "2026-12-09",
+      "action": "wait",
+      "why": "stake-then-payoff in force since 2026-10-13; its 3rd video airs 2026-11-11; compared with pre-rule on 2026-12-09"
+    },
+    "topic_kills": [
+      {
+        "slug": "12-what-is-a-frilled-shark",
+        "on": "2026-11-28",
+        "why": "title gap 0.00 is at or below the 0.3 saturation ceiling: 20 of the top 20 titles already answer this question squarely."
+      },
+      {
+        "slug": "11-what-is-a-dumbo-octopus",
+        "on": "2026-11-28",
+        "why": "title gap 0.10 is at or below the 0.3 saturation ceiling: 18 of the top 20 titles already answer this question squarely."
+      },
+      {
+        "slug": "17-what-is-a-yeti-crab",
+        "on": "2026-11-28",
+        "why": "demand_index 0.126 is below the 0.16 floor (audience-led: top-20 median views and query-family breadth, not autocomplete completions); title gap 0.00 is at or below the 0.3 saturation ceiling: 20 of the top 20 titles already answer this question squarely."
+      },
+      {
+        "slug": "03-why-deep-sea-creatures-are-surfacing",
+        "on": "2026-11-28",
+        "why": "title gap 0.20 is at or below the 0.3 saturation ceiling: 16 of the top 20 titles already answer this question squarely."
+      },
+      {
+        "slug": "where-to-find-gulper-eel-dredge",
+        "on": "2026-11-28",
+        "why": "Middle of the field: title gap 0.30, demand 0.22, opportunity 0.45."
+      },
+      {
+        "slug": "why-do-metals-shine",
+        "on": "2026-11-01",
+        "why": "Middle of the field: title gap 0.55, demand 0.14, opportunity 0.58."
+      },
+      {
+        "slug": "why-is-glass-transparent",
+        "on": "2026-11-01",
+        "why": "Middle of the field: title gap 0.25, demand 0.29, opportunity 0.30."
+      },
+      {
+        "slug": "why-are-metals-shiny",
+        "on": "2026-11-01",
+        "why": "SATURATED: 90% of the top 20 titles answer this question squarely (median 180 views, 764 subs). The definitive video exists."
+      },
+      {
+        "slug": "what-is-shape-memory-alloy",
+        "on": "2026-11-01",
+        "why": "SATURATED: 80% of the top 20 titles answer this question squarely (median 55,116 views, 148,000 subs). The definitive video exists."
+      },
+      {
+        "slug": "what-is-creep-in-materials-science",
+        "on": "2026-11-01",
+        "why": "Middle of the field: title gap 0.80, demand 0.15, opportunity 0.69."
+      },
+      {
+        "slug": "why-does-metal-glow-when-heated",
+        "on": "2026-11-01",
+        "why": "Open field (95% of top-20 titles miss the question) but thin demand (0.16) -- uncontested because few ask it."
+      }
+    ],
+    "cadence": {
+      "per_week": 6,
+      "owner_decision": "13 Oct 2026 (three-niche rotation, one a day Mon-Sat)",
+      "research": "26 a month sits past the 20-a-month cliff the 12 Oct 2026 review found for ONE niche; spread across three niches it is under 9 a month each - docs/research/how-we-know-numbers.md, section 5; docs/CHANNEL-PLAN.md",
+      "triggered": false
+    }
+  },
+  "needs_you": [],
+  "advice": {
+    "ok": true,
+    "text": "No pivot rule has triggered; the data is too thin to pivot on. This assessment is advisory only: the rules decide. The single most important thing to change next month is restoring publishing inventory to meet the target of 9 Shorts per week, after output dropped to 1 in week 2026-W47 and 1 in week 2026-W48, leaving 0 episodes and 0 Shorts scheduled ahead. Performance remains constrained by retention, with long-form average view duration at 58.4 s against the 146 s floor, leaving watch hours at 25.1 of 3,000. Materials leads deep sea by 20s of average view duration, which is under the 30s spread required to move a slot.",
+    "route": "gemini-free-tier",
+    "model": "gemini/gemini-3.6-flash",
+    "why": ""
+  }
+}
