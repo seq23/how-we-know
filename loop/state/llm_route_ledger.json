@@ -476,12 +476,6 @@
     "gemini/gemini-3.6-flash": [
       {
         "lane": "describe",
-        "latency_s": 13.8,
-        "outcome": "answered",
-        "ts": "2026-11-26T08:57:32Z"
-      },
-      {
-        "lane": "describe",
         "latency_s": 9.0,
         "outcome": "answered",
         "ts": "2026-11-26T08:58:14Z"
@@ -593,15 +587,15 @@
         "latency_s": 14.3,
         "outcome": "answered",
         "ts": "2026-12-01T04:58:34Z"
+      },
+      {
+        "lane": "monthly-review",
+        "latency_s": 53.7,
+        "outcome": "answered",
+        "ts": "2026-12-01T08:30:38Z"
       }
     ],
     "gemini/gemini-3.8-flash": [
-      {
-        "lane": "describe",
-        "latency_s": 120.1,
-        "outcome": "timeout",
-        "ts": "2026-11-26T08:57:18Z"
-      },
       {
         "lane": "describe",
         "latency_s": 12.7,
@@ -715,6 +709,12 @@
         "latency_s": 6.2,
         "outcome": "error",
         "ts": "2026-12-01T04:58:20Z"
+      },
+      {
+        "lane": "monthly-review",
+        "latency_s": 0.9,
+        "outcome": "error",
+        "ts": "2026-12-01T08:29:44Z"
       }
     ],
     "google/gemma-4-26b-a4b-it:free": [

@@ -1,0 +1,226 @@
+{
+  "sufficient": true,
+  "videos_measured": 44,
+  "views": 1454,
+  "avg_view_duration_s": 112.2,
+  "avg_view_percentage": 18.5,
+  "floor_avd_seconds": 146.0,
+  "domains": {
+    "deep-sea-ocean-science": {
+      "measured": 25,
+      "views": 661,
+      "avd_s": 101.4,
+      "avp": 19.3,
+      "judgeable": true,
+      "videos": 25,
+      "score": 6.096,
+      "why": null
+    },
+    "materials-and-manufacturing": {
+      "measured": 18,
+      "views": 772,
+      "avd_s": 121.2,
+      "avp": 17.7,
+      "judgeable": true,
+      "videos": 19,
+      "score": 0.645,
+      "why": null
+    },
+    "food-science": {
+      "measured": 1,
+      "views": 21,
+      "avd_s": 220.0,
+      "avp": 12.9,
+      "judgeable": false,
+      "videos": 1,
+      "score": 0.85,
+      "why": "1 measured episode(s), below the 8-episode floor this domain must clear before its allocation may be changed"
+    },
+    "money-and-business": {
+      "measured": 0,
+      "views": 0,
+      "avd_s": null,
+      "avp": null,
+      "judgeable": false,
+      "videos": 0,
+      "score": null,
+      "why": "no episode in this domain has analytics yet"
+    }
+  },
+  "allocation": {
+    "applied": false,
+    "allocation": {
+      "deep-sea-ocean-science": 2,
+      "materials-and-manufacturing": 2,
+      "food-science": 0,
+      "money-and-business": 2
+    },
+    "held": [
+      "food-science",
+      "money-and-business"
+    ],
+    "why": "materials-and-manufacturing leads deep-sea-ocean-science by 20s of average view duration, under the 30s spread that justifies moving a slot."
+  },
+  "lifecycle": {
+    "allocation": {
+      "deep-sea-ocean-science": 2,
+      "materials-and-manufacturing": 2,
+      "food-science": 0,
+      "money-and-business": 2
+    },
+    "counts": {
+      "deep-sea-ocean-science": 25,
+      "materials-and-manufacturing": 19,
+      "food-science": 1,
+      "money-and-business": 0
+    },
+    "need": 30,
+    "research_more": [],
+    "applied": false,
+    "stop": "TOPICS_HELD_FOR_EVIDENCE",
+    "why": "No topic is retired or added until every topic has 30 long videos with analytics (owner rule A, 2 Nov 2026). Now: deep-sea-ocean-science 25/30, food-science 1/30, materials-and-manufacturing 19/30, money-and-business 0/30. The Money test runs from 2026-11-10 (owner, 9 Nov 2026): each lane is judged at 30 days on watch hours and subscribers (loop/lane_check.py, the Sunday digest)."
+  },
+  "live_slots": {
+    "deep-sea-ocean-science": 2,
+    "materials-and-manufacturing": 2,
+    "food-science": 0,
+    "money-and-business": 2
+  },
+  "exhausted_domains": [],
+  "next_domain": "space-astronomy",
+  "ypp": {
+    "as_of": "2026-12-01",
+    "long_form_watch_hours": 25.13,
+    "subscribers": 31,
+    "shorts_views_90d": null,
+    "deadline": {
+      "date": "2027-02-01",
+      "days_remaining": 62,
+      "passed": false,
+      "before_bar": 4000,
+      "after_bar": 8000,
+      "meaning": "The standard tier's long-form requirement doubles from 4000 to 8000 hours on 2027-02-01. Channels admitted before that date stay on the old bar."
+    },
+    "gates": [
+      {
+        "tier": "expanded",
+        "name": "Expanded YPP",
+        "unlocks": "fan funding - memberships, Super Thanks, Shopping. No ad revenue.",
+        "subscribers": {
+          "have": 31,
+          "need": 500,
+          "pct": 6.2,
+          "remaining": 469
+        },
+        "routes": [
+          {
+            "route": "long-form watch hours",
+            "have": 25.13,
+            "need": 3000,
+            "unit": "hours",
+            "pct": 0.8,
+            "remaining": 2974.87
+          },
+          {
+            "route": "Shorts views in 90 days (SEPARATE PATH \u2014 these views do not count toward the long-form hours above)",
+            "have": null,
+            "need": 3000000,
+            "unit": "views",
+            "pct": null,
+            "remaining": null
+          }
+        ],
+        "closest_pct": 0.8,
+        "long_form_hours_required_now": 3000,
+        "bar_moves_on": null
+      },
+      {
+        "tier": "standard",
+        "name": "Standard YPP",
+        "unlocks": "ad revenue, plus everything Expanded unlocks.",
+        "subscribers": {
+          "have": 31,
+          "need": 1000,
+          "pct": 3.1,
+          "remaining": 969
+        },
+        "routes": [
+          {
+            "route": "long-form watch hours",
+            "have": 25.13,
+            "need": 4000,
+            "unit": "hours",
+            "pct": 0.6,
+            "remaining": 3974.87
+          },
+          {
+            "route": "Shorts views in 90 days (SEPARATE PATH \u2014 these views do not count toward the long-form hours above)",
+            "have": null,
+            "need": 3000000,
+            "unit": "views",
+            "pct": null,
+            "remaining": null
+          }
+        ],
+        "closest_pct": 0.6,
+        "long_form_hours_required_now": 4000,
+        "bar_moves_on": "2027-02-01"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "FORMAT_TOO_LONG",
+      "severity": "high",
+      "evidence": "28 of 44 videos hold viewers under 2 min; month average 1.9 min (19% as YouTube reports it)."
+    },
+    {
+      "id": "TOPIC_SPREAD",
+      "severity": "info",
+      "evidence": "best vrb83gWWaYw 244 views, worst bjSlVIIDPsE 3.",
+      "no_change": "Not fed back into scoring: on a young channel view counts mostly measure publish date, not topic quality."
+    }
+  ],
+  "changes": [
+    {
+      "key": "retention.runtime_minutes",
+      "applied": true,
+      "from": 12.0,
+      "to": 11.77,
+      "why": "28 of 44 videos hold viewers under 2 min; month average 1.9 min (19% as YouTube reports it)."
+    },
+    {
+      "key": "domains.allocation",
+      "applied": false,
+      "from": {
+        "deep-sea-ocean-science": 2,
+        "materials-and-manufacturing": 2,
+        "food-science": 0,
+        "money-and-business": 2
+      },
+      "to": {
+        "deep-sea-ocean-science": 2,
+        "materials-and-manufacturing": 2,
+        "food-science": 0,
+        "money-and-business": 2
+      },
+      "why": "materials-and-manufacturing leads deep-sea-ocean-science by 20s of average view duration, under the 30s spread that justifies moving a slot.",
+      "blocked_by": "materials-and-manufacturing leads deep-sea-ocean-science by 20s of average view duration, under the 30s spread that justifies moving a slot."
+    }
+  ],
+  "month": "2026-12",
+  "advice": {
+    "ok": true,
+    "text": "{\n  \"conclusion\": \"Data across 44 videos (1,454 total views, average 33 views/video) is too noise-dominated to guide runtime changes. Average view duration is 112.2 seconds (18.5%), with 28 of 44 videos falling under 2 minutes. Decreasing target runtime does not solve early viewer drop-off.\",\n  \"automatic_decision_right\": false,\n  \"change\": null,\n  \"reasoning\": \"At 33 views per video, sample size is too low for reliable optimization. Reducing target runtime from 12.0 to 11.77 minutes because viewers exit at 1.9 minutes shrinks total watch-hour potential while failing to address hook retention.\",\n  \"for_the_owner\": \"The configuration shows videos_per_week at 6, which conflicts with the baseline constraint of publishing twice per week. Verify publishing frequency setting.\"\n}",
+    "proposal": {
+      "conclusion": "Data across 44 videos (1,454 total views, average 33 views/video) is too noise-dominated to guide runtime changes. Average view duration is 112.2 seconds (18.5%), with 28 of 44 videos falling under 2 minutes. Decreasing target runtime does not solve early viewer drop-off.",
+      "automatic_decision_right": false,
+      "change": null,
+      "reasoning": "At 33 views per video, sample size is too low for reliable optimization. Reducing target runtime from 12.0 to 11.77 minutes because viewers exit at 1.9 minutes shrinks total watch-hour potential while failing to address hook retention.",
+      "for_the_owner": "The configuration shows videos_per_week at 6, which conflicts with the baseline constraint of publishing twice per week. Verify publishing frequency setting."
+    },
+    "parse_note": "",
+    "cost": 0,
+    "why": ""
+  }
+}

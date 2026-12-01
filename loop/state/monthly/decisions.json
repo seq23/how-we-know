@@ -45,6 +45,35 @@
       "at": "2026-11-01T08:19:37.403719+00:00",
       "blocked_by": "REPLACEMENT_NOT_ONBOARDED",
       "reverted": "2026-11-01: undone by hand. space-astronomy was promoted with no tags, branding, playlist, sources, harvester or lanes, and every domain-keyed lane refused it (main red in three workflows). loop/domains.lifecycle() now promotes only a domain onboarding_gaps() finds ready; deep-sea-ocean-science keeps its slots until one is."
+    },
+    {
+      "key": "retention.runtime_minutes",
+      "applied": true,
+      "from": 12.0,
+      "to": 11.77,
+      "why": "28 of 44 videos hold viewers under 2 min; month average 1.9 min (19% as YouTube reports it).",
+      "month": "2026-12",
+      "at": "2026-12-01T08:30:38.425405+00:00"
+    },
+    {
+      "key": "domains.allocation",
+      "applied": false,
+      "from": {
+        "deep-sea-ocean-science": 2,
+        "materials-and-manufacturing": 2,
+        "food-science": 0,
+        "money-and-business": 2
+      },
+      "to": {
+        "deep-sea-ocean-science": 2,
+        "materials-and-manufacturing": 2,
+        "food-science": 0,
+        "money-and-business": 2
+      },
+      "why": "materials-and-manufacturing leads deep-sea-ocean-science by 20s of average view duration, under the 30s spread that justifies moving a slot.",
+      "blocked_by": "materials-and-manufacturing leads deep-sea-ocean-science by 20s of average view duration, under the 30s spread that justifies moving a slot.",
+      "month": "2026-12",
+      "at": "2026-12-01T08:30:38.425419+00:00"
     }
   ]
 }
