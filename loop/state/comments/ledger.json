@@ -74,7 +74,12 @@
     "R60DEOs5urg": "2026-11-12T00:13:05Z",
     "hC2id8ZsUEw": "2026-11-20T05:08:23Z",
     "6GR-Ie3Sxm4": "2026-11-19T05:21:58Z",
-    "l8sjx720GhI": "2026-11-14T00:09:58Z"
+    "l8sjx720GhI": "2026-11-14T00:09:58Z",
+    "GkImkheSsFA": "2026-11-26T06:15:35Z",
+    "tlI93J6jwBU": "2026-11-13T00:13:22Z",
+    "VGWcX3Yskyg": "2026-11-11T00:14:07Z",
+    "tbKynCHfU-c": "2026-11-14T19:54:13Z",
+    "xQHrZplcmI8": "2026-11-08T15:06:13Z"
   },
   "seen": {
     "UgwwhKbVrAMub0De6_d4AaABAg": {
@@ -3138,6 +3143,18 @@
       "videos": 146,
       "new": 0,
       "units": 149
+    },
+    {
+      "at": "2026-12-02T20:05:39+00:00",
+      "videos": 93,
+      "new": 0,
+      "units": 95,
+      "canary": {
+        "checked": 10,
+        "classified": 10,
+        "agree": 10,
+        "model": "boss-os free reader"
+      }
     }
   ],
   "channel_comments": {
@@ -3726,5 +3743,5 @@
       "source": "loop/handoff: owner decision 2026-10-03"
     }
   },
-  "updated": "2026-11-26T06:15:35+00:00"
+  "updated": "2026-12-02T20:05:39+00:00"
 }
