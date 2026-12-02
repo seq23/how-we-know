@@ -1,14 +1,14 @@
 {
   "stage": "describe",
   "week": "2026-W49",
-  "at": "2026-12-01T16:33:34+00:00",
+  "at": "2026-12-02T21:57:05+00:00",
   "code": "DESCRIPTIONS_HELD",
   "message": "12 slug(s) got no search block: 20-what-is-the-midnight-zone (3 phrasings); 09-what-is-the-scariest-deep-sea-creature (2 phrasings); 18-why-does-black-smoker-water-not-boil (2 phrasings); how-do-self-healing-materials-work (2 phrasings); 11-what-is-a-dumbo-octopus (3 phrasings); how-does-chemosynthesis-work (3 phrasings); how-does-thermohaline-circulation-work (2 phrasings); how-mid-oceanic-ridge-is-formed (2 phrasings); is-titanium-stronger-than-steel (3 phrasings); what-do-goby-fish-eat (1 phrasings); what-does-a-vampire-squid-look-like (2 phrasings); what-is-mid-ocean-ridge (2 phrasings)",
   "detail": null,
   "unblock": "Nothing to type: titles land first, then the next run describes them.",
   "disposition": "self_resolving",
   "disposition_why": "its own words say there is nothing to do, so it never pages (loop/common.py nothing_to_do)",
-  "consecutive": 8,
+  "consecutive": 9,
   "held_items": [
     "09-what-is-the-scariest-deep-sea-creature",
     "11-what-is-a-dumbo-octopus",
