@@ -1,7 +1,7 @@
 {
   "stage": "captions",
   "week": "2026-W49",
-  "at": "2026-12-02T13:20:36+00:00",
+  "at": "2026-12-03T17:37:05+00:00",
   "code": "CAPTIONS_INERT",
   "message": "the lane authenticated and then neither uploaded nor confirmed a single caption track (0 pending, 45 on record). It read files off disk and called that a day.",
   "detail": {
@@ -58,7 +58,7 @@
   "unblock": "Check loop/state/captions.json against YouTube Studio. If the state file claims tracks that are not there, delete those rows and re-run.",
   "disposition": "needs_human",
   "disposition_why": "'CAPTIONS_INERT' is classified needs_human in loop/stop_policy.json: it is a defect a person reads. 'CAPTIONS_INERT' did not name what it is waiting on (no held_items), so this run cannot tell a repeat from a new problem. A stop that cannot be identified is never held.",
-  "consecutive": 1,
+  "consecutive": 2,
   "held_items": [],
   "exit_code": 3,
   "work_done_before_stop": [
@@ -113,6 +113,6 @@
     "why-is-carbon-fiber-so-strong: verification call failed 404",
     "why-is-steel-so-strong: verification call failed 404",
     "06-why-some-deep-sea-creatures-are-transparent: verification call failed 404",
-    "spent 1 quota units. quota day 2026-12-02 (PT): spent 2 of 10000, 9598 usable after 400 headroom; lanes: captions 1, demand 1"
+    "spent 1 quota units. quota day 2026-12-03 (PT): spent 53 of 10000, 9547 usable after 400 headroom; lanes: captions 1, demand 52"
   ]
 }
