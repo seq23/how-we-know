@@ -68,12 +68,6 @@
     "gemini/gemini-2.5-flash": [
       {
         "lane": "describe",
-        "latency_s": 9.6,
-        "outcome": "answered",
-        "ts": "2026-12-01T16:31:09Z"
-      },
-      {
-        "lane": "describe",
         "latency_s": 7.1,
         "outcome": "answered",
         "ts": "2026-12-01T16:31:37Z"
@@ -185,6 +179,12 @@
         "latency_s": 0.9,
         "outcome": "answered",
         "ts": "2026-12-02T21:57:05Z"
+      },
+      {
+        "lane": "demand-pull",
+        "latency_s": 1.9,
+        "outcome": "answered",
+        "ts": "2026-12-03T16:49:27Z"
       }
     ],
     "gemini/gemini-2.5-flash-lite": [
