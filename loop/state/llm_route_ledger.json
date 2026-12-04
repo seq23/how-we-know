@@ -68,78 +68,6 @@
     "gemini/gemini-2.5-flash": [
       {
         "lane": "describe",
-        "latency_s": 7.1,
-        "outcome": "answered",
-        "ts": "2026-12-01T16:31:37Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 6.9,
-        "outcome": "answered",
-        "ts": "2026-12-01T16:32:05Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 8.1,
-        "outcome": "answered",
-        "ts": "2026-12-01T16:32:33Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 9.4,
-        "outcome": "answered",
-        "ts": "2026-12-01T16:33:03Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 9.6,
-        "outcome": "answered",
-        "ts": "2026-12-01T16:33:34Z"
-      },
-      {
-        "lane": "demand-pull",
-        "latency_s": 0.7,
-        "outcome": "answered",
-        "ts": "2026-12-02T12:38:12Z"
-      },
-      {
-        "lane": "demand-pull",
-        "latency_s": 0.8,
-        "outcome": "answered",
-        "ts": "2026-12-02T12:38:12Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 0.8,
-        "outcome": "answered",
-        "ts": "2026-12-02T21:52:52Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 0.9,
-        "outcome": "answered",
-        "ts": "2026-12-02T21:53:15Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 0.9,
-        "outcome": "answered",
-        "ts": "2026-12-02T21:53:38Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 1.0,
-        "outcome": "answered",
-        "ts": "2026-12-02T21:54:01Z"
-      },
-      {
-        "lane": "describe",
-        "latency_s": 0.8,
-        "outcome": "answered",
-        "ts": "2026-12-02T21:54:25Z"
-      },
-      {
-        "lane": "describe",
         "latency_s": 0.9,
         "outcome": "answered",
         "ts": "2026-12-02T21:54:47Z"
@@ -185,6 +113,78 @@
         "latency_s": 1.9,
         "outcome": "answered",
         "ts": "2026-12-03T16:49:27Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 1.7,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:20:57Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 1.0,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:21:18Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 1.1,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:21:39Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 1.0,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:22:00Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 0.8,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:22:21Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 1.5,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:22:43Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 2.4,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:23:05Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 5.4,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:23:32Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 3.4,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:23:55Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 0.6,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:24:15Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 2.0,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:24:37Z"
+      },
+      {
+        "lane": "describe",
+        "latency_s": 4.8,
+        "outcome": "answered",
+        "ts": "2026-12-04T01:25:02Z"
       }
     ],
     "gemini/gemini-2.5-flash-lite": [
