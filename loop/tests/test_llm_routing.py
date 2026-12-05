@@ -164,6 +164,15 @@ for where, text in (("config/llm_routing.json", json.dumps(cfg)), ("loop/llm_rou
         if re.search(marker, text):
             fails.append(f"8: {where} names {marker!r}; the model plan is the only model list")
 
+# 4b. the Monday lane's week stop (loop/draft.py) keeps route-wide codes
+for codes, want in ((["FREE_MODEL_KEY_MISSING"] * 2, "FREE_MODEL_KEY_MISSING"),
+                    (["MODEL_PLAN_UNREADABLE"], "MODEL_PLAN_UNREADABLE"),
+                    (["OPENROUTER_NO_FREE_MODEL", "DRAFT_FAILED_VALIDATION"], "AUTHOR_REQUIRED"),
+                    (["DRAFT_FAILED_VALIDATION"], "AUTHOR_REQUIRED")):
+    examined += 1
+    if R.week_stop(codes) != want:
+        fails.append(f"4b: week_stop({codes}) gave {R.week_stop(codes)!r}, not {want}")
+
 # 9. the vision check reads through the same route (visuals/frame_check.py)
 sys.path.insert(0, str(ROOT / "visuals"))
 import tempfile  # noqa: E402

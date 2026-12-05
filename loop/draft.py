@@ -733,11 +733,8 @@ def main() -> None:
             # was refused, or no free model answered) is that reason the
             # stop's own code, so a credential problem is not read as a
             # generator having a bad day.
-            codes = {t.get("author_stop") for t in unauthored}
-            route_wide = author.llm_router.ROUTE_WIDE
-            stop_code = (codes.pop() if len(codes) == 1
-                         and next(iter(codes)) in route_wide
-                         else "AUTHOR_REQUIRED")
+            stop_code = author.llm_router.week_stop(
+                t.get("author_stop") for t in unauthored)
             st.named_stop(
                 stop_code,
                 f"{len(unauthored)} slot(s) could not be authored automatically; "

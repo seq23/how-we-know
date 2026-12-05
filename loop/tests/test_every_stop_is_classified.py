@@ -112,7 +112,7 @@ GENERATED = {
     "FREE_READER_REFUSED":         ("comments.py", '"FREE_READER_REFUSED"'),
     # The Monday lane picks AUTHOR_REQUIRED unless every slot failed for one
     # route-wide reason (loop/draft.py, 2026-10-11).
-    "AUTHOR_REQUIRED":             ("draft.py", 'else "AUTHOR_REQUIRED"'),
+    "AUTHOR_REQUIRED":             ("llm_router.py", 'else "AUTHOR_REQUIRED"'),
     "DRAFT_FAILED_VALIDATION":     ("author.py", '"DRAFT_FAILED_VALIDATION"'),
     # 13 Nov 2026: the Money author tries the next topic when one is not
     # written (money_author.write_topic raises TopicStop with the code; run()

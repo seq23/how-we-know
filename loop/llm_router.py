@@ -82,6 +82,15 @@ READER_STOPS = {
 ROUTE_WIDE = (NO_FREE_MODEL, KEY_MISSING, PLAN_UNREADABLE, READER_MISSING,
               READER_FAILED)
 
+def week_stop(codes) -> str:
+    """The Monday lane's stop for its unauthored slots: the route's own code
+    when every slot failed for the same route-wide reason, else AUTHOR_REQUIRED
+    (a credential or plan problem is not read as a bad draft)."""
+    codes = set(codes)
+    return codes.pop() if len(codes) == 1 and next(iter(codes)) in ROUTE_WIDE \
+        else "AUTHOR_REQUIRED"
+
+
 _UNBLOCK = {
     NO_FREE_MODEL: "Usually a free-tier rate limit or an outage; the lane "
                    "retries on its next schedule. If it repeats, the plan's "
