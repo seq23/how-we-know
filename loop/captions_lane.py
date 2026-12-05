@@ -495,6 +495,76 @@ def _is_scope_error(e: urllib.error.HTTPError, detail: str) -> bool:
 
 # ---------------------------------------------------------------- the lane
 
+def verify_order(shipped: list[dict], state: dict, budget: int) -> list[dict]:
+    """Every shipped track, in the order this run should re-verify them.
+
+    Least recently TRIED first, and at most ONE of the first `budget` places
+    for a video whose last verification call failed. Until 2026-12-04 the order
+    was verified_at alone, which a failed call never moves: three videos
+    YouTube stopped returning (captions.list 404 for
+    why-is-carbon-fiber-so-strong, why-is-steel-so-strong and
+    06-why-some-deep-sea-creatures-are-transparent) held the whole 3-wide
+    budget every day, so every run from 2026-12-02 confirmed nothing and
+    stopped CAPTIONS_INERT while 40 live tracks went unchecked. A failing video
+    is still retried, one a run; it can no longer starve the rest.
+    """
+    def rec(p: dict) -> dict:
+        return state["videos"].get(p["video_id"], {})
+
+    def last_tried(p: dict) -> str:
+        r = rec(p)
+        return max(r.get("verified_at") or "", r.get("verify_failed_at") or "")
+
+    def failing(p: dict) -> bool:
+        r = rec(p)
+        return (r.get("verify_failed_at") or "") > (r.get("verified_at") or "")
+
+    healthy = sorted((p for p in shipped if not failing(p)), key=last_tried)
+    bad = sorted((p for p in shipped if failing(p)), key=last_tried)
+    pick = healthy[:budget - 1] + bad[:1] if budget > 1 else (healthy or bad)[:1]
+    return pick + [p for p in healthy + bad if p not in pick]
+
+
+def reverify(shipped: list[dict], state: dict, budget: int, calls: int,
+             st, lister) -> tuple[int, int]:
+    """Re-verify up to `budget` tracks, making at most `calls` captions.list calls.
+
+    A failed call (a video YouTube no longer returns answers 404) does not use
+    up a check: the next track in verify_order takes its place while calls
+    remain. Without that, the first run after this fix would still spend all
+    three places on the three dead videos no run had marked yet.
+    Returns (confirmed, units spent).
+    """
+    confirmed = checked = spent = 0
+    for n, p in enumerate(verify_order(shipped, state, budget)):
+        if n >= calls or checked >= budget:
+            break
+        vid, slug = p["video_id"], p["slug"]
+        try:
+            tracks = lister(vid)
+        except urllib.error.HTTPError as e:
+            spent += quota.CAPTION_LIST      # a refused call still costs
+            state["videos"][vid]["verify_failed_at"] = now()
+            st.note(f"{slug}: verification call failed {e.code}")
+            continue
+        spent += quota.CAPTION_LIST
+        checked += 1
+        ids = {t["id"] for t in tracks}
+        rec = state["videos"][vid]
+        if rec["caption_id"] in ids:
+            rec["verified_at"] = now()
+            confirmed += 1
+            st.work(f"{slug}: confirmed the {LANGUAGE} track is still "
+                    f"on YouTube ({rec['caption_id']})")
+        else:
+            rec.pop("caption_id", None)
+            rec["lost_at"] = now()
+            st.work(f"{slug}: the caption track this lane uploaded is "
+                    f"GONE from YouTube — recorded as missing so the "
+                    f"next run re-uploads it")
+    return confirmed, spent
+
+
 def inert_code(pending: int, shipped: int, budget: int,
                inserted: int, confirmed: int) -> str | None:
     """Which named stop, if any, the end-of-run tripwire takes.
@@ -797,30 +867,15 @@ def run(limit: int = 15, dry_run: bool = False, verify: int = 3) -> int:
             budget = quota.units_affordable(
                 quota.CAPTION_LIST, verify,
                 reserve=quota.deferrable_reserve() + max(0, spent))
-            stale = sorted(shipped,
-                           key=lambda p: state["videos"].get(
-                               p["video_id"], {}).get("verified_at") or "")
-            for p in stale[:budget]:
-                vid, slug = p["video_id"], p["slug"]
-                try:
-                    tracks = list_tracks(token, vid)
-                    spent += quota.CAPTION_LIST
-                except urllib.error.HTTPError as e:
-                    st.note(f"{slug}: verification call failed {e.code}")
-                    continue
-                ids = {t["id"] for t in tracks}
-                rec = state["videos"][vid]
-                if rec["caption_id"] in ids:
-                    rec["verified_at"] = now()
-                    confirmed += 1
-                    st.work(f"{slug}: confirmed the {LANGUAGE} track is still "
-                            f"on YouTube ({rec['caption_id']})")
-                else:
-                    rec.pop("caption_id", None)
-                    rec["lost_at"] = now()
-                    st.work(f"{slug}: the caption track this lane uploaded is "
-                            f"GONE from YouTube — recorded as missing so the "
-                            f"next run re-uploads it")
+            # A failed call may take a second place (see reverify), so the
+            # call cap is twice the check budget, from the same reserve.
+            calls = quota.units_affordable(
+                quota.CAPTION_LIST, 2 * verify,
+                reserve=quota.deferrable_reserve() + max(0, spent))
+            got, used = reverify(shipped, state, budget, calls, st,
+                                 lambda v: list_tracks(token, v))
+            confirmed += got
+            spent += used
 
         state["token_has_force_ssl"] = True
         state["token_scopes"] = sorted(granted) if granted else \
