@@ -1,0 +1,11 @@
+{
+  "name": "how-we-know",
+  "private": true,
+  "description": "Node is only here for the shared free reader (search-loop): loop/llm_router.py runs its free-read.mjs for every model call.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "search-loop": "github:seq23/search-loop#v1.18.0"
+  }
+}

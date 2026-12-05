@@ -3,23 +3,24 @@
     python3 loop/bench_free_models.py            # runs it (<= 60 requests)
     python3 loop/bench_free_models.py --dry-run  # prints the plan, 0 requests
 
-Every model in config/llm_routing.json `models`, in list order, drafts two real
+Every model in the model plan's `openrouter_free` list (boss-os chains.json,
+read through the shared reader's loadPlan; 5 Dec 2026), in plan order, drafts two real
 topics that need authoring (one deep-sea, one from the other allocated domain)
 with the REAL prompt (author.build_prompt) and is judged by the REAL checks
 (author.shape_problems + author.dead_urls + finish_reason). One draft, then -
 if it failed - one correction turn built exactly as author.draft() builds it.
 
 Each request is PINNED to the model under test (llm_router.complete would fall
-through to other free models, which would credit the wrong model). The body
-is complete()'s: same messages, temperature, max price 0, and a reported cost
-above 0 stops the bench. One HTTP request per call - no retries.
+through to other free models, which would credit the wrong model), so this
+measuring tool keeps its own one-request client: max price 0, and a reported
+cost above 0 stops the bench. One HTTP request per call - no retries.
 
 Then (owner, 2026-10-12, "go 2x"): the best length_only draft gets up to two
 EXPANSION turns from the same model and one from a different model.
 
 Writes research/free_model_bench/<date>.{json,md} and
 ../.wt/free_model_bench_latest.json. Never writes loop/state/. Never logs the key.
-Re-run whenever config/llm_routing.json's roster changes.
+Re-run whenever the plan's free lists change. Local only (a Mac with keys).
 """
 from __future__ import annotations
 
@@ -37,12 +38,46 @@ OUT = ROOT / "research" / "free_model_bench"
 SHARED = Path.home() / "GitHub" / ".wt" / "free_model_bench_latest.json"
 FLOOR = author.NARRATION_FLOOR_WORDS
 MODELS_API = "https://openrouter.ai/api/v1/models"
-# Benched, in priority order (coordinator research, 2026-10-12): every ':free'
-# text model OpenRouter served that day that could plausibly write long-form
-# prose. The rest of the ':free' list (code-only, content-safety, tiny) is
-# recorded as skipped with that reason. Ids outside config/llm_routing.json are
-# pinned here so the measured-fallback order can add the winners to the config.
-BENCH = json.loads((OUT / "candidates.json").read_text())["models"]
+OPENROUTER_API = "https://openrouter.ai/api/v1/chat/completions"
+MAX_TOKENS, REASONING_MAX_TOKENS = 24000, 2000
+
+
+def plan_lists() -> tuple[list[str], list[str]]:
+    """(openrouter_free, gemini_free) from the model plan; SystemExit when unread."""
+    m = llm_router.plan_models()
+    if not m.get("openrouter_free"):
+        raise SystemExit("STOP: MODEL_PLAN_UNREADABLE - the plan's model lists could "
+                         "not be read (npm ci, network); nothing was benched")
+    return list(m["openrouter_free"]), list(m.get("gemini_free") or [])
+
+
+def _is_zero(v: object) -> bool:
+    try:
+        return float(v) == 0
+    except (TypeError, ValueError):
+        return False
+
+
+def reported_cost(resp: dict):
+    u = resp.get("usage") or {}
+    return u.get("cost") if u.get("cost") is not None else (u.get("cost_details") or {}).get("upstream_inference_cost")
+
+
+def openrouter_body(model: str, messages: list[dict], temperature: float) -> dict:
+    return {"model": model, "messages": messages, "temperature": temperature,
+            "max_tokens": MAX_TOKENS, "reasoning": {"max_tokens": REASONING_MAX_TOKENS},
+            "usage": {"include": True},
+            "provider": {"max_price": {"prompt": 0, "completion": 0}}}
+
+
+def openrouter_post(body: bytes, key: str, timeout: int) -> dict:
+    import urllib.request
+    req = urllib.request.Request(OPENROUTER_API, data=body, method="POST", headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
 RETRY_CATS = {"length_only", "structure", "dead_url", "truncated"}  # all but empty/error
 EXPAND_SAME, EXPAND_CROSS = 3, 3                        # <= 6 expansion requests
 
@@ -66,7 +101,7 @@ def free_listing() -> dict[str, str]:
     with urllib.request.urlopen(MODELS_API, timeout=30) as r:
         data = json.loads(r.read()).get("data", [])
     return {m["id"]: m.get("name", "") for m in data if m["id"].endswith(":free")
-            and all(llm_router._is_zero((m.get("pricing") or {}).get(k, "1"))
+            and all(_is_zero((m.get("pricing") or {}).get(k, "1"))
                     for k in ("prompt", "completion"))}
 
 
@@ -125,7 +160,6 @@ def category(problems: list[str], finish, empty: bool) -> str:
 
 GEMINI_API = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 GEMINI_KEY_FILE = author.KEY_FILE.parent / "gemini_key.txt"
-GEMINI = llm_router.load_config()["gemini_route"]["models"]
 GEMINI_CAP, GEMINI_SLEEP_S = 8, 7                       # Google free tier: < 10/min
 
 
@@ -162,10 +196,8 @@ class Bench:
             row.update(outcome="skipped_cap", category="empty_or_error")
             return row
         time.sleep(GEMINI_SLEEP_S if gem else SLEEP_S)
-        # The production body (llm_router.openrouter_body: reasoning cap and
-        # max_tokens from config) - one builder, so the bench measures what
-        # the lane sends. --reasoning low/medium overrides the cap's form.
-        b = llm_router.openrouter_body(model, messages, 0.4)
+        # --reasoning low/medium overrides the reasoning cap's form.
+        b = openrouter_body(model, messages, 0.4)
         if gem:
             b = {k: b[k] for k in ("model", "messages", "max_tokens", "temperature")}
             self.gused += 1
@@ -174,7 +206,7 @@ class Bench:
                 b["reasoning_effort"] = self.reasoning
         else:
             self.used += 1
-            key, post = self.key, llm_router._post
+            key, post = self.key, openrouter_post
             if self.reasoning != "default":
                 b["reasoning"] = {"effort": self.reasoning}
         body = json.dumps(b).encode()
@@ -192,8 +224,8 @@ class Bench:
                        category="empty_or_error")
             return row
         row["latency_s"] = round(time.monotonic() - t0, 1)
-        cost = llm_router.reported_cost(resp)
-        if cost is not None and not llm_router._is_zero(cost):
+        cost = reported_cost(resp)
+        if cost is not None and not _is_zero(cost):
             raise SystemExit(f"STOP: OpenRouter reported cost {cost} for {model}")
         served = str(resp.get("model") or "")
         row["model_served"] = served
@@ -344,60 +376,8 @@ def markdown(res) -> str:
     return "\n".join(L)
 
 
-# ---- seeding the route ledger from a bench (owner 2026-10-12) -------------
-SEED_KEEP = 20          # the ledger's own bound (loop/tools/merge_route_ledger)
-
-
-def _ledger_outcome(row: dict) -> str | None:
-    """A bench row as a route-ledger outcome; None = no request was judged."""
-    o = str(row.get("outcome") or "")
-    if o == "answered":
-        if "passed" not in row:
-            return None
-        return "passed" if row["passed"] else "failed_validation"
-    if o == "empty":
-        return "empty"
-    if o == "http_429":
-        return "rate_limited"
-    if o.startswith("http_") or o in ("error", "fell_through"):
-        return "error"
-    return None          # skipped_cap, "answered, result lost to the crash"
-
-
-def seed_events(res: dict) -> dict[str, list[dict]]:
-    """One ledger event per bench attempt per model (prior aborted-run rows
-    first, then the bench rows, in recorded order), lane "bench", bounded at
-    SEED_KEEP per model. Gemini rows get the router's "gemini/" id. The
-    bench records no clock time, so events are stamped <date>T14:MM:SSZ in
-    order - before that day's production run, whose events stay newest."""
-    out: dict[str, list[dict]] = {}
-    i = 0
-    for row in list(res.get("prior_rows") or []) + list(res.get("rows") or []):
-        outcome = _ledger_outcome(row)
-        if not outcome:
-            continue
-        m = row["model"]
-        mid = llm_router.GEMINI_PREFIX + m if m.startswith("gemini-") else m
-        lat = row.get("latency_s")
-        out.setdefault(mid, []).append({
-            "ts": f"{res['date']}T14:{i // 60:02d}:{i % 60:02d}Z",
-            "outcome": outcome,
-            "latency_s": round(float(lat), 1) if isinstance(lat, (int, float)) else None,
-            "lane": "bench"})
-        i += 1
-    return {m: evs[-SEED_KEEP:] for m, evs in out.items()}
-
-
-def seed_ledger(res: dict, ledger: dict) -> dict:
-    sys.path.insert(0, str(LOOP / "tools"))
-    import merge_route_ledger as mrl
-    return mrl.merge({"models": seed_events(res)}, ledger, keep=SEED_KEEP)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seed-ledger", metavar="JSON",
-                    help="merge a results file's attempts into the route ledger, 0 requests")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--rerank", metavar="JSON",
                     help="re-rank and rewrite the outputs from an existing results file, 0 requests")
@@ -410,15 +390,9 @@ def main() -> None:
                     help="requests an aborted run already spent today, recorded in the JSON")
     a = ap.parse_args()
     cap = min(a.cap, CAP)
-    if a.seed_ledger:
-        led = llm_router.read_ledger()
-        out = seed_ledger(json.loads(Path(a.seed_ledger).read_text()), led)
-        out["_why"] = led.get("_why") or out.get("_why")
-        Path(llm_router.LEDGER).write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-        print(f"seeded {llm_router.LEDGER} from {a.seed_ledger}")
-        return
     if a.rerank:
         return write(json.loads(Path(a.rerank).read_text()))
+    BENCH, GEMINI = plan_lists()
     listing = free_listing()
     roster = [m for m in BENCH if m in listing]
     skipped = {m: "not listed as a $0 ':free' model today" for m in BENCH if m not in listing}
@@ -435,7 +409,7 @@ def main() -> None:
     if a.dry_run:
         return
     date = dt.date.today().isoformat()
-    res = {"date": date, "roster": roster, "config_roster": llm_router.free_models(),
+    res = {"date": date, "roster": roster, "plan_roster": BENCH,
            "floor_words": FLOOR, "wpm": author.WPM, "cap": cap,
            "prior_aborted_requests": a.prior_requests, "reasoning": a.reasoning,
            "prior_rows": json.loads(Path(a.prior_file).read_text()) if a.prior_file else [],
@@ -447,7 +421,6 @@ def main() -> None:
         res.update(bench_status="not_run", not_run_reason="no OpenRouter key")
         res["skipped"] |= {m: "no OpenRouter key" for m in roster}
     else:
-        llm_router.TRANSIENT_RETRIES = 1        # one HTTP request per call, no retries
         gk = gemini_key()
         b = Bench(key, cap, a.reasoning, gk)
 

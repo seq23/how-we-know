@@ -1,18 +1,18 @@
 """The free model bench left honest evidence (owner, 2026-10-12).
 
 "do some research to figure out which would be best to put forth?"
-loop/bench_free_models.py measures every $0 model in config/llm_routing.json
+loop/bench_free_models.py measures every $0 model in the model plan's list
 against the real prompt and the real checks. This pins its newest results:
 
   A. research/free_model_bench/<latest>.json exists and parses.
-  B. Every roster model in config has at least one row, or an explicit
-     skipped reason. A bench that could not run passes only when the JSON
+  B. Every model in the roster the bench recorded (plan_roster, or the older
+     config_roster) has at least one row, or an explicit skipped reason. A bench that could not run passes only when the JSON
      says why (not_run_reason).
   C. No key-like string ("sk-") anywhere in the JSON or markdown.
   E. Every row carries a failure category from the fixed set.
 
-No network. Hard-fails on zero cases. Re-run the bench whenever the roster
-changes; B then fails until it is re-run.
+No network. Hard-fails on zero cases. Re-run the bench (on the Mac) whenever
+the plan's free lists change.
 """
 from __future__ import annotations
 
@@ -39,8 +39,12 @@ def check() -> list[str]:
         return [f"{jf.name} does not parse: {e}"]
     if not md.exists():
         fails.append(f"{md.name} missing next to {jf.name}")
-    roster = [m["id"] for m in json.loads(
-        (ROOT / "config" / "llm_routing.json").read_text())["models"]]
+    # The roster the bench was run against, as it recorded it: the model
+    # plan's openrouter_free list since 5 Dec 2026 (plan_roster), the old
+    # config list before it (config_roster). No network here.
+    roster = list(res.get("plan_roster") or res.get("config_roster") or [])
+    if not roster:
+        fails.append(f"{jf.name} records no roster it was run against")
     rows = res.get("rows", [])
     cases = 0
     if res.get("bench_status") != "ran" and not (res.get("not_run_reason") or "").strip():

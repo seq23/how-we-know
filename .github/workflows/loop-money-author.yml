@@ -40,9 +40,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # loop/llm_router.py asks the model plan through the shared free reader
+      # (package.json: search-loop); without it every model call stops
+      # FREE_READER_NOT_INSTALLED.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the shared free reader
+        run: npm ci --no-audit --no-fund
       - name: Install loop dependencies
         run: pip install -r requirements-loop.txt
-      # 2026-11-04: no Claude CLI; loop/llm_router.py uses Gemini free tier then $0 OpenRouter only.
+      # 2026-11-04: no Claude CLI; loop/llm_router.py uses the model plan's $0 lanes only (5 Dec 2026).
       - name: Refresh to the current main before any stage acts
         run: |
           git fetch --quiet origin ${{ github.ref_name }}

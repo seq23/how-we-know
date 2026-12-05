@@ -93,13 +93,15 @@ GENERATED = {
     "OPENROUTER_KEY_MISSING":      ("author.py", '"OPENROUTER_KEY_MISSING"'),
     # The free route (2026-10-11) names the provider's refusals itself;
     # author/extend/localize/comments pass them through by e.code.
-    "OPENROUTER_KEY_DISABLED_OR_INVALID":
-                                   ("llm_router.py", '"OPENROUTER_KEY_DISABLED_OR_INVALID"'),
+    # 5 Dec 2026: the route is the model plan through the shared free
+    # reader; its stops are named in llm_router.py.
     "OPENROUTER_NO_FREE_MODEL":    ("llm_router.py", '"OPENROUTER_NO_FREE_MODEL"'),
-    "OPENROUTER_PAID_MODEL_REFUSED":
-                                   ("llm_router.py", '"OPENROUTER_PAID_MODEL_REFUSED"'),
     "OPENROUTER_PAID_COST_REFUSED":
                                    ("llm_router.py", '"OPENROUTER_PAID_COST_REFUSED"'),
+    "FREE_MODEL_KEY_MISSING":      ("llm_router.py", '"FREE_MODEL_KEY_MISSING"'),
+    "MODEL_PLAN_UNREADABLE":       ("llm_router.py", '"MODEL_PLAN_UNREADABLE"'),
+    "FREE_READER_NOT_INSTALLED":   ("llm_router.py", '"FREE_READER_NOT_INSTALLED"'),
+    "FREE_READER_FAILED":          ("llm_router.py", '"FREE_READER_FAILED"'),
     "OPENROUTER_UNREACHABLE":      ("author.py", '"OPENROUTER_UNREACHABLE"'),
     # 27 Nov 2026: the comment classifier reads through Boss OS's shared free
     # reader and passes its NAMED STOP code through by e.code (comments.py
@@ -110,7 +112,7 @@ GENERATED = {
     "FREE_READER_REFUSED":         ("comments.py", '"FREE_READER_REFUSED"'),
     # The Monday lane picks AUTHOR_REQUIRED unless every slot failed for one
     # route-wide reason (loop/draft.py, 2026-10-11).
-    "AUTHOR_REQUIRED":             ("draft.py", 'else "AUTHOR_REQUIRED"'),
+    "AUTHOR_REQUIRED":             ("llm_router.py", 'else "AUTHOR_REQUIRED"'),
     "DRAFT_FAILED_VALIDATION":     ("author.py", '"DRAFT_FAILED_VALIDATION"'),
     # 13 Nov 2026: the Money author tries the next topic when one is not
     # written (money_author.write_topic raises TopicStop with the code; run()
