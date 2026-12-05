@@ -698,110 +698,29 @@ Monday authoring budget ends well before the 09:00 upload lane.
 
 ## Model route
 
-The order, decided in code (`loop/llm_router.py`, `config/llm_routing.json`):
+**Since 5 Dec 2026 the models are her model plan, not this repo's list.**
+Every lane's model call goes through `loop/llm_router.py`, which runs the
+shared free reader (`node node_modules/search-loop/bin/free-read.mjs --stdin`,
+search-loop pinned in `package.json`) for plan kind 4 (public_bulk) of
+boss-os `src/shared/models/chains.json`. The reader walks the kind's $0 lanes
+in the plan's order (Gemini free tier, then OpenRouter `:free`, max price 0)
+and skips every lane that is not $0 (no Claude in any lane). A reported cost
+fails loudly; nothing answering is a named stop, never a paid retry.
 
-1. **Gemini free tier first**, with your AI Studio key (`GEMINI_API_KEY`).
-   Strongest current free models seed the order in `gemini_route.models`.
-   Failures move to the next model. Never enable billing on this project.
-   **Data rule:** free-tier prompts may improve Google's products: channel
-   scripts only, never confidential data (LP names, deal terms).
-2. **Curated $0 OpenRouter models second**, from `config/llm_routing.json`.
-   The dated `why` fields explain the benchmark evidence for each selection.
-   Standing ranks models within each tier; Gemini always precedes OpenRouter.
-3. **Claude subscription last**, via `CLAUDE_CODE_OAUTH_TOKEN` and the
-   headless CLI (`claude -p --model opus`, never `--bare`). Asked only after
-   the available free models fail or their drafts fail validation. Prepaid,
-   no per-call bill. Failed drafts are excluded from subsequent draft calls.
-4. **No paid fallback.** `max_cost_usd: 0`, `paid_fallback: false`, OpenRouter
-   max price 0 and its $0 key limit remain enforced. Named stops remain.
+| Stop | What it means | Who clears it |
+|---|---|---|
+| `OPENROUTER_NO_FREE_MODEL` | every $0 lane was out (rate limit, outage, refused key, empty) | the next run; detail names each lane |
+| `FREE_MODEL_KEY_MISSING` | no OpenRouter or Gemini key set | her: set `OPENROUTER_API_KEY` |
+| `MODEL_PLAN_UNREADABLE` | the plan could not be fetched | the next run |
+| `FREE_READER_NOT_INSTALLED` | `npm ci` did not run | a workflow fix |
+| `FREE_READER_FAILED` | the reader crashed or printed no result | a look at the log |
+| `OPENROUTER_PAID_COST_REFUSED` | a plan model reported a cost | the plan (boss-os) |
 
-**Why:** owner 2026-11-02: "free models first, claude last -- but let's be
-picky about which free models, like gemini and good ones." Supersedes the
-12 Oct subscription-first ruling.
-
-**Request shape (PR #171):** every OpenRouter request caps hidden reasoning at
-2,000 tokens (`reasoning_max_tokens`) inside `max_tokens` 24,000, so reasoning
-models stop thinking and write. When a draft's only problems are dead source
-links, the next attempt is a citation-repair turn ("replace these N URLs,
-change nothing else") instead of a full rewrite. The config's first model is
-not a preference (`effective_preference()`, PR #167): only an explicit
-`$OPENROUTER_MODEL` jumps the queue, so Gemini always runs before OpenRouter.
-
-**Which lanes carry it:** every workflow whose stage can reach the router. The
-list is not kept here; `loop/tests/test_claude_subscription_route.py` derives it
-from the code and fails if any such lane lacks the pinned CLI or either secret
-(`CLAUDE_CODE_OAUTH_TOKEN`, `GEMINI_API_KEY`), or if any other lane passes one. The "Calls a model?" column above is the
-same derivation.
-
-**Rotating the token** (valid one year; the current one was created 12 Oct
-2026, so it expires **12 Oct 2027**):
-
-```bash
-claude setup-token
-gh secret set CLAUDE_CODE_OAUTH_TOKEN -R seq23/how-we-know
-```
-
-**When it is missing or expired** nothing breaks and nothing emails you: every
-call falls through to the $0 route on its own. The trace is one
-`[claude-route] … — falling back to the $0 route` line in the stage log, and the
-print-only step **"Probe the Claude subscription tier"** in each lane shows
-`success is_error=False 'ok'` when the token works.
-
-### Fallback standing
-
-The order of the free models (Gemini when keyed, then the OpenRouter list) is
-**measured, not guessed**. `config/llm_routing.json` is the roster; the ledger
-only reorders it and never adds a model.
-
-- **What is recorded:** every free-model call outcome (answered, empty, error,
-  rate-limited, timeout) and every Monday draft verdict (passed, failed
-  validation) lands in `loop/state/llm_route_ledger.json`, last 20 per model,
-  with time, latency and lane. Never a prompt, draft, key or the subscription.
-- **How it ranks** (last 12 events per model; pass rate = passed ÷ judged,
-  where judged = passed + failed validation + empty + error + timeout +
-  rate-limited; an answer with no verdict yet counts as neither):
-  1. **MEASURED-GOOD** — at least 4 judged, pass rate ≥ 0.5: best pass rate
-     first, then fastest.
-  2. **UNMEASURED** — fewer than 4 judged: config order.
-  3. **MEASURED-BAD** — at least 4 judged, pass rate < 0.5: best pass rate first.
-  No data at all = exactly the config order. A lane's preferred model (the one
-  that answered the last attempt on a topic) still goes first unless it is
-  MEASURED-BAD; then it keeps its measured place.
-- **See it:** `python3 loop/llm_router.py standing`. The Monday lane prints the
-  same table (`[free-route standing]` lines) at stage start, so each run log
-  shows the order it used.
-- **Seed (12 Oct 2026, PR #171):** the ledger was seeded from the free-model
-  bench (`research/free_model_bench/2026-10-12.md`) plus that day's production
-  runs. Standing at the end of 12 Oct (`standing` with the Gemini key set):
-
-  | # | Model | Bucket | Judged | Pass rate |
-  |---|---|---|---|---|
-  | 1 | `gemini/gemini-2.5-flash-lite` | UNMEASURED | 1 | 0.00 |
-  | 2 | `gemini/gemini-3-flash-preview` | MEASURED-BAD | 5 | 0.20 (best) |
-  | 3 | `gemini/gemini-2.5-flash` | MEASURED-BAD | 8 | 0.00 |
-  | 4 | `gemini/gemini-3.5-flash-lite` | MEASURED-BAD | 4 | 0.00 |
-  | 5 | `gemini/gemini-3.5-flash` | MEASURED-BAD | 5 | 0.00 |
-  | 6 | `nvidia/nemotron-3-ultra-550b-a55b:free` | MEASURED-BAD | 8 | 0.00 |
-  | 7 | `nvidia/nemotron-3-super-120b-a12b:free` | MEASURED-BAD | 9 | 0.00 |
-  | 8 | `google/gemma-4-31b-it:free` | MEASURED-BAD | 5 | 0.00 |
-  | 9 | `google/gemma-4-26b-a4b-it:free` | MEASURED-BAD | 5 | 0.00 |
-
-  Every free model is MEASURED-BAD except the one not yet measured: no $0
-  model writes a passing script yet, so the subscription tier is the writer
-  and the free list is a fallback. Read the live order from the command, not
-  this table.
-- **The pin:** `loop/tests/test_measured_fallback.py`. Concurrent lanes'
-  ledger commits merge as a union (`loop/tools/merge_route_ledger.py`).
-
-**The Monday authoring budget** (PRs #159, #161, #171): `AUTHORING_BUDGET_MIN` in
-`loop/draft.py` is the wall-clock budget for everything the Monday lane
-authors (480 minutes since the lane moved to 05:00 UTC); no draft attempt
-starts past it, and what is left becomes a brief (`AUTHORING_BUDGET_EXHAUSTED`).
-The job ceiling in `loop-mon-draft.yml` is that budget + 20 minutes (500).
-`loop/tests/test_mon_draft_authoring_budget.py` pins the two together. The
-budget must end before the 09:00 upload lane, which waits behind it in the
-`loop-state` queue. Read the numbers from those two files; this page describes,
-the code decides.
+**Which workflows install it:** every one whose stage reaches the router has
+`actions/setup-node` + `npm ci` beside its Python setup; the Mac batch runs
+`npm ci` before `loop/extend.py` when `node_modules/search-loop` is missing.
+**Changing models** is a change to the plan in boss-os, never here. The local
+bench (`loop/bench_free_models.py`, Mac with keys) measures the plan's lists.
 
 ## Digest
 

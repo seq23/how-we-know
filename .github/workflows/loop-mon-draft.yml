@@ -44,10 +44,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # loop/llm_router.py asks the model plan through the shared free reader
+      # (package.json: search-loop); without it every model call stops
+      # FREE_READER_NOT_INSTALLED.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the shared free reader
+        run: npm ci --no-audit --no-fund
       - name: Install loop dependencies
         run: pip install -r requirements-loop.txt
       # 2026-11-04 (owner, via the coordinator): no Claude in these lanes;
-      # loop/llm_router.py uses Gemini free tier then the $0 OpenRouter list only.
+      # loop/llm_router.py reads the model plan's $0 lanes only (5 Dec 2026).
 
       # ACT ON THE STATE THIS JOB WILL BE JUDGED AGAINST.
       #
@@ -82,7 +90,7 @@ jobs:
           # The authoring lane. Absent -> a named OPENROUTER_KEY_MISSING stop
           # and the week ships whatever inventory covers; never a crash.
           # No OPENROUTER_MODEL here since 2026-10-11: loop/llm_router.py
-          # picks from config/llm_routing.json, which holds $0 models only.
+          # reads the model plan's $0 lanes (shared free reader).
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: bin/loop-stage.sh mon-draft loop/draft.py

@@ -23,63 +23,42 @@ total** (Aug $1.34, Sep $8.84, Oct $0.20), all Sonnet 4.5. Localisation
 cached 194 Sonnet translations. The rest of the key's $98.84 this month is the
 site loops, not this repo.
 
-## How it is enforced
+## How it is enforced (since 5 Dec 2026)
 
-- **`config/llm_routing.json`** — the only models any lane may call: an ordered
-  list of `:free` models priced $0/$0 with ≥32k context, a `snapshot_date`,
-  `max_cost_usd: 0`, `paid_fallback: false`. The dated config roster and
-  each model's `why` record the current selection and measured evidence.
-  Owner 2026-11-02: "free models first, claude last -- but let's be picky
-  about which free models, like gemini and good ones." Gemini free tier
-  first, curated OpenRouter second, Claude subscription last.
-
-  (`thinkingmachines/inkling:free` is listed at $0 but answers 403 "only
-  available on agentic harnesses" to this key, so it is excluded.)
-- **`loop/llm_router.py`** — the one HTTP client. Every request carries
-  `provider.max_price = 0`; a model outside the list is refused before the
-  network; a reported cost above $0 fails loudly. `author.call_openrouter()`
-  delegates to it, so every lane is covered.
-- **`OPENROUTER_MODEL` repo variable: removed from the workflow.** The router
-  owns the model (the variable was never set; it fell through to Sonnet).
-  `$OPENROUTER_MODEL` still overrides on a machine, but only to another free model.
+- **The model plan** (boss-os `src/shared/models/chains.json`, her yes 4 Dec
+  2026) is the only model list. This repo asks plan kind 4 (public_bulk);
+  `config/llm_routing.json` holds only `max_cost_usd: 0`,
+  `paid_fallback: false` and `plan_kind: 4`.
+- **The shared free reader** (search-loop, pinned to a release tag in
+  `package.json`) runs only the kind's $0 lanes: Gemini free tier, then
+  OpenRouter `:free` with `max_price` 0. It raises on any reported cost and
+  ends in a named stop when nothing answers. There is no default list.
+- **`loop/llm_router.py`** runs the reader as a subprocess
+  (`free-read.mjs --stdin`) and maps its outcome to this repo's stops. It
+  lists no model and makes no provider call. `author.call_openrouter()` and
+  the vision check (`visuals/frame_check.ask_vision`) both go through it.
 
 ## Named stops
 
 | Code | Meaning | Class |
 |---|---|---|
-| `OPENROUTER_KEY_DISABLED_OR_INVALID` | 401, or 401/402/403 from every free model | owner_action (credential) |
-| `OPENROUTER_NO_FREE_MODEL` | every free model failed (rate limit, outage, empty) | self_resolving, pages after 3 |
-| `OPENROUTER_PAID_MODEL_REFUSED` | something named a non-free model | needs_human (config defect) |
-| `OPENROUTER_PAID_COST_REFUSED` | OpenRouter billed a "free" model | needs_human (refresh the list) |
+| `OPENROUTER_NO_FREE_MODEL` | every $0 lane was out, or the read ran out of time | self_resolving, pages after 3 |
+| `FREE_MODEL_KEY_MISSING` | no key for any $0 lane | owner_action (credential) |
+| `MODEL_PLAN_UNREADABLE` | the plan could not be fetched or walked | self_resolving, pages after 3 |
+| `FREE_READER_NOT_INSTALLED` | node or node_modules/search-loop missing | needs_human (workflow defect) |
+| `FREE_READER_FAILED` | the reader crashed or printed no result | needs_human |
+| `OPENROUTER_PAID_COST_REFUSED` | a plan model reported a cost | needs_human (the plan) |
 
-**The Monday lane keeps its "could not author" semantics.** A free model's
-unusable draft is retried with the rejection fed back (same free route,
-`author.MAX_ATTEMPTS`), then `DRAFT_FAILED_VALIDATION` → the week's
-`AUTHOR_REQUIRED` note, brief in `loop/briefs/`, topic re-selected next Monday.
-Never a paid retry. If *every* slot failed for the key or for no free model,
-the week's stop carries that code instead of `AUTHOR_REQUIRED`.
+**The Monday lane keeps its "could not author" semantics.** An unusable draft
+is retried with the rejection fed back (`author.MAX_ATTEMPTS`), then
+`DRAFT_FAILED_VALIDATION` -> the week's `AUTHOR_REQUIRED` note. If every slot
+failed for one route-wide stop, the week's stop carries that code instead.
 
-Guarded by `loop/tests/test_llm_routing.py` (config shape + negative proofs, no
-paid literal or model variable in workflows/scripts/loop, router behaviour,
-Monday-lane fallback).
+Guarded by `loop/tests/test_llm_routing.py` (every stop, the key kept out of
+argv, the real reader with no key and with the plan unreachable),
+`loop/tests/test_no_claude_route.py`, and V74 (`loop/validate.py`) with its
+negative proofs in `loop/tests/test_nothing_paid_rule.py`.
 
-**Where the rule is read.** The sentence itself is a rule in
-[`CLAUDE.md`](../../CLAUDE.md) § "Rules that are not up for debate" — so an
-agent starting in this repo meets it before it writes a line — and `V74
-nothing-paid rule` (`loop/validate.py`, in `run_all`) reads that bullet, this
-document and `config/llm_routing.json` together: the rule must be in CLAUDE.md
-and point here, this document must name the code that enforces it, every named
-stop above must be one a `loop/` module can actually raise, and the config must
-still say `max_cost_usd: 0`, `paid_fallback: false`, only `:free` models, her
-subscription token (never an API key) and a free-tier-only Gemini route.
-`loop/tests/test_nothing_paid_rule.py` proves it negatively, twelve ways — the
-rule deleted, demoted or unlinked, this document gone or no longer naming the
-router, a stop it promises that nothing raises, a cost limit above $0, a paid
-fallback, a paid model in the list, an API key on the subscription route
-(search-readiness item i10, 2026-10-25).
+## Changing the models
 
-## Refreshing the list
-
-`curl -s https://openrouter.ai/api/v1/models` (no key), keep `:free` text models
-with prompt and completion price 0 and context ≥ 32k, strongest general
-instruct model first, update `snapshot_date`, run the test.
+Change the plan in boss-os. Nothing in this repo lists a model.

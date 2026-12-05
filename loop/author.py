@@ -119,10 +119,10 @@ KEY_FILE = ROOT / ".secrets" / "openrouter_key.txt"
 API = "https://openrouter.ai/api/v1/chat/completions"
 
 # $0 ONLY, since 2026-10-11 (owner: "nothing should be paid"). Until then this
-# was anthropic/claude-sonnet-4.5 at ~$0.07 a script. The model list, its order
-# and the no-paid-fallback rule live in config/llm_routing.json and are
-# enforced by loop/llm_router.py; DEFAULT_MODEL is simply the first free model
-# there. A free model that writes an unusable draft is retried on the free
+# was anthropic/claude-sonnet-4.5 at ~$0.07 a script. Since 5 Dec 2026 the
+# model list and its order are her model plan (boss-os chains.json, kind 4),
+# read by the shared free reader through loop/llm_router.py; DEFAULT_MODEL is
+# only a label for that plan. A free model that writes an unusable draft is retried on the free
 # route and then raises DRAFT_FAILED_VALIDATION, exactly as before - never a
 # paid retry. The dead-URL probe below still catches an invented citation.
 DEFAULT_MODEL = llm_router.default_model()
@@ -495,12 +495,9 @@ def build_prompt(question: str, pov: dict, domain: str = DEFAULT_DOMAIN) -> list
 
 # ---------------------------------------------------------------- the call
 
-# The HTTP client, the free-model list, the transient-error retries and the
-# $0 cost check all live in loop/llm_router.py since 2026-10-11. This name is
-# kept because every lane (and its tests) already call it.
-TRANSIENT_HTTP_CODES = llm_router.TRANSIENT_HTTP_CODES
-TRANSIENT_RETRIES = llm_router.TRANSIENT_RETRIES
-TRANSIENT_BACKOFF_S = llm_router.TRANSIENT_BACKOFF_S
+# Which model answers is the model plan's (loop/llm_router.py, through the
+# shared free reader, since 5 Dec 2026). This name is kept because every lane
+# (and its tests) already call it.
 
 
 def call_openrouter(messages: list[dict], model: str, key: str,
@@ -508,10 +505,8 @@ def call_openrouter(messages: list[dict], model: str, key: str,
                     rejected: set[str] | None = None) -> dict:
     """Every lane's model call. Routes ONLY to $0 models (loop/llm_router.py).
 
-    `model` must be one of config/llm_routing.json's free models; it is tried
-    first within its tier and the other free models follow it. Rejected
-    drafts are skipped; Claude subscription is last. A model outside that list is
-    refused before the network (OPENROUTER_PAID_MODEL_REFUSED). Raises
+    `model` is a label (author.configured_model()); the model plan picks the
+    model that answers, through the shared free reader. Raises
     llm_router.LLMStop for every route failure; never a paid fallback.
     `temperature` 0.4 = factual work; the localisation lane passes 0.0.
     """
@@ -1006,9 +1001,6 @@ def draft(question: str, slug: str, pov: dict, model: str | None = None,
             problems.insert(0, f"output was cut off (finish_reason={finish!r}); "
                                f"the draft is incomplete")
         record_spend(slug, model, usage, cost, attempt, not problems)
-        # The same verdict ranks the $0 fallback order (RUNBOOK "Fallback
-        # standing"); the subscription tier is ignored there.
-        llm_router.record_validation(model, not problems)
 
         if not problems:
             # Stamp the opening variant it was drafted and checked under, so

@@ -432,10 +432,6 @@ def main() -> None:
         # Every draft attempt in this run, main slots and runway rebuild
         # alike, must START before this instant (see AUTHORING_BUDGET_MIN).
         deadline = authoring_deadline()
-        # Which $0 fallback order this run uses (measured; RUNBOOK
-        # "Fallback standing"). One line per model, in the run log only.
-        for line in llm_router.standing_lines():
-            print(f"[free-route standing] {line}", flush=True)
 
         topics = read_json(TOPICS, default=None)
         if topics is None:
@@ -738,8 +734,7 @@ def main() -> None:
             # stop's own code, so a credential problem is not read as a
             # generator having a bad day.
             codes = {t.get("author_stop") for t in unauthored}
-            route_wide = (author.llm_router.KEY_DISABLED,
-                          author.llm_router.NO_FREE_MODEL)
+            route_wide = author.llm_router.ROUTE_WIDE
             stop_code = (codes.pop() if len(codes) == 1
                          and next(iter(codes)) in route_wide
                          else "AUTHOR_REQUIRED")
@@ -752,7 +747,7 @@ def main() -> None:
                         "stops": [t.get("author_stop") for t in unauthored
                                   if t.get("author_stop")]},
                 unblock="Check the stop codes above. If OPENROUTER_KEY_MISSING "
-                        "or OPENROUTER_KEY_DISABLED_OR_INVALID, put a working "
+                        "or FREE_MODEL_KEY_MISSING, put a working "
                         "key in .secrets/openrouter_key.txt / the "
                         "OPENROUTER_API_KEY secret. If "
                         "DRAFT_FAILED_VALIDATION, the brief in loop/briefs/ is "

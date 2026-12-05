@@ -508,10 +508,16 @@
       "plain": "some Short-to-episode links are waiting for tomorrow's YouTube allowance"
     },
     "OPENROUTER_NO_FREE_MODEL": {
-      "why": "Every $0 model in config/llm_routing.json failed this run (free-tier rate limit, upstream outage, or an empty answer). Nothing was written from a partial answer and there is no paid fallback by owner policy (2026-10-11); the lane retries on its next schedule.",
+      "why": "Every $0 lane of the model plan's kind 4 (boss-os chains.json, read by the shared free reader) was out this run: free-tier rate limit, upstream outage, a refused key or empty answers, or the read ran out of time. Nothing was written from a partial answer and there is no paid fallback by owner policy (2026-10-11); the lane retries on its next schedule.",
       "max_consecutive": 3,
-      "escalation": "Three runs with no free model answering is not a burst: a listed model has probably been withdrawn or gated. Refresh config/llm_routing.json from https://openrouter.ai/api/v1/models (keep only ':free' 0/0 models, >=32k context) and re-run; detail lists each model's failure.",
+      "escalation": "Three runs with no free model answering is not a burst: the stop's detail lists each lane's reason. A refused key needs a new OPENROUTER_API_KEY; a withdrawn model is fixed in the plan (boss-os chains.json), never in this repo.",
       "plain": "every free AI model failed this run; nothing was written and it tries again"
+    },
+    "MODEL_PLAN_UNREADABLE": {
+      "why": "The model plan (boss-os src/shared/models/chains.json on raw.githubusercontent.com) could not be fetched or walked, so the shared free reader had no model to ask. There is no default model list by design; nothing was generated and the lane retries on its next schedule.",
+      "max_consecutive": 3,
+      "escalation": "Three runs in a row is not a network blip: check that the plan file exists on boss-os main and parses (node node_modules/search-loop/bin/free-read.mjs --check --kind 4).",
+      "plain": "the list of free AI models could not be read; the next run tries again"
     },
     "MONEY_EPISODE_IN_FLIGHT": {
       "why": "loop/money_author.py keeps at most two Money scripts written and not yet uploaded; the Mac's How We Know nights narrate and render them first (loop/night_split.longform_slugs). An upload clears it.",
@@ -741,15 +747,15 @@
       },
       "plain": "a scheduled lane has not run for real yet because a key it needs is missing"
     },
-    "OPENROUTER_KEY_DISABLED_OR_INVALID": {
-      "why": "OpenRouter refused the key on the free route (HTTP 401, or 401/402/403 from every free model in config/llm_routing.json). Since 2026-10-11 the key has a $0 credit limit and only $0 models are ever called, so this is the key itself being revoked, disabled or invalid - never a balance to top up. Only she can mint a key. Supersedes OPENROUTER_UNAUTHORISED and OPENROUTER_OUT_OF_CREDIT (retired 2026-10-11 with the paid route); a free-tier rate limit is now OPENROUTER_NO_FREE_MODEL, superseding OPENROUTER_RATE_LIMITED.",
+    "FREE_MODEL_KEY_MISSING": {
+      "why": "The shared free reader found no credential for any $0 lane of the model plan's kind 4 (OPENROUTER_API_KEY and every pooled Gemini key unset). Nothing was generated and nothing was paid. A refused key is no longer its own stop: the reader closes that lane and the run ends OPENROUTER_NO_FREE_MODEL, with the refusal in detail. Supersedes OPENROUTER_KEY_DISABLED_OR_INVALID (retired 5 Dec 2026 with the repo's own router).",
       "max_consecutive": 3,
-      "escalation": "Three runs refused means every model lane (Monday authoring, extension, localisation, comments, monthly advisory) is dark. Mint a key at https://openrouter.ai/settings/keys ($0 limit is fine) and set OPENROUTER_API_KEY and .secrets/openrouter_key.txt.",
+      "escalation": "Three runs with no key means every model lane (Monday authoring, extension, localisation, monthly advisory) is dark. Set OPENROUTER_API_KEY (Actions secret and .secrets/openrouter_key.txt); a $0 limit is fine.",
       "holds": {
         "kind": "credential",
         "what": "OPENROUTER_API_KEY"
       },
-      "plain": "the AI model service refused the key"
+      "plain": "the free AI models have no key set"
     }
   },
   "needs_human": {
@@ -1067,6 +1073,14 @@
     "OPENROUTER_MODEL_UNKNOWN": {
       "why": "The configured model does not exist at the provider. A configuration defect.",
       "plain": "the configured AI model does not exist"
+    },
+    "FREE_READER_NOT_INSTALLED": {
+      "why": "node or node_modules/search-loop is missing, so no model could be asked. A workflow that runs a model lane without its setup-node and npm ci steps is a defect, not an outage.",
+      "plain": "the free AI reader is not installed on this runner"
+    },
+    "FREE_READER_FAILED": {
+      "why": "The shared free reader crashed, refused its input or printed no result line. Unclassified means unexamined; it must be seen once so it can be classified.",
+      "plain": "the free AI reader failed in an unexpected way"
     },
     "ANALYTICS_HTTP_4*": {
       "why": "A 4xx is this repo's request, not Google's server - a bad metric combination or a scope. Retrying an identical bad request forever is the definition of an inert lane.",

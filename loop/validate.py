@@ -4311,17 +4311,15 @@ def v45_nothing_waits_on_the_owner() -> Result:
 
 
 def v74_nothing_paid_rule(root: Path | None = None) -> Result:
-    """HARD. The model-routing configuration cannot reach a paid model.
+    """HARD. The model route cannot reach a paid model, and its models are the plan's.
 
     Owner policy, 2026-10-11, verbatim: "nothing should be paid ... cut the
-    probes and make them free." The rule lived only in
-    `docs/cost/zero-paid-llm.md`, which nothing read and CLAUDE.md never
-    mentioned, so an agent starting in this repo could not find it
-    (search-readiness item i10, 2026-10-25). The checks on the documents'
-    wording were removed 2026-11-01 (tests prove behaviour, never wording);
-    what stays is the behaviour: `config/llm_routing.json` caps cost at 0,
-    has no paid fallback, lists only ':free' models and routes the two
-    front routes through her subscription and the free Gemini tier.
+    probes and make them free." Since 5 Dec 2026 the models come from her
+    model plan (boss-os chains.json), read by the shared free reader
+    (search-loop) that package.json pins. What this holds:
+    `config/llm_routing.json` caps cost at 0, has no paid fallback, names
+    plan kind 4 (public_bulk) and lists no model of its own; package.json
+    pins search-loop to an exact release tag, never a branch.
 
     `root` is for negative proof on a scratch copy; it defaults to the repo.
 
@@ -4347,31 +4345,29 @@ def v74_nothing_paid_rule(root: Path | None = None) -> Result:
     if cfg.get("paid_fallback") is not False:
         r.fail(f"paid_fallback is {cfg.get('paid_fallback')!r}, not false")
     r.examined += 1
-    if not cfg.get("snapshot_date"):
-        r.fail("config/llm_routing.json carries no snapshot_date")
-    models = cfg.get("models") or []
+    if cfg.get("plan_kind") != 4:
+        r.fail(f"plan_kind is {cfg.get('plan_kind')!r}, not 4 (public_bulk)")
     r.examined += 1
-    if not models:
-        r.fail("config/llm_routing.json lists no models")
-    for m in models:
-        mid = m if isinstance(m, str) else (m.get("id") or "")
-        r.examined += 1
-        if not mid.endswith(":free"):
-            r.fail(f"model {mid!r} is not a ':free' model")
-    # The two routes that answer ahead of the list are prepaid or free-tier.
-    sub = cfg.get("subscription_route") or {}
+    own = [k for k in ("models", "gemini_route", "subscription_route",
+                       "seeded_from_bench") if k in cfg]
+    if own:
+        r.fail(f"config/llm_routing.json lists {', '.join(own)}; the model "
+               f"plan is the only model list")
+    # ---------------------------------------------------- the reader pin
     r.examined += 1
-    if sub and sub.get("env") != "CLAUDE_CODE_OAUTH_TOKEN":
-        r.fail(f"subscription_route reads {sub.get('env')!r}, not her "
-               f"subscription token - an API key is a paid call")
-    gem = cfg.get("gemini_route") or {}
-    r.examined += 1
-    if gem and gem.get("free_tier_only") is not True:
-        r.fail("gemini_route is not marked free_tier_only")
+    try:
+        pin = json.loads((base / "package.json").read_text())[
+            "dependencies"]["search-loop"]
+    except Exception as e:                                  # noqa: BLE001
+        r.fail(f"package.json does not pin search-loop: {e}")
+        pin = ""
+    if pin and not re.fullmatch(r"github:seq23/search-loop#v\d+\.\d+\.\d+", pin):
+        r.fail(f"search-loop is pinned to {pin!r}, not an exact release tag")
 
     if r.examined == 0:
         r.fail("examined nothing")
-    r.note(f"{len(models)} free model(s); max_cost_usd 0, no paid fallback")
+    r.note(f"plan kind {cfg.get('plan_kind')}; search-loop {pin or 'unpinned'}; "
+           f"max_cost_usd 0, no paid fallback")
     return r
 
 

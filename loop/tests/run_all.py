@@ -166,13 +166,7 @@ def main() -> int:
     failed = []
     for f in files:
         name = os.path.basename(f)
-        # Same reason for loop/llm_router.py's route ledger (2026-10-12): any
-        # test that drives complete() through a fake _post would otherwise
-        # write loop/state/llm_route_ledger.json, and the fake outcomes would
-        # reorder the real $0 fallback. One fresh, empty ledger per test file,
-        # so no test's standing depends on which test ran before it.
-        env["LLM_ROUTE_LEDGER"] = os.path.join(stops, f"route-ledger-{name}.json")
-        # And for the circuit breaker's flag (2026-10-12): every publishing lane
+        # For the circuit breaker's flag (2026-10-12): every publishing lane
         # now calls breaker.guard(), which reads the flag and writes
         # `reported_by` into it. A lane test must not stop because the LIVE
         # breaker happens to be tripped, nor write the committed flag. Absent
