@@ -107,13 +107,14 @@ _UNBLOCK = {
 
 
 class LLMStop(Exception):
-    """A named stop from the free route. `code` is stable; `details` lists why."""
+    """A named stop from the free route. `code` is stable; `detail` lists why
+    (the same field name st.named_stop(detail=...) and every caller read)."""
 
     def __init__(self, code: str, message: str, unblock: str = "",
-                 details: object = None):
+                 detail: object = None):
         super().__init__(f"{code}: {message}")
         self.code, self.message, self.unblock = code, message, unblock
-        self.details = details
+        self.detail = detail
 
 
 def default_model() -> str:

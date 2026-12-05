@@ -208,6 +208,24 @@ try:
 finally:
     R.complete = real_complete
 
+# 10. every `except ... LLMStop as e:` in the loop reads only fields an LLMStop
+#     has (5 Dec 2026 review: localize read e.detail after a rename, so an
+#     outage raised AttributeError instead of the named stop).
+import ast  # noqa: E402
+probe = R.LLMStop("TEST_CODE", "TEST message")
+for src in sorted(LOOP.glob("*.py")):
+    tree = ast.parse(src.read_text(encoding="utf-8"))
+    for h in ast.walk(tree):
+        if not (isinstance(h, ast.ExceptHandler) and h.name and h.type is not None
+                and ast.unparse(h.type).endswith("LLMStop")):
+            continue
+        examined += 1
+        for n in ast.walk(h):
+            if (isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)
+                    and n.value.id == h.name and not hasattr(probe, n.attr)):
+                fails.append(f"10: {src.name}:{n.lineno} reads {h.name}.{n.attr}, "
+                             f"which an LLMStop does not have")
+
 if examined == 0:
     fails.append("examined nothing")
 print(f"examined {examined} case(s)")
