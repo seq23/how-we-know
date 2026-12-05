@@ -62,7 +62,7 @@ def _fake_dead(text):
 def check() -> list[str]:
     fails: list[str] = []
     examined = 0
-    real = (R._post, R.LEDGER, author.dead_urls, author.shape_problems,
+    real = (R.complete, author.dead_urls, author.shape_problems,
             author.record_spend, author.DRAFTS, author.opening.mark)
     sent: list[dict] = []
     pov = {"pov_id": "t", "line": "I once saw this myself."}
@@ -71,10 +71,10 @@ def check() -> list[str]:
         it = iter(answers)
         sent.clear()
 
-        def fake(body, key, timeout):
-            sent.append(json.loads(body))
+        def fake(messages, key, **kw):
+            sent.append({"messages": messages, "rejected": set(kw.get("rejected") or ())})
             return next(it)
-        R._post = fake
+        R.complete = fake
 
     def last_user(i):
         return [m for m in sent[i]["messages"] if m["role"] == "user"][-1]["content"]
@@ -82,7 +82,6 @@ def check() -> list[str]:
     try:
         (LOOP / "drafts").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=LOOP / "drafts") as td:
-            R.LEDGER = Path(td) / "ledger.json"
             author.DRAFTS = Path(td)
             author.record_spend = lambda *a, **k: None
             author.opening.mark = lambda text, v: text
@@ -148,12 +147,13 @@ def check() -> list[str]:
             except author.AuthorStop as e:
                 if e.code != "DRAFT_FAILED_VALIDATION":
                     fails.append(f"(c) stopped as {e.code}")
-            expected = min(author.MAX_ATTEMPTS, len(R.roster()))
-            if len(sent) != expected or len({b["model"] for b in sent}) != expected:
-                fails.append(f"(c) rejected repairs did not exhaust distinct routes: "
-                             f"{[b['model'] for b in sent]}, expected {expected}")
+            # The model plan picks each model (5 Dec 2026), so every attempt
+            # is one more read of the plan: all MAX_ATTEMPTS are spent.
+            if len(sent) != author.MAX_ATTEMPTS:
+                fails.append(f"(c) rejected repairs made {len(sent)} reads, "
+                             f"expected {author.MAX_ATTEMPTS}")
     finally:
-        (R._post, R.LEDGER, author.dead_urls, author.shape_problems,
+        (R.complete, author.dead_urls, author.shape_problems,
          author.record_spend, author.DRAFTS, author.opening.mark) = real
 
     # (d) one classifier for the lane and the bench

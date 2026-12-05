@@ -79,7 +79,6 @@ def main():
     shot_list.SCRIPTS = root / 'scripts'
     dest = root / 'renders/review-2026-11-03'
     dest.mkdir(exist_ok=True)
-    os.environ['LLM_ROUTE_LEDGER'] = str(dest / 'route-ledger.json')
     lock = dest / '.review.lock'
     lock.mkdir()  # refuse a concurrent review batch
     try:

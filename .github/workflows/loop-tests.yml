@@ -74,6 +74,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # loop/llm_router.py asks the model plan through the shared free reader
+      # (package.json: search-loop); without it every model call stops
+      # FREE_READER_NOT_INSTALLED.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the shared free reader
+        run: npm ci --no-audit --no-fund
       - name: Install loop dependencies
         run: pip install -r requirements-loop.txt
       - name: Install the one dependency the tests need
@@ -115,6 +123,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # loop/llm_router.py asks the model plan through the shared free reader
+      # (package.json: search-loop); without it every model call stops
+      # FREE_READER_NOT_INSTALLED.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the shared free reader
+        run: npm ci --no-audit --no-fund
       - name: Install loop dependencies
         run: pip install -r requirements-loop.txt
       - name: Install the one dependency the tests need

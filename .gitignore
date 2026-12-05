@@ -127,3 +127,4 @@ renders/review-*/
 renders/whisper/
 # The disk guard's proof that a pruned render was uploaded and is in R2 (Mac-local).
 renders/*.pruned.json
+node_modules/

@@ -28,13 +28,6 @@ LOOP = HERE.parent
 ROOT = LOOP.parent
 sys.path.insert(0, str(LOOP))
 
-# The router records every call it routes. Pointed at a scratch file so this
-# test never rewrites the committed loop/state/llm_route_ledger.json (found
-# 2026-10-13: a local run added twelve "test_authoring.py" rows to it).
-import os as _os  # noqa: E402
-import tempfile as _tf  # noqa: E402
-_os.environ["LLM_ROUTE_LEDGER"] = str(Path(_tf.mkdtemp(prefix="route-ledger-")) / "ledger.json")
-
 import author  # noqa: E402
 
 KEY_SHAPES = [r"sk-or-v1-[0-9a-f]{16,}", r"sk-or-[A-Za-z0-9_-]{24,}"]
@@ -90,8 +83,9 @@ def check() -> list[str]:
     # (loop/llm_router.py) and passed through draft() under their own code;
     # the old 401/402/429 mapping is gone because the router owns it.
     rsrc = (LOOP / "llm_router.py").read_text()
-    for code in ("OPENROUTER_KEY_DISABLED_OR_INVALID", "OPENROUTER_NO_FREE_MODEL",
-                 "OPENROUTER_PAID_MODEL_REFUSED", "OPENROUTER_PAID_COST_REFUSED"):
+    for code in ("OPENROUTER_NO_FREE_MODEL", "OPENROUTER_PAID_COST_REFUSED",
+                 "FREE_MODEL_KEY_MISSING", "MODEL_PLAN_UNREADABLE",
+                 "FREE_READER_NOT_INSTALLED", "FREE_READER_FAILED"):
         if f'"{code}"' not in rsrc:
             fails.append(f"loop/llm_router.py has no named stop for {code}")
     if "except llm_router.LLMStop" not in src:

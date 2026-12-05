@@ -1,12 +1,13 @@
 """No lane calls Claude (owner via the coordinator, 2026-11-04).
 
-The router answers from Gemini's free tier, then the $0 OpenRouter roster,
+The router answers from the model plan's $0 lanes (the shared free reader),
 and when none of them answers it is a NAMED STOP - never the Claude CLI, never
 a paid API, even with a Claude token in the environment. No workflow installs
 the Claude CLI or hands a lane the Claude token. No network, no real CLI.
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -18,35 +19,32 @@ sys.path.insert(0, str(LOOP))
 import llm_router as R  # noqa: E402
 
 fails, examined = [], 0
-cfg = R.load_config()
+cfg = json.loads(R.CONFIG.read_text())
 examined += 1
 if cfg.get("subscription_route"):
     fails.append("config/llm_routing.json still carries a subscription_route")
-os.environ[R.SUBSCRIPTION_ENV] = "sk-ant-oat01-TEST-must-never-be-used"
-examined += 1
-if R.subscription_available():
-    fails.append("the subscription tier is available with a token set")
 
+# With a Claude token in the environment and every free lane down, the route
+# is a named stop, and the only process it starts is the shared free reader.
+os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = "sk-ant-oat01-TEST-must-never-be-used"
 ran = []
-real_run, real_post, real_gem = subprocess.run, R._post, R._gemini_try
-subprocess.run = lambda *a, **k: ran.append(a[0] if a else k.get("args")) or (_ for _ in ()).throw(
-    AssertionError("a subprocess was started"))
-R._post = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("free model down"))
-R._gemini_try = lambda *a, **k: (None, "free tier down")
-os.environ["GEMINI_API_KEY"] = "test"
+
+
+def fake_run(argv, **kw):
+    ran.append(list(argv))
+    return subprocess.CompletedProcess(argv, 3, stdout='{"ok": false, "stop": "NO_FREE_MODEL", "reason": "TEST: every free lane down"}\n')
+
+
 examined += 1
 try:
-    R.complete([{"role": "user", "content": "Say ok."}], "or-key", timeout=30)
+    R.complete([{"role": "user", "content": "Say ok."}], "or-key", timeout=30, run=fake_run)
     fails.append("complete() answered with every free route down")
 except R.LLMStop as e:
-    if "NO_FREE_MODEL" not in str(e):
+    if e.code != R.NO_FREE_MODEL:
         fails.append(f"the stop is not the named no-free-model stop: {e}")
-except AssertionError as e:
-    fails.append(f"complete() tried the Claude CLI: {e}")
-finally:
-    subprocess.run, R._post, R._gemini_try = real_run, real_post, real_gem
-if any("claude" in str(c) for c in ran):
-    fails.append(f"claude was invoked: {ran}")
+examined += 1
+if [a[:2] for a in ran] != [["node", str(R.READER)]] or any("claude" in " ".join(a) for a in ran):
+    fails.append(f"complete() started something other than the free reader: {ran}")
 
 for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
     examined += 1

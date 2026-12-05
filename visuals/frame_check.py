@@ -148,12 +148,6 @@ def question(subject: str) -> str:
         '[{"frame": 1, "pass": true, "why": "short reason"}, ...] and nothing else.')
 
 
-_LAST_OK = [""]
-# Free OpenRouter models that read images (config/llm_routing.json roster;
-# is_free() re-checked on every call).
-VISION_FREE = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free"]
-
-
 def gemini_judge(frames: list[str], subject: str) -> list[tuple[bool, str]] | None:
     """[(pass, why)] per frame from a free Gemini vision model, or None."""
     rows = ask_vision(frames, question(subject).replace("{n}", str(len(frames))))
@@ -163,50 +157,28 @@ def gemini_judge(frames: list[str], subject: str) -> list[tuple[bool, str]] | No
 
 
 def ask_vision(frames: list[str], prompt: str, valid=None) -> list[dict] | None:
-    """One JSON object per frame from the free vision route (Gemini free tier,
-    then the $0 OpenRouter vision models), or None when none answered.
-    `valid(rows)` may refuse a malformed answer, so the next model is asked.
+    """One JSON object per frame from the model plan's free lanes (kind 4,
+    through loop/llm_router.py and the shared free reader; 5 Dec 2026), or
+    None when none answered usably. `valid(rows)` may refuse a malformed
+    answer; the read is then asked again, at most READS times in all.
     Shared with visuals/whisper_frame_check.py."""
     sys.path.insert(0, os.path.join(ROOT, "loop"))
     sys.path.insert(0, HERE)
     import shot_list                                    # noqa: PLC0415
-    or_key = shot_list._keys()                          # GEMINI_API_KEY from .secrets
+    or_key = shot_list._keys()                          # the OpenRouter key from .secrets
     import llm_router as R                              # noqa: PLC0415
     content = [{"type": "text", "text": prompt}]
     for p in frames:
         b64 = base64.b64encode(open(p, "rb").read()).decode()
         content.append({"type": "image_url",
                         "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
-    import time                                         # noqa: PLC0415
-    # The model that answered last goes first (measured 2026-11-03: the free
-    # tier's flash models hit a 20-a-day cap and every call then spent its
-    # time on three 429s before the lite model answered).
-    # Then the $0 OpenRouter vision models (measured 2026-11-03: Gemini's free
-    # tier ran out at 500 a day; nemotron-3.5-super-vl answered 3 frames in
-    # 14 s and failed the text card and the ROV-dominated frame correctly).
-    models = R.gemini_models() + [m for m in VISION_FREE if R.is_free(m)]
-    if _LAST_OK[0] in models:
-        models = [_LAST_OK[0]] + [m for m in models if m != _LAST_OK[0]]
-    tries = [(m, wait) for wait in (0, 60, 120) for m in models]
-    for k, (model, wait) in enumerate(tries):
-        # The free tier answers 429/503 under load; two slower rounds before
-        # FRAME_CHECK_UNAVAILABLE (measured 2026-11-03: a retry 90 s later passed).
-        if wait and model == models[0]:
-            time.sleep(wait)
-        if model.startswith(R.GEMINI_PREFIX):
-            resp, why = R._gemini_try(model, [{"role": "user", "content": content}], 120, 0.0)
-        else:
-            try:
-                resp = R._post(json.dumps(R.openrouter_body(
-                    model, [{"role": "user", "content": content}], 0.0)).encode(), or_key, 120)
-                cost = R.reported_cost(resp)
-                if cost:                                # never paid: refuse the answer
-                    raise RuntimeError(f"{model} reported cost {cost}")
-            except Exception as e:                      # noqa: BLE001
-                print(f"[vision-route] skipped {model}: {str(e)[:100]}", flush=True)
-                resp = None
-        if not resp:
-            continue
+    for _ in range(READS):
+        try:
+            resp = R.complete([{"role": "user", "content": content}], or_key or "",
+                              temperature=0.0, max_tokens=4000)
+        except R.LLMStop as e:
+            print(f"[vision-route] {e.code}: {e.message[:160]}", flush=True)
+            return None
         text = resp["choices"][0]["message"]["content"]
         m = re.search(r"\[.*\]", text, re.S)
         try:
@@ -215,9 +187,13 @@ def ask_vision(frames: list[str], prompt: str, valid=None) -> list[dict] | None:
             rows = []
         if (len(rows) == len(frames) and all(isinstance(r, dict) for r in rows)
                 and (valid is None or valid(rows))):
-            _LAST_OK[0] = model
             return rows
+        print(f"[vision-route] {resp.get('model_used')}: no usable row per frame", flush=True)
     return None
+
+
+# A refused answer is asked again; the plan's reader rotates its free lanes.
+READS = 3
 
 
 # ------------------------------------------------------------------- the gate

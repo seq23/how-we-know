@@ -226,6 +226,10 @@ fi
 # it once, tonight. --dry-run only says what it would do.
 phase_selfheal() {
 echo; echo "--- self-heal anything under the runtime floor ---"
+# loop/extend.py asks a model through loop/llm_router.py, which runs the shared
+# free reader (package.json: search-loop). Installed here when it is missing;
+# if npm cannot install it the router stops as FREE_READER_NOT_INSTALLED.
+[ -f node_modules/search-loop/bin/free-read.mjs ] || npm ci --no-audit --no-fund --silent || echo "  (npm ci failed; model lanes will stop FREE_READER_NOT_INSTALLED)"
 if [ -n "$DRY" ]; then
   $PY loop/extend.py --dry-run || echo "  (see the banner above)"
 else
