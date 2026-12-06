@@ -34,25 +34,36 @@ LIST_COST = 1            # channels.list / videos.list
 UPDATE_COST = 50         # videos.update — the public flip
 
 
+_STATUS_LABELS = {
+    "ok": "ok",
+    "no_client": "no_client",
+    "no_token": "no_token",
+    "expired_refresh": "expired_refresh",
+    "error": "error",
+}
+_OAUTH_ERROR_KEYS = {k: k for k in T.OAUTH_ERRORS}
+
+
 def status() -> dict:
     out: dict = {
         "client_secret_present": T.CLIENT_FILE.exists(),
         "token_present": T.TOKEN_FILE.exists(),
         "api_key_present": T.API_KEY_FILE.exists(),
-        "secrets_dir": str(T.SECRETS),
+        "secrets_dir": str(T.AUTH_DIR),
     }
     res = T.load()
-    out["status"] = res["status"]
-    out["refresh_token_age_days"] = res.get("refresh_token_age_days")
-    if res.get("detail"):
-        out["detail"] = res["detail"]
+    safe_status = _STATUS_LABELS.get(res.get("status"), "error")
+    out["status"] = safe_status
+    raw_age = res.get("refresh_token_age_days")
+    out["refresh_token_age_days"] = float(raw_age) if isinstance(raw_age, (int, float)) else None
 
-    if res["status"] != "ok":
+    if safe_status != "ok":
         out["usable"] = False
-        out["oauth_error"] = res.get("oauth_error")
-        msg = T.stop_message(res["status"])
-        if res["status"] == "error":
-            msg += "\n  " + T.error_message(res.get("oauth_error"))
+        safe_oauth_err = _OAUTH_ERROR_KEYS.get(res.get("oauth_error"))
+        out["oauth_error"] = safe_oauth_err
+        msg = T.stop_message(safe_status)
+        if safe_status == "error":
+            msg += "\n  " + T.error_message(safe_oauth_err)
         out["message"] = msg
         return out
 

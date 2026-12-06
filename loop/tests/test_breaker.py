@@ -61,9 +61,11 @@ def run(*args):
 
 def check() -> list[str]:
     fails, examined = [], 0
+    backup_dir = None
     backup = None
     if os.path.exists(FLAG):
-        backup = tempfile.mktemp()
+        backup_dir = tempfile.TemporaryDirectory(prefix="breaker-backup-")
+        backup = os.path.join(backup_dir.name, "breaker.json")
         shutil.copy(FLAG, backup)
 
     try:
@@ -159,9 +161,10 @@ def check() -> list[str]:
     finally:
         if backup:
             shutil.copy(backup, FLAG)
-            os.unlink(backup)
         elif os.path.exists(FLAG):
             os.unlink(FLAG)
+        if backup_dir is not None:
+            backup_dir.cleanup()
 
     if examined == 0:
         fails.append("examined ZERO stages")

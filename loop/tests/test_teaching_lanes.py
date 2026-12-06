@@ -26,8 +26,10 @@ four lanes steered by the channel's own numbers, never a calendar.
 """
 import json
 import os
+import re
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -168,7 +170,11 @@ with tempfile.TemporaryDirectory() as td:
     check(any("TITLE_BANNED_WORDS" in x for x in WL.meta_problems(m2, secs, c)), "(g) 'no ads' in a title passed")
     money = {"kind": "affirmations", "slug": "x", "meta": {"theme": "billionaire"}, "segments": [], "title": ""}
     dm = WL.description(money, 3700, c)
-    check(dm.count("billionairehighperformancecoach.com") == 1 and "aplayermode.com" in dm,
+    dm_hosts = [
+        urllib.parse.urlparse(u).hostname
+        for u in re.findall(r"https?://[^\s)]+", dm)
+    ]
+    check(dm_hosts.count("billionairehighperformancecoach.com") == 1 and "aplayermode.com" in dm_hosts,
           "(g) the Money description lacks its one products line")
     check(WL.lane_of(money, c) == "money" and WL.lane_of({**money, "meta": {"theme": "love"}}, c) == "rotating",
           "(g) affirmation themes are in the wrong lanes")

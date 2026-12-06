@@ -34,8 +34,10 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -156,9 +158,13 @@ NEW_OPEN = ("The last photon of daylight dies long before the seafloor. The "
             "no sunlight reaches.")
 merged = L.splice_script(SCRIPT, NEW_OPEN,
                          TAIL, ["https://www.noaa.gov/"])
+merged_hosts = {
+    urllib.parse.urlparse(u).hostname
+    for u in re.findall(r"https?://[^\s)>]+", merged)
+}
 check("Old opening sentence" not in merged and "photon of daylight dies" in merged
       and merged.index("Body close.") < merged.index("What the evidence does not settle")
-      < merged.index("## Sources") and "https://www.noaa.gov/" in merged
+      < merged.index("## Sources") and "www.noaa.gov" in merged_hosts
       and "### Title card\n\nWhat is the midnight zone?" in merged
       and "**Lengthened:**" in merged,
       "splice_script changed more than the cold open and the tail")

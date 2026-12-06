@@ -28,7 +28,7 @@ import tokens as T                                          # noqa: E402
 import youtube_auth as Y                                    # noqa: E402
 
 DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"
-OUT = T.SECRETS / "drive_token.json"
+OUT = T.AUTH_DIR / "drive_token.json"
 ACCOUNT = "both channels (How We Know Deep and Whisper Almanac)"
 
 
