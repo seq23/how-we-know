@@ -102,6 +102,14 @@ def load_credentials(cfg) -> dict | None:
             "refresh_token": refresh, "source": "env"}
 
 
+_UNUSABLE_CREDENTIAL_STOPS = {
+    "expired_refresh": ("OAUTH_EXPIRED", "expired_refresh"),
+    "no_token": ("OAUTH_NOT_CONSENTED", "no_token"),
+    "no_client": ("OAUTH_UNUSABLE", "no_client"),
+    "error": ("OAUTH_UNUSABLE", "error"),
+}
+
+
 def credential_stop(creds, cfg) -> tuple[str, str, str]:
     """`(code, message, unblock)` for a lane that has no usable credential.
 
@@ -111,13 +119,12 @@ def credential_stop(creds, cfg) -> tuple[str, str, str]:
     the same three states.
     """
     if creds and creds.get("unusable"):
-        code = {"expired_refresh": "OAUTH_EXPIRED",
-                "no_token": "OAUTH_NOT_CONSENTED"}.get(creds["unusable"],
-                                                       "OAUTH_UNUSABLE")
+        code, reason = _UNUSABLE_CREDENTIAL_STOPS.get(
+            creds["unusable"], ("OAUTH_UNUSABLE", "error"))
         return (code,
-                f"the stored credential is not usable ({creds['unusable']}). "
+                f"the stored credential is not usable ({reason}). "
                 f"Not retried — retrying an invalid_grant never succeeds.",
-                auth.stop_message(creds["unusable"]))
+                auth.stop_message(reason))
     c = cfg["credentials"]["youtube_oauth_client_env"]
     r = cfg["credentials"]["youtube_oauth_refresh_env"]
     return ("OAUTH_MISSING",

@@ -175,7 +175,8 @@ def check() -> list[str]:
                      "evidence-gated only")
 
     # ------------------------------------------------ NEGATIVE: order missing
-    backup = tempfile.mktemp()
+    backup_dir = tempfile.TemporaryDirectory(prefix="cadence-order-backup-")
+    backup = os.path.join(backup_dir.name, "publish_order.json")
     had_order = ORDER.exists()
     if had_order:
         shutil.copy(ORDER, backup)
@@ -265,7 +266,7 @@ def check() -> list[str]:
     finally:
         if had_order:
             shutil.copy(backup, ORDER)
-            os.unlink(backup)
+        backup_dir.cleanup()
 
     # ------------------------------------------------ NEGATIVE: runway warning
     examined += 1
