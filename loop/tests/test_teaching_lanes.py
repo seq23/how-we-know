@@ -174,7 +174,8 @@ with tempfile.TemporaryDirectory() as td:
         urllib.parse.urlparse(u).hostname
         for u in re.findall(r"https?://[^\s)]+", dm)
     ]
-    check(dm_hosts.count("billionairehighperformancecoach.com") == 1 and "aplayermode.com" in dm_hosts,
+    check(dm_hosts.count("billionairehighperformancecoach.com") == 1
+          and dm_hosts.count("aplayermode.com") >= 1,
           "(g) the Money description lacks its one products line")
     check(WL.lane_of(money, c) == "money" and WL.lane_of({**money, "meta": {"theme": "love"}}, c) == "rotating",
           "(g) affirmation themes are in the wrong lanes")

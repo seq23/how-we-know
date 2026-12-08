@@ -243,6 +243,17 @@ def _age_days(tok: dict) -> float | None:
     return round((time.time() - got) / 86400, 1) if got else None
 
 
+def stored_age_days() -> float | None:
+    """Age in days of the stored credential timestamp (reads only obtained_at)."""
+    if not TOKEN_FILE.exists():
+        return None
+    try:
+        got = json.loads(TOKEN_FILE.read_text()).get("obtained_at")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return None
+    return round((time.time() - got) / 86400, 1) if isinstance(got, (int, float)) else None
+
+
 def store(access_token: str, refresh_token: str, expires_in: int,
           scopes: list[str]) -> Path:
     safe_write(TOKEN_FILE, {

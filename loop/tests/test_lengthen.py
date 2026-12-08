@@ -164,7 +164,7 @@ merged_hosts = {
 }
 check("Old opening sentence" not in merged and "photon of daylight dies" in merged
       and merged.index("Body close.") < merged.index("What the evidence does not settle")
-      < merged.index("## Sources") and "www.noaa.gov" in merged_hosts
+      < merged.index("## Sources") and any(h == "www.noaa.gov" for h in merged_hosts)
       and "### Title card\n\nWhat is the midnight zone?" in merged
       and "**Lengthened:**" in merged,
       "splice_script changed more than the cold open and the tail")

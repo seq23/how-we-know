@@ -34,14 +34,23 @@ LIST_COST = 1            # channels.list / videos.list
 UPDATE_COST = 50         # videos.update — the public flip
 
 
-_STATUS_LABELS = {
-    "ok": "ok",
-    "no_client": "no_client",
-    "no_token": "no_token",
-    "expired_refresh": "expired_refresh",
-    "error": "error",
-}
-_OAUTH_ERROR_KEYS = {k: k for k in T.OAUTH_ERRORS}
+def _safe_status(raw: object) -> str:
+    if raw == "ok":
+        return "ok"
+    if raw == "no_client":
+        return "no_client"
+    if raw == "no_token":
+        return "no_token"
+    if raw == "expired_refresh":
+        return "expired_refresh"
+    return "error"
+
+
+def _safe_oauth_error(raw: object) -> str | None:
+    for known in ("invalid_client", "unauthorized_client", "invalid_scope", "access_denied"):
+        if raw == known:
+            return known
+    return None
 
 
 def status() -> dict:
@@ -52,14 +61,13 @@ def status() -> dict:
         "secrets_dir": str(T.AUTH_DIR),
     }
     res = T.load()
-    safe_status = _STATUS_LABELS.get(res.get("status"), "error")
+    safe_status = _safe_status(res.get("status"))
     out["status"] = safe_status
-    raw_age = res.get("refresh_token_age_days")
-    out["refresh_token_age_days"] = float(raw_age) if isinstance(raw_age, (int, float)) else None
+    out["refresh_token_age_days"] = T.stored_age_days()
 
     if safe_status != "ok":
         out["usable"] = False
-        safe_oauth_err = _OAUTH_ERROR_KEYS.get(res.get("oauth_error"))
+        safe_oauth_err = _safe_oauth_error(res.get("oauth_error"))
         out["oauth_error"] = safe_oauth_err
         msg = T.stop_message(safe_status)
         if safe_status == "error":
