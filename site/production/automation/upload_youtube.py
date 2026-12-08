@@ -8,7 +8,15 @@ def load_credentials(token_json, client_secrets):
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
     if token_json and Path(token_json).exists():
-        return Credentials.from_authorized_user_info(json.loads(Path(token_json).read_text()),[UPLOAD_SCOPE])
+        info=json.loads(Path(token_json).read_text())
+        if not info.get('client_secret'):
+            if os.getenv('YOUTUBE_CLIENT_SECRET'):
+                info['client_secret']=os.environ['YOUTUBE_CLIENT_SECRET']
+            elif client_secrets and Path(client_secrets).exists():
+                raw=json.loads(Path(client_secrets).read_text())
+                sec=raw.get('installed') or raw.get('web') or raw
+                if sec.get('client_secret'): info['client_secret']=sec['client_secret']
+        return Credentials.from_authorized_user_info(info,[UPLOAD_SCOPE])
     if all(os.getenv(k) for k in ('YOUTUBE_REFRESH_TOKEN','YOUTUBE_CLIENT_ID','YOUTUBE_CLIENT_SECRET')):
         return Credentials(token=None,refresh_token=os.environ['YOUTUBE_REFRESH_TOKEN'],token_uri='https://oauth2.googleapis.com/token',client_id=os.environ['YOUTUBE_CLIENT_ID'],client_secret=os.environ['YOUTUBE_CLIENT_SECRET'],scopes=[UPLOAD_SCOPE])
     if client_secrets and Path(client_secrets).exists():

@@ -41,7 +41,7 @@ try:
     got = r2.require({"CLOUDFLARE_ACCOUNT_ID": "acct",
                       "R2_VAULT_TOKEN_CMD": "printf vault-token-123"})._token
     if got != "vault-token-123":
-        fails.append(f"vault token not used (got {'a token' if got else got!r})")
+        fails.append("vault token not used (unexpected value)" if got else "vault token not used (missing)")
 except r2.R2Unavailable as e:
     fails.append(f"vault token not used: {e.code}")
 

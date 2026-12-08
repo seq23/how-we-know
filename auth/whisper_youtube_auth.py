@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "auth"))
 import tokens as T                                          # noqa: E402
 import youtube_auth as Y                                    # noqa: E402
 
-OUT = T.SECRETS / "whisper_youtube_token.json"
+OUT = T.AUTH_DIR / "whisper_youtube_token.json"
 HANDLE = "@whisperalmanac"
 
 

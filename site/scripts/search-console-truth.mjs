@@ -151,7 +151,7 @@ try {
 const token = await accessToken(creds)
 if (!token) {
   namedStop(
-    `Google refused a token for ${creds.client_email}.`,
+    'Google refused a token for the configured Search Console service account.',
     'check the service account still exists and its key has not been revoked.',
   )
 }
@@ -175,10 +175,10 @@ const property = [
 
 if (!property) {
   namedStop(
-    `no Search Console property for ${domain} is shared with ${creds.client_email}. ` +
+    `no Search Console property for ${domain} is shared with the configured Search Console service account. ` +
       `It can currently read: ${[...available].join(', ') || 'nothing'}.`,
     `in Search Console, add the domain property for ${domain} (or open the existing one), ` +
-      `then Settings > Users and permissions > Add user, ${creds.client_email}, Full. ` +
+      'then Settings > Users and permissions > Add user, grant Full access to the service account email from GSC_SERVICE_ACCOUNT_JSON. ' +
       'This is the only step here that needs her Google account; everything after it is automatic.',
   )
 }

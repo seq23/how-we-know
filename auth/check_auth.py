@@ -39,7 +39,7 @@ def status() -> dict:
         "client_secret_present": T.CLIENT_FILE.exists(),
         "token_present": T.TOKEN_FILE.exists(),
         "api_key_present": T.API_KEY_FILE.exists(),
-        "secrets_dir": str(T.SECRETS),
+        "secrets_dir": str(T.AUTH_DIR),
     }
     res = T.load()
     out["status"] = res["status"]

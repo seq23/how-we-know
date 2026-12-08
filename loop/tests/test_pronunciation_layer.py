@@ -28,6 +28,8 @@ Guards (no torch, no network, no whisper needed):
 from __future__ import annotations
 
 import ast
+import re
+import urllib.parse
 import json
 import os
 import sys
@@ -190,10 +192,23 @@ def check_blocked_cuts() -> list[str]:
     return fails
 
 
+def _references_openai_api(src: str) -> bool:
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            val = node.value.strip()
+            if val == "api.openai.com":
+                return True
+            for url in re.findall(r"https?://[^\s'\"<>]+", val):
+                if urllib.parse.urlparse(url).hostname == "api.openai.com":
+                    return True
+    return False
+
+
 def check_no_paid() -> list[str]:
     src = (ROOT / "voice/tests/pronunciation_probe.py").read_text()
     return ["pronunciation_probe.py still calls the paid whisper-1 API"] \
-        if "api.openai.com" in src else []
+        if _references_openai_api(src) else []
 
 
 def check() -> list[str]:
