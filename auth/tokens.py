@@ -41,10 +41,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SECRETS = ROOT / ".secrets"
-CLIENT_FILE = SECRETS / "client_secret.json"
-TOKEN_FILE = SECRETS / "youtube_token.json"
-API_KEY_FILE = SECRETS / "youtube_api_key.txt"
+AUTH_DIR = ROOT / ".secrets"
+CLIENT_FILE = AUTH_DIR / "client_secret.json"
+TOKEN_FILE = AUTH_DIR / "youtube_token.json"
+API_KEY_FILE = AUTH_DIR / "youtube_api_key.txt"
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -125,7 +125,7 @@ def safe_write(path: Path, obj: dict) -> None:
 # Whisper Almanac's own Google Cloud project (whisper-almanac-uploads, her
 # call 16 Nov 2026): its uploads bill their own 10,000-unit day, never How We
 # Know's. auth/whisper_youtube_auth.py reads this client and nothing else.
-WHISPER_CLIENT_FILE = SECRETS / "client_secret_whisper.json"
+WHISPER_CLIENT_FILE = AUTH_DIR / "client_secret_whisper.json"
 
 
 def load_client(path: Path | None = None) -> dict | None:
