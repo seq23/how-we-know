@@ -41,10 +41,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AUTH_DIR = ROOT / ".secrets"
-CLIENT_FILE = AUTH_DIR / "client_secret.json"
-TOKEN_FILE = AUTH_DIR / "youtube_token.json"
-API_KEY_FILE = AUTH_DIR / "youtube_api_key.txt"
+SECRETS = ROOT / ".secrets"
+CLIENT_FILE = SECRETS / "client_secret.json"
+TOKEN_FILE = SECRETS / "youtube_token.json"
+API_KEY_FILE = SECRETS / "youtube_api_key.txt"
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -125,7 +125,7 @@ def safe_write(path: Path, obj: dict) -> None:
 # Whisper Almanac's own Google Cloud project (whisper-almanac-uploads, her
 # call 16 Nov 2026): its uploads bill their own 10,000-unit day, never How We
 # Know's. auth/whisper_youtube_auth.py reads this client and nothing else.
-WHISPER_CLIENT_FILE = AUTH_DIR / "client_secret_whisper.json"
+WHISPER_CLIENT_FILE = SECRETS / "client_secret_whisper.json"
 
 
 def load_client(path: Path | None = None) -> dict | None:
@@ -241,17 +241,6 @@ def load(refresh: bool = True) -> dict:
 def _age_days(tok: dict) -> float | None:
     got = tok.get("obtained_at")
     return round((time.time() - got) / 86400, 1) if got else None
-
-
-def stored_age_days() -> float | None:
-    """Age in days of the stored credential timestamp (reads only obtained_at)."""
-    if not TOKEN_FILE.exists():
-        return None
-    try:
-        got = json.loads(TOKEN_FILE.read_text()).get("obtained_at")
-    except (OSError, json.JSONDecodeError, AttributeError):
-        return None
-    return round((time.time() - got) / 86400, 1) if isinstance(got, (int, float)) else None
 
 
 def store(access_token: str, refresh_token: str, expires_in: int,
