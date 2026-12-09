@@ -153,6 +153,12 @@ sys.path.insert(0, {str(LOOP)!r})
 TMP = Path({str(tmp)!r})
 import cadence, batch_queue
 batch_queue.PROMOTION_HOLDS = Path({str(FROZEN_HOLDS)!r})
+# Selection, not age, is under test: read the committed ranking as of its own
+# generated_at (2026-12-09: red with PublishOrderStale once it aged past
+# staleness_days while the rank lane is paused).
+_gen = cadence.order_generated_at(json.loads(cadence.PUBLISH_ORDER.read_text()))
+if _gen is not None:
+    cadence.clock = lambda: _gen
 cadence.runway = lambda per_week=None: {{
     "level": "ok", "weeks_remaining": 6.0, "short_domains": [],
     "by_domain": {{}}, "message": "fixture: 6.0 weeks of queue at 4/week"}}
