@@ -15,6 +15,7 @@ nothing has proved nothing.
 """
 from __future__ import annotations
 
+import json as _json
 import os
 import sys
 import tempfile
@@ -69,9 +70,17 @@ def check() -> list[str]:
     score.HOLDS_PATH = empty_holds
     score.missing_queues = lambda: {
         "deep-sea-ocean-science": SCRATCH / "publish_order_deep-sea.json"}
+    # The fake scorer "ranked": read the committed ranking as of its own
+    # generated_at, as if this pass had just refreshed it. Without this the
+    # test's verdict depended on the file's real age (2026-12-09: it went red
+    # with RANKING_STALE_AFTER_SCORING once the paused rank lane let it age).
+    cadence = score.cadence
+    fresh = cadence.order_generated_at(
+        _json.loads(cadence.PUBLISH_ORDER.read_text()))
     try:
         try:
-            score.main()
+            with cadence.as_of(fresh):
+                score.main()
         except SystemExit:
             pass
     finally:

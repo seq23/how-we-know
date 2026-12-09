@@ -116,7 +116,6 @@ def domain_brief(domain: str) -> dict[str, str]:
 DRAFTS = LOOP / "drafts"
 SPEND = LOOP / "state" / "spend.json"
 KEY_FILE = ROOT / ".secrets" / "openrouter_key.txt"
-API = "https://openrouter.ai/api/v1/chat/completions"
 
 # $0 ONLY, since 2026-10-11 (owner: "nothing should be paid"). Until then this
 # was anthropic/claude-sonnet-4.5 at ~$0.07 a script. Since 5 Dec 2026 the
@@ -893,7 +892,7 @@ def repairable_urls(problems: list[str], finish=None,
                     empty: bool = False) -> list[str]:
     """The dead URLs, when dead_urls() findings are a rejection's ONLY
     problems (no shape problem, not truncated); otherwise []. The nearest
-    miss in the 2026-10-12 bench (gemini-2.5-flash) cleared the floor every
+    miss in the 2026-10-12 bench (research/free_model_bench/2026-10-12.json) cleared the floor every
     time and was stopped only by dead links - a full redraft re-rolls the
     whole script; a citation repair keeps the script that already passed."""
     if rejection_category(problems, finish, empty) != "dead_url":

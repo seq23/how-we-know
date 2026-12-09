@@ -16,6 +16,7 @@ second domain was never even invoked has proved nothing about the fix.
 """
 from __future__ import annotations
 
+import json as _json
 import os
 import sys
 import tempfile
@@ -93,9 +94,16 @@ def check() -> list[str]:
     score.missing_queues = lambda: dict(dom_paths)
     score.HOLDS_PATH = empty_holds
     exit_code = None
+    # The fake scorer "ranked": read the committed ranking as of its own
+    # generated_at, as if this pass had just refreshed it, so the verdict does
+    # not depend on the file's real age (2026-12-09: red with PublishOrderStale
+    # once the paused rank lane let it age past staleness_days).
+    fresh = cadence.order_generated_at(
+        _json.loads(cadence.PUBLISH_ORDER.read_text()))
     try:
         try:
-            score.main()
+            with cadence.as_of(fresh):
+                score.main()
         except SystemExit as e:
             exit_code = int(e.code or 0)
     finally:

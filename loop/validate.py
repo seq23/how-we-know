@@ -2632,7 +2632,15 @@ def v27_lanes_see_every_domain() -> Result:
     try:
         import cadence as _cad                             # noqa: PLC0415
         importlib.reload(_cad)
-        seen = set(_cad.publish_order())
+        # Visibility, not age, is judged here: read the ranking as of its own
+        # generated_at. Its age is the runtime gate's job (cadence.publish_order
+        # refuses a stale ranking at publish time; test_cadence_policy.py).
+        _gen = _cad.order_generated_at(read_json(_cad.PUBLISH_ORDER, default={}))
+        if _gen is None:
+            seen = set(_cad.publish_order())
+        else:
+            with _cad.as_of(_gen):
+                seen = set(_cad.publish_order())
         for fname, slugs in per_file.items():
             missing = slugs - seen
             if missing:

@@ -224,6 +224,35 @@ def check() -> list[str]:
             except Exception as e:
                 fails.append(f"a fresh ranking still raised: {e}")
 
+            # ------------------- injected clock: a FIXED stale fixture
+            # The gate reads cadence.clock, and tests that judge order inject
+            # it (cadence.as_of). Prove the gate still refuses through that
+            # injection, on a fixture dated far from today, at the boundary.
+            fixed = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+            raw["generated_at"] = fixed.isoformat()
+            ORDER.write_text(json.dumps(raw))
+            examined += 1
+            try:
+                with cadence.as_of(fixed + dt.timedelta(days=limit + 1)):
+                    cadence.publish_order()
+                fails.append(f"a ranking {limit + 1:.0f} days old by the "
+                             f"injected clock did not raise - the gate no "
+                             f"longer reads cadence.clock, or no longer fires")
+            except cadence.PublishOrderStale:
+                pass
+            examined += 1
+            try:
+                with cadence.as_of(fixed + dt.timedelta(days=limit)):
+                    cadence.publish_order()
+            except Exception as e:
+                fails.append(f"a ranking exactly {limit:.0f} days old (the "
+                             f"limit, not past it) raised: {e}")
+            examined += 1
+            if cadence.clock is not cadence._utc_now:
+                fails.append("cadence.as_of() did not restore the real clock")
+            raw["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            ORDER.write_text(json.dumps(raw))
+
             # ---------------------------------------- pin is never re-sorted
             # Schema v1.1.0 puts the owner's pinned head at the FRONT of
             # `queue` already, so the pin is honoured by not re-sorting the
