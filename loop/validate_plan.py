@@ -217,8 +217,17 @@ def c3_publish_source() -> Check:
 
 def c4_pinned_head() -> Check:
     c = Check(4, "the owner-pinned head publishes first, in order")
+    # This check judges ORDER. The ranking's age is the runtime gate's job
+    # (cadence.publish_order, tested in test_cadence_policy.py), so the queue
+    # is read as of the ranking's own generated_at: a committed file does not
+    # turn this conformance check red merely by getting older.
+    when = cadence.order_generated_at(read_json(cadence.PUBLISH_ORDER, default={}))
     try:
-        rows, meta = cadence.ordered_inventory()
+        if when is None:
+            rows, meta = cadence.ordered_inventory()
+        else:
+            with cadence.as_of(when):
+                rows, meta = cadence.ordered_inventory()
     except Exception as e:
         c.fail(f"cannot read the publish queue: {type(e).__name__}: {e}")
         return c

@@ -76,6 +76,50 @@ class PublishOrderStale(Exception):
     """The ranking is older than the staleness threshold. Loud, not invisible."""
 
 
+def _utc_now():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc)
+
+
+# The clock the staleness gate reads. Production never changes it. Tests, and
+# the plan-conformance check (which judges ORDER, not age), set it with
+# `as_of()` so a committed ranking does not turn their verdict red merely by
+# getting older (2026-12-09: loop-sun-rank paused, the suite rotted on a date).
+clock = _utc_now
+
+
+def order_generated_at(raw):
+    """The ranking's generated_at as an aware UTC datetime, or None."""
+    if not isinstance(raw, dict):
+        return None
+    gen = raw.get("generated_at") or raw.get("generated") or raw.get("at")
+    if not gen:
+        return None
+    import datetime as _dt
+    try:
+        when = _dt.datetime.fromisoformat(str(gen).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return when if when.tzinfo else when.replace(tzinfo=_dt.timezone.utc)
+
+
+class as_of:
+    """`with cadence.as_of(when):` - the staleness gate reads `when` as now."""
+
+    def __init__(self, when):
+        self.when = when
+
+    def __enter__(self):
+        global clock
+        self.saved, clock = clock, (lambda: self.when)
+        return self
+
+    def __exit__(self, *exc):
+        global clock
+        clock = self.saved
+        return False
+
+
 PIN_KEYS = ("pinned", "pinned_head", "pin", "owner_pinned", "manual_override",
             "pinned_publish_first", "owner_override")
 SATURATED_KEYS = ("saturated_publish_late_or_not_at_all", "saturated",
@@ -316,27 +360,18 @@ def publish_order() -> list[str]:
 
     # Staleness. Checked before shape, because a perfectly-shaped ranking from
     # six weeks ago is the more dangerous of the two failures - it looks fine.
-    if isinstance(raw, dict):
-        gen = raw.get("generated_at") or raw.get("generated") or raw.get("at")
+    # An unparseable timestamp is not itself a reason to stop.
+    when = order_generated_at(raw)
+    if when is not None:
         limit = float(config()["publish_order"].get("staleness_days", 10))
-        if gen:
-            try:
-                import datetime as _dt
-                when = _dt.datetime.fromisoformat(str(gen).replace("Z", "+00:00"))
-                if when.tzinfo is None:
-                    when = when.replace(tzinfo=_dt.timezone.utc)
-                age = (_dt.datetime.now(_dt.timezone.utc) - when).days
-                if age > limit:
-                    raise PublishOrderStale(
-                        f"{PUBLISH_ORDER.relative_to(ROOT)} was generated "
-                        f"{age} days ago, past the {limit:.0f}-day threshold. "
-                        f"Topics saturate and trends move; publishing against "
-                        f"a ranking this old is publishing against last "
-                        f"month's evidence.")
-            except PublishOrderStale:
-                raise
-            except (ValueError, TypeError):
-                pass  # unparseable timestamp is not itself a reason to stop
+        age = (clock() - when).days
+        if age > limit:
+            raise PublishOrderStale(
+                f"{PUBLISH_ORDER.relative_to(ROOT)} was generated "
+                f"{age} days ago, past the {limit:.0f}-day threshold. "
+                f"Topics saturate and trends move; publishing against "
+                f"a ranking this old is publishing against last "
+                f"month's evidence.")
 
     rows = raw
     if isinstance(raw, dict):
