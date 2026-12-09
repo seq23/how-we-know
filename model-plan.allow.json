@@ -1,0 +1,13 @@
+{
+  "allow": [
+    { "glob": "loop/bench_free_models.py", "group": "C", "reason": "the free-model bench: it asks each candidate model directly, the model is what is measured" },
+    { "glob": "research/free_model_bench/*.json", "group": "D", "reason": "recorded bench results naming the models measured, data not a caller" },
+    { "glob": "visuals/food_stills.py", "group": "B", "reason": "food still images on Workers AI FLUX; the plan has no image kind, so moving it changes the pictures in the videos" },
+    { "glob": "loop/tests/**", "group": "D", "reason": "tests and fixtures naming models and endpoints to prove the paid and pronunciation guards refuse them" },
+    { "glob": "loop/state/**", "group": "D", "reason": "run records (spend, translations, titles, comments, stops) naming the model each run used, data not a caller" },
+    { "glob": "loop/render_queue.json", "group": "D", "reason": "render queue records naming the model that wrote each script, data not a caller" },
+    { "glob": "channel/branding/branding.json", "group": "D", "reason": "branding asset records naming the image model each asset came from, data not a caller" },
+    { "glob": "channel/imagery/*.json", "group": "D", "reason": "shot lists and imagery records naming the image model per shot, data not a caller" },
+    { "glob": "research/publish_order_deep_sea_ocean_science.json", "group": "D", "reason": "research record naming the model that drafted the order, data not a caller" }
+  ]
+}
