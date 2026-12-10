@@ -208,7 +208,7 @@ def check() -> list[str]:
                 fails.append(f"a ranking {limit + 5:.0f} days old did not raise "
                              f"- a stale order publishes on last month's "
                              f"evidence while looking perfectly healthy")
-            except cadence.PublishOrderStale:
+            except cadence.PublishOrderStale:  # expected: the stale ranking MUST raise; this branch is the pass
                 pass
             except cadence.PublishOrderMissing:
                 fails.append("a stale ranking raised Missing, not Stale")
@@ -238,13 +238,13 @@ def check() -> list[str]:
                 fails.append(f"a ranking {limit + 1:.0f} days old by the "
                              f"injected clock did not raise - the gate no "
                              f"longer reads cadence.clock, or no longer fires")
-            except cadence.PublishOrderStale:
+            except cadence.PublishOrderStale:  # expected: the stale ranking MUST raise; this branch is the pass
                 pass
             examined += 1
             try:
                 with cadence.as_of(fixed + dt.timedelta(days=limit)):
                     cadence.publish_order()
-            except Exception as e:
+            except Exception as e:  # any raise at exactly the limit is a FAIL, recorded below
                 fails.append(f"a ranking exactly {limit:.0f} days old (the "
                              f"limit, not past it) raised: {e}")
             examined += 1
