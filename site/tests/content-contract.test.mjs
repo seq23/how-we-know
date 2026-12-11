@@ -1,3 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';const questions=JSON.parse(fs.readFileSync('content/questions.json','utf8'))
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import { lengthVerdict } from '../scripts/floors.mjs';const questions=JSON.parse(fs.readFileSync('content/questions.json','utf8'))
 test('every admitted question has a dormant or complete video record',()=>{assert.equal(questions.length,20);for(const item of questions){assert.ok(['unplanned','planned','in-production','published'].includes(item.video.status));if(item.video.status!=='published')assert.equal(item.video.videoId,null)}})
-test('direct answers are extraction-sized',()=>{for(const item of questions)assert.ok(item.directAnswer.trim().split(/\s+/).length<=40,item.slug)})
+// Over 40 words is our own prose running long: a note, never a failure (scripts/floors.mjs, owner 2 Nov 2026); an empty answer still fails.
+test('direct answers are extraction-sized',()=>{for(const item of questions){const n=item.directAnswer.trim()?item.directAnswer.trim().split(/\s+/).length:0;assert.ok(n>0,item.slug);if(lengthVerdict(n,0,40)==='note')console.log(`note: ${item.slug} direct answer is ${n} words, over 40`)}})

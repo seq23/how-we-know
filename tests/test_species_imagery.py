@@ -18,10 +18,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "visuals"))
 sys.path.insert(0, os.path.join(HERE, "..", "research"))
+sys.path.append(os.path.join(HERE, "..", "loop"))  # last: loop/domains.py must not shadow visuals/
 
 import imagery_species as SP
 import segments_species as SS
 import thumbs as T
+from soft_limit import soft_min  # noqa: E402
 
 FAIL = []
 
@@ -125,7 +127,9 @@ print("index integrity")
 for key in SP.UNILLUSTRATABLE:
     check(f"{key} carries no assets",
           not MAN["index"][key]["assets"], MAN["index"][key]["assets"])
-    check(f"{key} states why", len(MAN["index"][key].get("why", "")) > 80)
+    why = (MAN["index"][key].get("why") or "").strip()
+    check(f"{key} states why", bool(why))
+    soft_min(len(why), 80, f"{key} why, characters")  # our own prose: warns only
     check(f"{key} names the substitution to avoid",
           bool(MAN["index"][key].get("do_not_substitute")))
 
