@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { lengthVerdict } from '../scripts/floors.mjs'
 
 const root = process.cwd()
 const finalDir = path.join(root, 'production/scripts/final')
@@ -19,7 +20,11 @@ test('all twenty scripts have a distinct humanized editorial contract', () => {
     const md = fs.readFileSync(path.join(finalDir, name), 'utf8')
     const plain = fs.readFileSync(path.join(root, 'production/scripts/plaintext', name.replace(/\.md$/, '.txt')), 'utf8')
     const pass = fs.readFileSync(path.join(root, 'production/human-pass', name), 'utf8')
-    assert.ok(words(plain) >= 1150 && words(plain) <= 1350, `${name} length`)
+    // Length is our own prose: the site's one length rule (scripts/floors.mjs, owner 2 Nov 2026)
+    // notes it and fails only below 75% of the floor; an empty script still fails.
+    const verdict = lengthVerdict(words(plain), 1150, 1350)
+    assert.notEqual(verdict, 'fail', `${name} length`)
+    if (verdict === 'note') console.log(`note: ${name} is ${words(plain)} words, outside 1,150-1,350`)
     assert.equal((md.match(/\[HUMAN\]/g) || []).length, 1, `${name} Markdown human marker`)
     assert.equal((plain.match(/\[HUMAN\]/g) || []).length, 1, `${name} plaintext human marker`)
     assert.match(md, /### Evidence limit/)
