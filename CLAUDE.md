@@ -7,6 +7,10 @@
 > `loop/stop_classes.py` (validator V45) and
 > `loop/tests/test_nothing_waits_on_the_owner.py`.
 
+## Docs first
+
+Before using a library, framework, API or cloud service, read its current official docs for the version in this repo's lockfile or pins: the vendor's docs site, its `llms.txt` or `--help`; for Anthropic and Claude docs, the Claude Docs MCP when it is connected. Never write against memory of an API. Cite the doc URL in the PR body.
+
 Faceless, evidence-first YouTube channel (`@howweknowdeep`, howweknowdeep.com),
 designed to run without its owner. She is Sequoia Taylor; she decides, she does
 not operate it day to day.
