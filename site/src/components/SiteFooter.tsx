@@ -1,4 +1,5 @@
-import { site } from '~/lib/site'
+import { PlainEmail } from '~/components/PlainEmail'
+import { privacyContactEmail, site } from '~/lib/site'
 
 export function SiteFooter() {
   return (
@@ -23,6 +24,7 @@ export function SiteFooter() {
           <a href="/editorial-policy/">Editorial policy</a>
           <a href="/privacy/">Privacy policy</a>
           <a href="/terms/">Terms of Service</a>
+          {privacyContactEmail ? <PlainEmail address={privacyContactEmail} /> : null}
         </div>
         <div>
           <strong>Machine-readable</strong>

@@ -76,6 +76,21 @@ test('no public file carries an upload command or a local credential path', () =
   assert.deepEqual(hits, [], `private operator details in the public build:\n${hits.join('\n')}`)
 })
 
+// Search Readiness c7 (2026-12-24): the homepage must give a way to reach a
+// person. Every mailto also has to sit inside Cloudflare's email_off markers, or
+// the zone rewrites it into a /cdn-cgi/l/email-protection link crawlers 404 on.
+const PROTECTED_MAILTO = /<!--email_off--><a href="mailto:[^"]+">[^<]+<\/a><!--\/email_off-->/gu
+
+test('the homepage links a contact email, and no page has a mailto Cloudflare would rewrite', () => {
+  const home = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8')
+  assert.ok((home.match(PROTECTED_MAILTO) || []).length >= 1, 'home page has no contact mailto link')
+  const bare = walk(publicDir)
+    .filter((f) => f.endsWith('.html'))
+    .filter((f) => /href="mailto:/u.test(fs.readFileSync(f, 'utf8').replace(PROTECTED_MAILTO, '')))
+    .map((f) => path.relative(publicDir, f))
+  assert.deepEqual(bare, [], `mailto outside email_off markers:\n${bare.join('\n')}`)
+})
+
 test('the deploy stays static: no server worker, no server-function route', () => {
   assert.ok(!fs.existsSync(path.join(publicDir, '_worker.js')), '_worker.js in the build: the deploy is no longer static')
   const fnDir = path.resolve(publicDir, '../../functions')
