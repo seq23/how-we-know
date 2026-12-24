@@ -36,13 +36,13 @@ export function referencePage(record: CreatureRecord | OceanZoneRecord, kind: 'c
   const related = questions.filter((q) => creature ? q.relatedCreatures.includes(record.slug) : q.relatedZones.includes(record.slug))
   const evidence = getSources(record.sourceIds)
   const faqs = [
-    {question: `What defines ${name}?`, answer: creature
+    {question: `What defines the ${name}?`,answer: creature
       ? `Under the name ${record.scientificName}, ${facts.length} features are recorded for the ${name}: ${facts[0].replace(/\.$/, '')}, and ${facts.length - 1} more listed above. Taken together they describe what has been observed of the ${name}; one photograph of a ${name} between ${low} and ${high} meters cannot establish how it feeds, breeds or moves across the rest of that range.`
       : `The ${name} is defined in this reference by ${facts.length} conditions: ${facts[0].replace(/\.$/, '')}, and ${facts.length - 1} more listed above. Those conditions describe the ${name} as a band of water, so a reading taken at ${low} meters does not describe the whole band down to ${high} meters.`},
-    {question: `What depth range does this reference use for ${name}?`, answer: creature
+    {question: `What depth range does this reference use for the ${name}?`, answer: creature
       ? `This reference records the ${name} between ${low} and ${high} meters, which is the range its ${organizations.length === 1 ? 'source' : 'sources'} below support rather than a limit on where a ${name} can be found. An individual ${name} occupies part of that range, not all of it.`
       : `This reference places the ${name} between ${low} and ${high} meters. Those two figures are publishing conventions for comparing the ${name} with the bands above and below it, and the water does not change at either number.`},
-    {question: `Where can I check the evidence on ${name}?`, answer: `${organizations.join(' and ')} ${organizations.length === 1 ? 'is the source' : 'are the sources'} behind this ${name} record, linked in full below with the date each was last checked. Read ${organizations.length === 1 ? 'its' : 'their'} own account of the ${name} to see which parts are direct observation and which are inference drawn from it.`},
+    {question: `Where can I check the evidence on the ${name}?`, answer: `${organizations.join(' and ')} ${organizations.length === 1 ? 'is the source' : 'are the sources'} behind this ${name} record, linked in full below with the date each was last checked. Read ${organizations.length === 1 ? 'its' : 'their'} own account of the ${name} to see which parts are direct observation and which are inference drawn from it.`},
   ]
   const path = `/${kind === 'creature' ? 'creatures' : 'zones'}/${record.slug}`
   const schemas = [

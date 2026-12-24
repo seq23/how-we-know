@@ -39,6 +39,11 @@ for (const question of questions) {
   assert(question.relatedZones.length >= 1, `${question.slug} needs at least one related zone`)
   assert(question.relatedCreatures.length >= 1, `${question.slug} needs at least one related creature`)
   assertUnique(question.faqs.map((faq) => faq.question), `${question.slug} FAQ`)
+  // Search Readiness b5: an FAQ answer is quotable at 40-60 words.
+  for (const faq of question.faqs) {
+    const words = faq.answer.trim().split(/\s+/).length
+    assert(words >= 40 && words <= 60, `${question.slug} FAQ answer is ${words} words, needs 40-60: ${faq.question}`)
+  }
 
   const sectionWords = question.sections.reduce(
     (total, section) => total + section.paragraphs.reduce((sum, paragraph) => sum + wordCount(paragraph), 0),

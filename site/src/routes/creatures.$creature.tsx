@@ -38,7 +38,7 @@ function CreaturePage() {
         <em>{creature.scientificName}</em> · {formatDepth(creature.minDepthM, creature.maxDepthM)}
       </p>
       <section className="direct-answer">
-        <h2>Quick answer</h2>
+        <h2>What is known about the {creature.name.toLowerCase()}?</h2>
         <p>{creature.summary}</p>
       </section>
       <section>
