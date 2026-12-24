@@ -38,7 +38,7 @@ function About() {
           </a>{' '}
           video channel. The two carry one name, one editorial standard and one correction process.
           It is made by{' '}
-          <a href={entity.parentOrganization.url} rel="noopener">
+          <a href={entity.parentOrganization.url} rel="noopener nofollow">
             {entity.parentOrganization.name}
           </a>
           , the independent studio behind it. Nothing here is sponsored, and nothing on the site is
