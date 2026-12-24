@@ -41,7 +41,7 @@ function ZonePage() {
         {zone.scientificName} · {formatDepth(zone.minDepthM, zone.maxDepthM)}
       </p>
       <section className="direct-answer">
-        <h2>Quick answer</h2>
+        <h2>What happens in the {zone.name.toLowerCase()}?</h2>
         <p>{zone.summary}</p>
       </section>
       <div className="metrics-grid">

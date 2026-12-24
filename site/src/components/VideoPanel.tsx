@@ -6,9 +6,9 @@ export function VideoPanel({ record }: { record: QuestionPageRecord }) {
     return (
       <aside className="video-pending">
         <p className="eyebrow">Companion video</p>
-        <h2>Video not published yet</h2>
+        <h2>Is there a video for this question?</h2>
         <p>
-          Read the sourced answer below. The companion episode will appear here when it is published.
+          Not yet. Read the sourced answer below; the companion episode will appear here when it is published.
         </p>
 
       </aside>
