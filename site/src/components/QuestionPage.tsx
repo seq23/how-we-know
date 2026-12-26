@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { QuestionPageRecord } from '~/lib/types'
 import { getSources, sourceById } from '~/lib/sources-data'
 import { getZoneBySlug } from '~/lib/ocean-data'
@@ -20,7 +21,7 @@ export function QuestionPage({ record }: { record: QuestionPageRecord }) {
       <div className="shell article-hero-grid">
         <div>
           <p className="eyebrow">{subject?.name ?? 'Question'}</p>
-          <h1>{record.question}</h1>
+          <h1>{record.heading ?? record.question}</h1>
           <DirectAnswer>{record.directAnswer}</DirectAnswer>
           <PublisherLine publishedAt={record.publishedAt} updatedAt={record.reviewedAt} />
         </div>
@@ -29,13 +30,18 @@ export function QuestionPage({ record }: { record: QuestionPageRecord }) {
     </header>
     <div className="shell article-grid">
       <article className="article-body">
-        <h2>What does this guide cover?</h2>
         <p>{record.description}</p>
         {statSource && <KeyStat value={record.keyStat.value} label={record.keyStat.label} sourceName={statSource.organization} sourceUrl={statSource.url} sourceCheckedAt={statSource.checkedAt} />}
-        {record.sections.map(section => <section key={section.heading}>
-          <h2>{section.heading}</h2>
-          {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        </section>)}
+        {record.sections.map((section, index) => {
+          const Heading = section.group ? 'h3' : 'h2'
+          return <Fragment key={section.heading}>
+            {section.group && section.group !== record.sections[index - 1]?.group && <h2>{section.group}</h2>}
+            <section>
+              <Heading>{section.heading}</Heading>
+              {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </section>
+          </Fragment>
+        })}
         <section><h2>How do the main features compare?</h2><ComparisonTable columns={record.comparison.columns} rows={record.comparison.rows} /></section>
         <section id="faq"><h2>Frequently asked questions</h2>
           <div className="faq-list">{record.faqs.map(faq => <section key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></section>)}</div>

@@ -55,6 +55,19 @@ test('consolidation retains every donor section and source without republishing 
     for (const section of donor.sections ?? []) for (const p of section.paragraphs) assert.ok(target.sections.some(s=>s.paragraphs.includes(p)))
     assert.ok(!articles.some(q=>`/questions/${q.slug}`===from))
   }
+  // Folded-in sections are labelled with the question they answered, never flattened into the page's own.
+  for (const article of articles) {
+    const own = raw.find(q => q.slug === article.slug).sections.map(s => s.heading)
+    for (const section of article.sections) {
+      if (own.includes(section.heading)) assert.equal(section.group, undefined, section.heading)
+    }
+  }
+  const weird = articles.find(q => q.slug === 'why-deep-sea-creatures-look-so-weird')
+  assert.deepEqual([...new Set(weird.sections.map(s => s.group).filter(Boolean))], [
+    'Why are deep-sea creatures so scary?',
+    'Why do deep-sea creatures get creepier the deeper you go?',
+    'What is the scariest deep sea creature?',
+  ])
   // A future generator attempting to restore a retired record is still filtered.
   const retired = raw.find(q=>!isKept(`/questions/${q.slug}`))
   assert.ok(!consolidateQuestions([retired],creatures).length)

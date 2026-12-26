@@ -22,7 +22,8 @@ export function consolidateQuestions(records, creatures) {
     const references = creatures.filter((r) => redirects[`/creatures/${r.slug}`] === target)
     return { ...record,
       reviewedAt: donors.length || references.length ? policy.reviewedAt : record.reviewedAt,
-      sections: [...record.sections, ...donors.flatMap((r) => r.sections),
+      sections: [...record.sections,
+        ...donors.flatMap((r) => r.sections.map((section) => ({ ...section, group: r.heading ?? r.question }))),
         ...references.map((r) => ({heading: `What adaptations does ${r.name.toLowerCase()} have?`, paragraphs: [r.summary, ...r.adaptations]}))],
       sourceIds: [...new Set([...record.sourceIds, ...donors.flatMap((r) => r.sourceIds), ...references.flatMap((r) => r.sourceIds)])],
     }
