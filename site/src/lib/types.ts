@@ -23,9 +23,13 @@ export type VideoRecord = {
   chapters: VideoChapter[]
 }
 
-export type QuestionSection = { heading: string; paragraphs: string[] }
+/** `group` is the question a folded-in (retired) page answered; its sections sit under it on the surviving page. */
+export type QuestionSection = { heading: string; paragraphs: string[]; group?: string }
 export type QuestionPageRecord = {
+  /** The search query the page and its video answer, worded as searched. */
   question: string
+  /** The same question in grammatical English, for the headings a reader sees. */
+  heading?: string
   slug: string
   /** How a reader browses. Orthogonal to `method`. */
   subject: SubjectId
