@@ -102,7 +102,7 @@ test('every H2 on a creature or zone page is a question that names its record', 
     const pages = fs.readdirSync(dir).map((slug) => path.join(dir, slug, 'index.html')).filter((f) => fs.existsSync(f))
     assert.ok(pages.length >= 1, `no prerendered ${kind} pages to read`)
     for (const file of pages) {
-      const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/gu, '')
+      const html = fs.readFileSync(file, 'utf8')
       const name = html.match(/<h1[^>]*>([^<]+)<\/h1>/u)?.[1].toLowerCase()
       const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gu)].map((m) => m[1])
       assert.ok(name && headings.length > SHARED_HEADINGS.size, `${file} has no heading to read`)
