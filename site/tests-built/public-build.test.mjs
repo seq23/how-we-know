@@ -91,6 +91,30 @@ test('the homepage links a contact email, and no page has a mailto Cloudflare wo
   assert.deepEqual(bare, [], `mailto outside email_off markers:\n${bare.join('\n')}`)
 })
 
+// Search Readiness b3/q1 (2026-12-27): on creature and zone pages every H2 is a
+// question, and all but the two site-wide ones name the page's own record.
+const SHARED_HEADINGS = new Set(['What can you explore next?', 'Which sources were reviewed?'])
+
+test('every H2 on a creature or zone page is a question that names its record', () => {
+  const bad = []
+  for (const kind of ['creatures', 'zones']) {
+    const dir = path.join(publicDir, kind)
+    const pages = fs.readdirSync(dir).map((slug) => path.join(dir, slug, 'index.html')).filter((f) => fs.existsSync(f))
+    assert.ok(pages.length >= 1, `no prerendered ${kind} pages to read`)
+    for (const file of pages) {
+      const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/gu, '')
+      const name = html.match(/<h1[^>]*>([^<]+)<\/h1>/u)?.[1].toLowerCase()
+      const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gu)].map((m) => m[1])
+      assert.ok(name && headings.length > SHARED_HEADINGS.size, `${file} has no heading to read`)
+      for (const heading of headings) {
+        if (SHARED_HEADINGS.has(heading)) continue
+        if (!heading.endsWith('?') || !heading.toLowerCase().includes(name)) bad.push(`${path.relative(publicDir, file)}: ${heading}`)
+      }
+    }
+  }
+  assert.deepEqual(bad, [], `headings that are not a question naming the record:\n${bad.join('\n')}`)
+})
+
 test('the deploy stays static: no server worker, no server-function route', () => {
   assert.ok(!fs.existsSync(path.join(publicDir, '_worker.js')), '_worker.js in the build: the deploy is no longer static')
   const fnDir = path.resolve(publicDir, '../../functions')

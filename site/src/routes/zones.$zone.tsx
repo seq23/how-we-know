@@ -31,17 +31,18 @@ export const Route = createFileRoute('/zones/$zone')({
 function ZonePage() {
   const zone = Route.useLoaderData()
   const residents = creatures.filter((item) => item.zones.includes(zone.slug))
+  const { definition, headings } = referencePage(zone, 'zone')
   return (
     <main className="shell prose-page">
       <p className="eyebrow">Ocean zone</p>
       <h1>{zone.name}</h1>
-      <p className="definition">{referencePage(zone, 'zone').definition}</p>
+      <p className="definition">{definition}</p>
       <PublisherLine publishedAt="2026-08-31" updatedAt="2026-11-02" />
       <p className="dek">
         {zone.scientificName} · {formatDepth(zone.minDepthM, zone.maxDepthM)}
       </p>
       <section className="direct-answer">
-        <h2>What happens in the {zone.name.toLowerCase()}?</h2>
+        <h2>{headings.summary}</h2>
         <p>{zone.summary}</p>
       </section>
       <div className="metrics-grid">
@@ -59,7 +60,7 @@ function ZonePage() {
         </div>
       </div>
       <section>
-        <h2>What conditions define this zone?</h2>
+        <h2>{headings.facts}</h2>
         <ul>
           {zone.conditions.map((item) => (
             <li key={item}>{item}</li>
@@ -67,7 +68,7 @@ function ZonePage() {
         </ul>
       </section>
       <section>
-        <h2>Which animals live in this zone?</h2>
+        <h2>{headings.places}</h2>
         <div className="mini-grid">
           {residents.length ? (
             residents.map((item) => (
