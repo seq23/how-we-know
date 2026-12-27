@@ -52,5 +52,15 @@ export function referencePage(record: CreatureRecord | OceanZoneRecord, kind: 'c
       citation:evidence.map(s=>s.url), speakable:{'@type':'SpeakableSpecification',cssSelector:['.definition','#faq']}},
     {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))},
   ]
-  return {definition, facts, related, faqs, schemas}
+  // Search Readiness b3: every H2 on these pages is a question a reader would
+  // type, naming the record rather than "it" or "this zone". All of them live
+  // here; tests-built/public-build.test.mjs reads them off the built pages.
+  const headings = {
+    summary: creature ? `What is the ${name}?` : `What happens in the ${name}?`,
+    facts: creature ? `What adaptations help the ${name} survive?` : `What conditions define the ${name}?`,
+    places: creature ? `Which ocean zones does the ${name} live in?` : `Which animals live in the ${name}?`,
+    related: `Which related questions involve the ${name}?`,
+    faq: `What else do people ask about the ${name}?`,
+  }
+  return {definition, facts, related, faqs, schemas, headings}
 }

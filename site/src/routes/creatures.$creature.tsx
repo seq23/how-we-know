@@ -28,21 +28,22 @@ export const Route = createFileRoute('/creatures/$creature')({
 
 function CreaturePage() {
   const creature = Route.useLoaderData()
+  const { definition, headings } = referencePage(creature, 'creature')
   return (
     <main className="shell prose-page">
       <p className="eyebrow">Creature reference</p>
       <h1>{creature.name}</h1>
-      <p className="definition">{referencePage(creature, 'creature').definition}</p>
+      <p className="definition">{definition}</p>
       <PublisherLine publishedAt="2026-08-31" updatedAt="2026-11-02" />
       <p className="dek">
         <em>{creature.scientificName}</em> · {formatDepth(creature.minDepthM, creature.maxDepthM)}
       </p>
       <section className="direct-answer">
-        <h2>What is known about the {creature.name.toLowerCase()}?</h2>
+        <h2>{headings.summary}</h2>
         <p>{creature.summary}</p>
       </section>
       <section>
-        <h2>What adaptations help this animal survive?</h2>
+        <h2>{headings.facts}</h2>
         <ol className="adaptation-list">
           {creature.adaptations.map((item) => (
             <li key={item}>{item}</li>
@@ -50,7 +51,7 @@ function CreaturePage() {
         </ol>
       </section>
       <section>
-        <h2>Which ocean zones does it inhabit?</h2>
+        <h2>{headings.places}</h2>
         <div className="mini-grid">
           {creature.zones.map((slug) => {
             const zone = getZoneBySlug(slug)
