@@ -12,7 +12,7 @@ export type SourceReference = {
 
 export type VideoChapter = { time: string; title: string }
 export type VideoRecord = {
-  status: 'unplanned' | 'planned' | 'in-production' | 'published'
+  status: 'unplanned' | 'planned' | 'in-production' | 'published' | 'unavailable'
   videoId: string | null
   title: string | null
   descriptionFirstLine: string | null
@@ -20,6 +20,7 @@ export type VideoRecord = {
   uploadDate: string | null
   duration: string | null
   transcript: string | null
+  publiclyVerifiedOn?: string
   chapters: VideoChapter[]
 }
 

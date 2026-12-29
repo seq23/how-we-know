@@ -8,7 +8,9 @@ export function VideoPanel({ record }: { record: QuestionPageRecord }) {
         <p className="eyebrow">Companion video</p>
         <h2>Is there a video for this question?</h2>
         <p>
-          Not yet. Read the sourced answer below; the companion episode will appear here when it is published.
+          {record.video.status === 'unavailable'
+            ? 'The previously linked companion video is unavailable. Read the sourced answer below; a player and transcript will appear here only when a public recording can be verified.'
+            : 'Not yet. Read the sourced answer below; the companion episode will appear here when it is published.'}
         </p>
 
       </aside>
