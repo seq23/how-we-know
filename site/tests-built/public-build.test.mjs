@@ -123,3 +123,23 @@ test('the deploy stays static: no server worker, no server-function route', () =
   assert.deepEqual(fns, ['_middleware.js'], `Pages functions grew beyond the host middleware: ${fns.join(', ')}`)
   assert.doesNotMatch(fs.readFileSync(path.join(fnDir, '_middleware.js'), 'utf8'), /_serverFn/u)
 })
+
+test('unavailable video records do not emit players, VideoObject or stale video sitemap IDs', () => {
+  const unavailable = JSON.parse(fs.readFileSync('production/video-availability.json', 'utf8')).observations
+  assert.ok(unavailable.length, 'no verified unavailability observations')
+  const videoSitemap = path.join(publicDir, 'video-sitemap.xml')
+  const sitemapText = fs.existsSync(videoSitemap) ? fs.readFileSync(videoSitemap, 'utf8') : ''
+  for (const record of unavailable) {
+    const page = fs.readFileSync(path.join(publicDir, 'questions', record.articleSlug, 'index.html'), 'utf8')
+    for (const id of record.unavailableVideoIds) {
+      assert.ok(!page.includes(id), record.articleSlug + ': unavailable video in page')
+      assert.ok(!sitemapText.includes(id), record.articleSlug + ': unavailable video in sitemap')
+    }
+    const current = JSON.parse(fs.readFileSync('content/questions.json', 'utf8')).find(q => q.slug === record.articleSlug)
+    if (current.video.status === 'unavailable') {
+      assert.ok(page.includes('previously linked companion video is unavailable'), 'availability notice missing')
+      assert.doesNotMatch(page, /"@type":"VideoObject"/u)
+      assert.doesNotMatch(page, /<iframe[^>]+youtube-nocookie/u)
+    }
+  }
+})

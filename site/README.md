@@ -3,10 +3,9 @@
 Companion reference site for the **How We Know** YouTube channel
 ([@howweknowdeep](https://youtube.com/@howweknowdeep)).
 
-Staging: <https://staging.how-we-know.pages.dev>
+Production: <https://howweknowdeep.com>
 
-No production domain has been chosen. Canonical URLs point at the Pages origin
-until the owner picks one.
+Production is on Cloudflare Pages; the canonical apex and indexing are enabled in site-flags.json.
 
 ## What this is
 
@@ -62,7 +61,7 @@ npm run typecheck    # tsc --noEmit
 npm run build        # all of the above, then vite build + prerender
 ```
 
-`npm run build` runs the whole gate and prerenders all 50 routes to
+`npm run build` runs the whole gate and prerenders the configured routes to
 `.output/public`.
 
 ## Launch switches — `site-flags.json`
@@ -72,47 +71,36 @@ the node generators. Do not hardcode any of these anywhere else.
 
 | Flag | Now | What it controls |
 |---|---|---|
-| `searchIndexingEnabled` | `false` | **The noindex switch.** `false` emits `<meta name="robots" content="noindex,follow">` on every page *and* serves `robots.txt` with `Disallow: /`. Flip to `true`, `npm run build`, redeploy. That is the whole operation. |
-| `canonicalOrigin` | `https://how-we-know.pages.dev` | Absolute origin used by every canonical tag, OG URL, sitemap entry and `llms.txt` line. Change this one value if a custom domain is ever chosen. |
-| `customDomainLive` | `false` | Activates `www → apex` and `*.pages.dev → apex` 301s in `public/_redirects`. Only relevant once a custom domain exists; `false` while the site serves from `*.pages.dev`. |
+| `searchIndexingEnabled` | `true` | **The noindex switch.** `false` emits `<meta name="robots" content="noindex,follow">` on every page *and* serves `robots.txt` with `Disallow: /`. Flip to `true`, `npm run build`, redeploy. That is the whole operation. |
+| `canonicalOrigin` | `https://howweknowdeep.com` | Absolute origin used by every canonical tag, OG URL, sitemap entry and `llms.txt` line. Do not change the canonical domain without approval. |
+| `customDomainLive` | `true` | Records that the canonical production domain is attached. Host redirects are implemented in `functions/_middleware.js`; `public/_redirects` contains path rules only. |
 | `webAnalyticsToken` | `""` | Cloudflare Web Analytics beacon token (cookieless, no consent banner). Empty means no beacon is emitted. Paste the token from Cloudflare dash → Web Analytics. |
 
 The validator proves the HTML meta tag and `robots.txt` can never disagree, and
 that every sitemap URL is on the canonical apex.
 
-## Choosing a domain later
+## Deploying and verification
 
-No custom domain is attached, and none should be attached without the owner's
-direct instruction. When a domain is chosen, the only change needed is
-`canonicalOrigin` in `site-flags.json` — every canonical tag, OG URL, sitemap
-entry and `llms.txt` line derives from it. Then:
+The production domain is already attached. The `.github/workflows/site-check.yml`
+workflow builds and validates site changes on pull requests and deploys only the
+proved build from `main`. Do not run a deployment from a review branch.
 
-```bash
-npx wrangler pages domain add <domain> --project-name how-we-know
-# set canonicalOrigin, and customDomainLive: true, in site-flags.json
-npm run build
-npx wrangler pages deploy .output/public --project-name how-we-know --branch staging
-```
-
-## Deploying
-
-Staging is a Cloudflare Pages **preview** deployment on the `staging` branch of
-the `how-we-know` project. No custom domain is attached.
+For local validation:
 
 ```bash
 npm run build
-npx wrangler pages deploy .output/public \
-  --project-name how-we-know --branch staging
 ```
 
-`wrangler.jsonc` additionally describes the app as a Worker with static assets
-(`npm run deploy`), which is the alternative target if server-side rendering is
-ever needed for a non-prerendered route.
+`site-flags.json` is the one source for launch flags. The production host
+redirects in `functions/_middleware.js` are separate from the path redirects.
+A verified public video enters the generated video sitemap only while its
+publication record and caption evidence are current.
 
 ## Truth boundary
 
 The owner has not certified that the first-person observations in the scripts are
 personally true. No script is marked human-approved, and no final-master
 watch-through is claimed. The repository contains no fabricated voice output,
-YouTube IDs, upload receipts, or public-video claims. Video records stay dormant
-until a video is confirmed public.
+YouTube IDs, upload receipts, or public-video claims. Video records stay dormant until a video is confirmed public. If a previously
+linked video becomes unavailable, remove the public player, transcript and
+video sitemap entry without rewriting historical production or caption evidence.

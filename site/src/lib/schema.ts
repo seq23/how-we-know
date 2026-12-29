@@ -106,7 +106,7 @@ export const serviceSchema = {
   '@id': `${site.origin}/#service`,
   name: 'Evidence-backed deep-ocean answers',
   description:
-    'Sourced answers to questions about the deep ocean, each naming the instrument, proxy or single observation behind it, with a paired video for every published answer.',
+    'Sourced answers to questions about the deep ocean, each naming the instrument, proxy or single observation behind it, with a paired video when the exact public recording is verified.',
   serviceType: 'Reference publication',
   provider: { '@id': organizationId },
   areaServed: 'Worldwide',

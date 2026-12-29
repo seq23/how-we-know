@@ -1,0 +1,14 @@
+{
+  "schema": "video-availability-v1",
+  "observations": [
+    {
+      "articleSlug": "what-is-the-deepest-part-of-the-ocean",
+      "checkedOn": "2026-12-29",
+      "unavailableVideoIds": [
+        "qBeLl0z4s54",
+        "sfveDF88ZHo"
+      ],
+      "reason": "Both public watch pages returned playability status ERROR / Video unavailable. Ledger records the first ID retired and the second as its historical replacement; neither was playable on this check. Retain caption and ledger history without exposing an unverified transcript."
+    }
+  ]
+}

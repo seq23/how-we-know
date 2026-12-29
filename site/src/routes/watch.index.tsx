@@ -61,8 +61,8 @@ function WatchPage() {
           </div>
         ) : (
           <div className="empty-state">
-            <strong>No videos are public yet.</strong>
-            <p>The Watch page is structurally ready, but it will not render fabricated players or video schema.</p>
+            <strong>No verified matching videos are available in this library right now.</strong>
+            <p>Visit the <a href="https://www.youtube.com/@howweknowdeep">How We Know channel</a> for current videos, or read the canonical articles below. An article gets a player only when the exact public recording is verified.</p>
           </div>
         )}
       </section>
@@ -73,7 +73,7 @@ function WatchPage() {
             <p className="eyebrow">Production queue</p>
             <h2 id="production-slate">What is in the initial twenty-video release sequence?</h2>
           </div>
-          <span>{planned.length} awaiting production</span>
+          <span>{planned.length} without a verified public player</span>
         </div>
         <div className="queue-table">
           {videoQueue.map((item) => (
@@ -85,7 +85,7 @@ function WatchPage() {
                   {item.articlePath ? <a href={canonicalPath(item.articlePath)}>Canonical article</a> : 'Article admission required'}
                 </small>
               </div>
-              <em>{item.videoId ? 'published' : item.status}</em>
+              <em>{questions.find((record) => record.slug === item.articleSlug)?.video.status === 'unavailable' ? 'unavailable' : item.videoId ? 'published' : item.status}</em>
             </div>
           ))}
         </div>
